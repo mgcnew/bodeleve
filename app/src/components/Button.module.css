@@ -170,3 +170,11 @@
   border: 1px solid var(--linha-forte);
   color: var(--texto);
 }
+
+/* D24 — botões compactos no computador com mouse */
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .btn {
+    padding: 0 14px;
+    font: 600 14px/20px var(--fonte-texto);
+  }
+}

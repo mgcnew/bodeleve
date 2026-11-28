@@ -68,7 +68,7 @@ export function Combinado() {
         {parts.length > 0 && (
           <Box>
             {parts.map((p, i) => (
-              <div key={i} className={o.row} style={{ minHeight: 56 }}>
+              <div key={i} className={`${o.row} ${o.rowMid}`}>
                 <span className={o.rowText}>
                   <span className={o.rowTitle}>{payLabels[p.method]}</span>
                   {p.receivedCents && p.receivedCents > p.cents && <span className={o.small}>Troco {formatCents(p.receivedCents - p.cents)}</span>}

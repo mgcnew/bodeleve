@@ -95,7 +95,7 @@ export function Equipe() {
       <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
         <Box>
           {team.map((m) => (
-            <div key={m.id} className={o.row} style={{ minHeight: 56 }}>
+            <div key={m.id} className={`${o.row} ${o.rowMid}`}>
               <span aria-hidden="true" className={o.rowIcon} style={{ borderRadius: 999, background: 'var(--fundo-suave)', width: 36, height: 36, fontWeight: 700 }}>
                 {m.name[0] === '[' ? 'D' : m.name[0].toUpperCase()}
               </span>

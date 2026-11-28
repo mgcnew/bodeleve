@@ -301,3 +301,38 @@
   background: var(--superficie);
   box-shadow: var(--sombra-1);
 }
+
+/* D24 — campos e chips compactos no computador com mouse */
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .label {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  :global([data-densidade='compacta']) .input {
+    padding: 0 10px;
+  }
+  :global([data-densidade='compacta']) .chip {
+    padding: 0 var(--esp-3);
+    font-size: 13px;
+  }
+  :global([data-densidade='compacta']) .option {
+    padding: 6px 12px;
+  }
+  :global([data-densidade='compacta']) .help,
+  :global([data-densidade='compacta']) .error {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--esp-2);
+  }
+  :global([data-densidade='compacta']) .legend {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+}

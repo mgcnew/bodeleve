@@ -141,3 +141,23 @@
 /* D22: no tema escuro o preenchimento amarelo da loja não muda (regra de D20);
    o texto sobre ele continua floresta, que segue legível */
 
+
+/* D24 — gestão e PDV no computador com mouse (ponteiro fino): escala de trabalho mais densa.
+   Celular, tablet e telas de toque não mudam; a loja também não (cliente lê em escala confortável).
+   Ligado por data-densidade="compacta" na raiz de cada ambiente. */
+@media (min-width: 1024px) and (pointer: fine) {
+  [data-densidade='compacta'] {
+    --corpo: 400 14px/20px var(--fonte-texto);
+    --apoio: 400 13px/18px var(--fonte-texto);
+    --legenda: 600 11px/14px var(--fonte-texto);
+    --titulo-xl: 700 24px/30px var(--fonte-titulo);
+    --titulo-l: 700 20px/26px var(--fonte-titulo);
+    --titulo-m: 650 16px/22px var(--fonte-titulo);
+    --titulo-s: 600 15px/22px var(--fonte-texto);
+    --valor: 600 18px/24px var(--fonte-texto);
+    --toque-min: 32px;
+    --toque-acao: 36px;
+    --toque-principal: 40px;
+    font: var(--corpo);
+  }
+}

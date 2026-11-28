@@ -216,3 +216,25 @@ div.sum {
   align-items: center;
   justify-content: center;
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .row {
+    padding: 6px 0;
+  }
+  :global([data-densidade='compacta']) .rowMain {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  :global([data-densidade='compacta']) .rowMain > :first-child {
+    flex: 0 0 min(260px, 38%);
+  }
+  :global([data-densidade='compacta']) .qty b {
+    font-size: 15px;
+  }
+  :global([data-densidade='compacta']) .summary,
+  :global([data-densidade='compacta']) .actions {
+    max-width: 560px;
+  }
+}

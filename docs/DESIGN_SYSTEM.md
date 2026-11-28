@@ -76,6 +76,12 @@ Todo preço, saldo e valor usa números tabulares.
 - **Listas paginadas** em 20 por página (`components/Pagination`): "21–40 de 87", Anterior e Próxima; some quando cabe numa página; a busca ou o filtro voltam à página 1.
 - Espaçamento do computador: conteúdo com 24 px de margem e 16 px entre blocos; cabeçalho de 72 px.
 
+## Densidade no computador (D24)
+
+Gestão e PDV, em telas de 1024 px ou mais com mouse (`pointer: fine`), ligam `data-densidade="compacta"` na raiz: texto 14 px, títulos menores, controles de 32 (campo), 36 (botão) e 40 px (ação principal), linhas de lista de 44 px, listas de cartões em grade e telas de tarefa com largura de 880 px (cabeçalho com a mesma largura). Listas de produtos e estoque viram linhas de tabela (nome, selos e detalhe lado a lado). Celular, tablet, telas de toque (`pointer: coarse`) e a loja ficam como antes: o alvo de toque de 44 px continua valendo onde há dedo.
+
+Como funciona: os tokens da escala estão no fim de `design/tokens.css`; cada módulo CSS tem, no fim, um bloco `@media (min-width: 1024px) and (pointer: fine)` com `:global([data-densidade='compacta'])`.
+
 ## Movimento
 
 `--dur-1` 120 ms (cor, borda, escala do botão) · `--dur-2` 200 ms (entrada de tela, folha, cartão) · `--ease-saida` exponencial. Entrada de tela: opacidade e 6 px, uma vez por rota. Esqueleto: faixa de brilho só com `transform`. Hover só onde existe ponteiro (`@media (hover: hover)`).

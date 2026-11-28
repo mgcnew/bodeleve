@@ -50,7 +50,7 @@ export function PdvShell() {
 
   const count = cart.lines.length
   return (
-    <div className={s.shell}>
+    <div className={s.shell} data-densidade="compacta">
       <div className={s.content}>
         {ready ? (
           <div key={location.pathname} className="rota entra">

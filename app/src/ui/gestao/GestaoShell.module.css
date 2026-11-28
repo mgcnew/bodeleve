@@ -209,3 +209,34 @@
   background: var(--superficie);
   color: var(--texto);
 }
+
+/* D24 — menu e barra superior compactos */
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .content {
+    --topbar-h: 56px;
+  }
+  :global([data-densidade='compacta']) .side {
+    width: 232px;
+    padding: 16px 10px 10px;
+  }
+  :global([data-densidade='compacta']) .brand {
+    height: 56px;
+    margin: -16px -10px var(--esp-2);
+    font-size: 20px;
+  }
+  :global([data-densidade='compacta']) .side a {
+    min-height: 34px;
+    font-size: 13px;
+  }
+  :global([data-densidade='compacta']) .group {
+    margin-bottom: var(--esp-2);
+  }
+  :global([data-densidade='compacta']) .search {
+    height: 34px;
+    font-size: 13px;
+  }
+  :global([data-densidade='compacta']) .sideFoot button {
+    min-height: 34px;
+    font-size: 13px;
+  }
+}

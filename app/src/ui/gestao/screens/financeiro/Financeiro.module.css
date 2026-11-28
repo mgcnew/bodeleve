@@ -152,3 +152,14 @@
     line-height: 44px;
   }
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .balance {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+  :global([data-densidade='compacta']) .balanceValue {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}

@@ -338,3 +338,14 @@
     gap: var(--esp-3);
   }
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .tile {
+    height: 88px;
+    padding: var(--esp-3);
+  }
+  :global([data-densidade='compacta']) .tileName {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}

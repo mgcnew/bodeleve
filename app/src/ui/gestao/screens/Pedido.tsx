@@ -130,7 +130,7 @@ export function Pedido() {
                   </label>
                 ))
               : order.items.map((it) => (
-                  <div key={it.productId} className={o.row} style={{ minHeight: 56 }}>
+                  <div key={it.productId} className={`${o.row} ${o.rowMid}`}>
                     <span className={o.rowText}>
                       <span className={o.rowTitle}>{it.name}</span>
                       <span className={`${o.small} ${o.num}`}>{it.qtyLabel}</span>

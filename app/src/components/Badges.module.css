@@ -58,3 +58,11 @@
   color: var(--info);
   background: var(--info-fundo);
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .tag {
+    padding: 2px 8px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}

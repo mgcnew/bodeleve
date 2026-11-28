@@ -91,7 +91,7 @@ export function GestaoShell() {
   if (!session) return <Navigate to="/gestao/entrar" replace state={{ from: location.pathname }} />
 
   return (
-    <div className={s.shell}>
+    <div className={s.shell} data-densidade="compacta">
       <nav aria-label="Módulos" className={s.side}>
         <div className={s.brand}>Bodeleve</div>
         {menuGroups.map((g) => {

@@ -42,7 +42,7 @@ export function Categorias() {
           {categories.map((c) => {
             const count = items.filter((i) => i.categoryId === c.id).length
             return (
-              <div key={c.id} className={o.row} style={{ minHeight: 56 }}>
+              <div key={c.id} className={`${o.row} ${o.rowMid}`}>
                 <span className={o.rowText}>
                   <span className={o.rowTitle}>{c.name}</span>
                   <span className={`${o.small} ${o.num}`}>{count} {count === 1 ? 'produto' : 'produtos'}</span>

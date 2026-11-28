@@ -14,7 +14,7 @@ export function SearchBox({ label, value, onChange }: { label: string; value: st
   return (
     <div
       role="search"
-      style={{ display: 'flex', alignItems: 'center', gap: 10, height: 48, padding: '0 16px', borderRadius: 999, background: 'var(--superficie)', border: '1.5px solid var(--linha)', color: 'var(--texto-secundario)' }}
+      style={{ display: 'flex', alignItems: 'center', gap: 10, height: 'var(--toque-acao)', padding: '0 14px', borderRadius: 999, background: 'var(--superficie)', border: '1.5px solid var(--linha)', color: 'var(--texto-secundario)' }}
     >
       <Icon name="buscar" size={20} />
       <input

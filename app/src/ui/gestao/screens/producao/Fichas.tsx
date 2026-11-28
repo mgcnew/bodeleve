@@ -34,7 +34,7 @@ export function Fichas() {
             const cost = unitCostCents(r, items)
             const m = margin(cost, product.priceCents)
             return (
-              <Link key={r.id} to={`/gestao/producao/fichas/${r.id}`} className={o.row} style={{ minHeight: 76 }}>
+              <Link key={r.id} to={`/gestao/producao/fichas/${r.id}`} className={`${o.row} ${o.rowTall}`}>
                 <span className={o.rowText}>
                   <span className={o.rowTitle}>{product.name}</span>
                   <span style={{ display: 'block' }}>

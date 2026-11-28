@@ -45,3 +45,9 @@
   align-items: flex-start;
   max-width: 480px;
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .preview {
+    max-width: 180px;
+  }
+}

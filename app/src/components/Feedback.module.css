@@ -117,3 +117,23 @@
     transform: translateX(100%);
   }
 }
+
+/* D24 — estados vazios compactos no computador com mouse */
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .state {
+    padding: 20px;
+    gap: var(--esp-2);
+  }
+  :global([data-densidade='compacta']) .stateIcon {
+    width: 44px;
+    height: 44px;
+  }
+  :global([data-densidade='compacta']) .stateTitle {
+    font: 650 16px/22px var(--fonte-titulo);
+  }
+  :global([data-densidade='compacta']) .banner {
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}

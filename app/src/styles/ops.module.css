@@ -501,3 +501,106 @@ a.card {
     align-items: center;
   }
 }
+
+/* D24 — densidade de computador (gestão e PDV com mouse): menos respiro, linhas e cartões compactos,
+   listas de cartões em grade e cabeçalho com a mesma largura da tela. */
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .main {
+    gap: 14px;
+    padding: 12px 24px 24px;
+  }
+  :global([data-densidade='compacta']) .mainTop {
+    padding-top: 16px;
+    gap: 12px;
+  }
+  :global([data-densidade='compacta']) .narrow {
+    max-width: 880px;
+  }
+  :global([data-densidade='compacta']) .screen:has(> .narrow) > .pageHeader,
+  :global([data-densidade='compacta']) .screen:has(> .narrow) > .bar {
+    max-width: 880px;
+  }
+  :global([data-densidade='compacta']) .pageHeader,
+  :global([data-densidade='compacta']) .bar {
+    padding: 16px 24px 0;
+  }
+  :global([data-densidade='compacta']) .h2 {
+    font: 650 15px/20px var(--fonte-titulo);
+  }
+  :global([data-densidade='compacta']) .caps {
+    font: 650 13px/18px var(--fonte-texto);
+  }
+  :global([data-densidade='compacta']) .card {
+    padding: 10px 14px;
+    gap: 4px;
+  }
+  :global([data-densidade='compacta']) .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 8px;
+  }
+  :global([data-densidade='compacta']) .row {
+    min-height: 44px;
+    padding: 4px 0;
+  }
+  :global([data-densidade='compacta']) .rowIcon {
+    width: 32px;
+    height: 32px;
+  }
+  :global([data-densidade='compacta']) .kpi {
+    padding: 10px 12px;
+  }
+  :global([data-densidade='compacta']) .kpiLabel {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  :global([data-densidade='compacta']) .kpiValue {
+    font: 600 18px/24px var(--fonte-texto);
+  }
+  :global([data-densidade='compacta']) .grid2 {
+    gap: 8px;
+  }
+  :global([data-densidade='compacta']) .cols {
+    gap: 12px;
+  }
+  :global([data-densidade='compacta']) .check {
+    min-height: 44px;
+  }
+  :global([data-densidade='compacta']) .footer {
+    padding: 0 24px 16px;
+  }
+  :global([data-densidade='compacta']) .section {
+    gap: 6px;
+  }
+}
+
+/* alturas de linha que antes eram inline: no celular maiores, no computador compactas */
+.rowTall {
+  min-height: 76px;
+}
+
+.rowMid {
+  min-height: 56px;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .rowTall,
+  :global([data-densidade='compacta']) .rowMid {
+    min-height: 44px;
+  }
+  /* linha "achatada": nome, selos e detalhe lado a lado, como numa tabela */
+  :global([data-densidade='compacta']) .rowFlat {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  :global([data-densidade='compacta']) .rowFlat > span {
+    display: inline-flex !important;
+    padding-top: 0 !important;
+    align-items: center;
+  }
+  :global([data-densidade='compacta']) .rowFlat > .rowTitle {
+    flex: 0 0 min(280px, 40%);
+  }
+}

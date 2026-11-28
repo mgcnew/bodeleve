@@ -187,6 +187,15 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Transição | **Feito**: troca de página da loja com fade de 140 ms (sem deslocar), rolagem volta ao topo e as telas de catálogo guardam a última resposta: ao voltar para uma página já vista o conteúdo aparece na hora, sem esqueleto, e atualiza por baixo. |
 | Conferido | Capturas no celular e no computador (loja, gestão, PDV, entrada). Faltam conferir uma a uma as telas internas de formulário. |
 
+## Computador mais denso (2026-11-28, D24)
+
+| Item | Situação |
+|---|---|
+| Escala de trabalho | **Feito**: gestão e PDV com mouse em 1024 px ou mais usam texto 14 px, controles e linhas menores, menu lateral e barra superior mais baixos, cartões de indicador compactos. |
+| Listas | **Feito**: cartões de pedidos, compras e entregas em grade; produtos e estoque como linhas de tabela; opções de formulário (tipo, origem) lado a lado; cabeçalho da tela com a mesma largura do conteúdo. |
+| Não muda | Celular, tablet, telas de toque e a loja. |
+| Conferido | Capturas em 1440 px (Início, Entregas, Pedidos, Produtos, Produto, Estoque, Financeiro, PDV) e ausência de estouro de largura em 1024, 1280 e 1920 px em 19 telas. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.

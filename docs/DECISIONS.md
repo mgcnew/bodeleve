@@ -28,6 +28,7 @@ Registro único de decisões. Outros documentos referenciam os IDs daqui em vez 
 | D20 | 2026-11-18 | Configurações completas: seções "Minha conta" (Meu perfil, Aparência e teclado), visíveis a todos, e "A casa" (Dados da casa com WhatsApp, Horário de funcionamento, Loja online, Equipe e permissões), só do dono. Tema claro, escuro ou automático, escolhido por aparelho (padrão: claro) | Usuário |
 | D21 | 2026-11-18 | Prazo por cliente: cada cliente pode ter um prazo em dias (1 a 365), cadastrado em Clientes. No balcão, quem escolhe um cliente com prazo ganha a forma "A prazo" (além de dinheiro, Pix, débito e crédito); a venda vira uma conta a receber que vence hoje + prazo. Sem limite de crédito e sem juros nesta versão | Usuário |
 | D23 | 2026-11-28 | Visual mais leve pedido pelo dono: sai o verde pesado (faixas e blocos escuros), entra base clara e neutra com um acento vermelho-alaranjado (#D63A12); verde só em selos e estados. Troca de página da loja sem piscar (fade curto e cache da última resposta) | Usuário |
+| D24 | 2026-11-28 | Densidade de computador: gestão e PDV, em tela ≥ 1024 px com mouse, usam escala de trabalho mais densa (texto 14 px, controles de 32 a 40 px, linhas de 44 px, listas em grade ou como tabela). Celular, tablet, telas de toque e a loja não mudam | Usuário |
 | D14 | 2026-11-15 | Seguir até concluir todas as etapas sem parar; o que depender do usuário é documentado como pendência | Usuário |
 
 ## Propostas da Etapa 1 — aprovadas (D10)

@@ -72,3 +72,15 @@
 .panelTitle {
   font-weight: 600;
 }
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .box {
+    padding: 0 12px;
+  }
+  :global([data-densidade='compacta']) .panel {
+    padding: 12px 14px;
+  }
+  :global([data-densidade='compacta']) .rowLink {
+    min-height: 44px;
+  }
+}
