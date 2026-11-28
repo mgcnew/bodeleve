@@ -1,3 +1,4 @@
+/* D22: ficha do produto com foto maior, preço como âncora e tabela de informação alinhada */
 .photo {
   height: 300px;
   border-radius: var(--raio-folha);
@@ -6,10 +7,12 @@
 
 .title {
   font: var(--titulo-l);
+  letter-spacing: -0.02em;
 }
 
 .price {
-  font: var(--valor);
+  font: 700 30px/36px var(--fonte-titulo);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -37,6 +40,7 @@
 }
 
 .infoRow dt {
+  flex: none;
   color: var(--texto-secundario);
 }
 
@@ -44,13 +48,30 @@
   margin: 0;
   font-weight: 500;
   text-align: right;
+  max-width: 60%;
 }
 
 @media (min-width: 768px) {
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: var(--esp-8);
     align-items: start;
+  }
+  .photo {
+    position: sticky;
+    top: 88px;
+    height: min(56vh, 520px);
+  }
+}
+
+/* mobile: a foto encosta de ponta a ponta no topo, como vitrine */
+@media (max-width: 767px) {
+  .photo {
+    margin: 0 calc(var(--esp-4) * -1);
+    border-radius: 0;
+    height: 62vw;
+    border: 0;
+    border-bottom: 1px solid var(--linha);
   }
 }

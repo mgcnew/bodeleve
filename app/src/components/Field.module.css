@@ -9,6 +9,7 @@
   font: 600 14px/20px var(--fonte-texto);
 }
 
+/* D22: campo com foco de anel sutil em vez de borda grossa */
 .input {
   width: 100%;
   height: var(--toque-acao);
@@ -210,6 +211,7 @@
     color var(--dur-1) var(--ease-saida);
 }
 
+/* D22: o contador dentro do chip do filtro ("Novos · 5") vem no próprio texto, sem pastilha extra */
 @media (hover: hover) {
   .chip:hover {
     border-color: var(--cor-primaria);
@@ -270,6 +272,12 @@
   cursor: pointer;
 }
 
+.toggleHit:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+  border-radius: var(--raio-pilula);
+}
+
 .track {
   width: 52px;
   height: 32px;
@@ -291,4 +299,5 @@
   height: 24px;
   border-radius: var(--raio-pilula);
   background: var(--superficie);
+  box-shadow: var(--sombra-1);
 }

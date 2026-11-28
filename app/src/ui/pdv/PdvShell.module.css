@@ -26,12 +26,14 @@
   padding: 0 var(--esp-4);
   border-radius: var(--raio-cartao);
   background: var(--cor-primaria);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 55%);
   color: var(--branco);
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: var(--esp-3);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   box-shadow: var(--sombra-2);
 }
 
@@ -79,4 +81,47 @@
   font: var(--apoio);
   color: var(--barra-texto-suave);
   font-variant-numeric: tabular-nums;
+}
+
+/* D22: o botão de perfil do balcão era um style inline com seis propriedades */
+.account {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--raio-campo);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-saida);
+}
+
+.account:hover {
+  background: rgb(127 140 131 / 0.16);
+}
+
+.account:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.headActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* balcão com caixa: faixa verde do celular não muda; a etiqueta "Caixa aberto" aparece ao lado do nome */
+@media (min-width: 768px) {
+  .head {
+    background: var(--superficie);
+    color: var(--texto);
+    border-bottom-color: var(--linha);
+    --foco: var(--cor-primaria);
+  }
+  .headSub {
+    color: var(--texto-secundario);
+  }
 }

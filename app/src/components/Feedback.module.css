@@ -1,11 +1,18 @@
+/* D22: faixa de aviso com borda esquerda na cor do tom — lê melhor que bloco chapado */
 .banner {
   display: flex;
   animation: bannerEntra var(--dur-2) var(--ease-saida) both;
   gap: 10px;
   align-items: flex-start;
   padding: var(--esp-3) 14px;
-  border-radius: var(--raio-cartao);
+  border-radius: var(--raio-campo);
+  border-left: 3px solid currentColor;
   font: 500 14px/20px var(--fonte-texto);
+}
+
+.banner > svg {
+  flex: none;
+  margin-top: 1px;
 }
 
 .success {
@@ -67,7 +74,7 @@
 .stateText {
   font: var(--apoio);
   color: var(--texto-secundario);
-  max-width: 280px;
+  max-width: 34ch;
 }
 
 .skeleton {

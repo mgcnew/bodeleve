@@ -1,3 +1,5 @@
+/* D22: botão principal ganha leve gradiente na borda superior (luz de cima),
+   foco sempre visível e hover só onde há ponteiro. */
 .btn {
   height: var(--toque-acao);
   padding: 0 20px;
@@ -18,8 +20,13 @@
     transform var(--dur-1) var(--ease-saida);
 }
 
-.btn:active:not(:disabled) {
-  transform: scale(0.98);
+.btn:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(0.985);
 }
 
 .l {
@@ -42,11 +49,13 @@
 
 .primary {
   background: var(--cor-primaria);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 55%);
   color: var(--branco);
   box-shadow: var(--sombra-1);
 }
 .primary:active {
   background: var(--cor-primaria-pressionado);
+  background-image: none;
 }
 
 .secondary {
@@ -86,6 +95,7 @@
 .btn:disabled,
 .btn[aria-disabled='true'] {
   background: var(--fundo-suave);
+  background-image: none;
   color: var(--texto-secundario);
   border: 0;
   box-shadow: none;
@@ -112,7 +122,7 @@
   width: var(--toque-min);
   height: var(--toque-min);
   padding: 0;
-  border-radius: var(--raio-cartao);
+  border-radius: var(--raio-campo);
   border: 0;
   background: transparent;
   color: inherit;
@@ -121,23 +131,37 @@
   justify-content: center;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color var(--dur-1) var(--ease-saida);
+  transition:
+    background-color var(--dur-1) var(--ease-saida),
+    border-color var(--dur-1) var(--ease-saida);
+}
+
+.icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 @media (hover: hover) {
   .icon:hover {
-    background: rgb(127 140 131 / 0.16);
+    background: rgb(127 140 131 / 0.14);
   }
 }
 
 .iconPrimary {
+  border-radius: var(--raio-campo);
   background: var(--cor-primaria);
   color: var(--branco);
+  box-shadow: var(--sombra-1);
+}
+
+@media (hover: hover) {
+  .iconPrimary:hover {
+    background: var(--cor-primaria-pressionado);
+  }
 }
 
 .iconMuted {
   background: var(--fundo-suave);
-  border: 1px solid var(--linha);
   color: var(--texto);
 }
 

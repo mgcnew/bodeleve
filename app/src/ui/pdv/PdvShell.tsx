@@ -66,7 +66,7 @@ export function PdvShell() {
             <Link to="/pdv/sacola" className={s.cartBar}>
               <Icon name="sacola" />
               <span>Sacola · {count} {count === 1 ? 'item' : 'itens'}</span>
-              <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatCents(cartTotal(cart))}</span>
+              <span>{formatCents(cartTotal(cart))}</span>
             </Link>
           )}
           {handle.tabs && <BottomNav items={[...tabs]} rail />}
@@ -90,15 +90,10 @@ export function CashHeader() {
         <div className={s.headTitle}>Balcão</div>
         <div className={s.headSub}>{open ? `${session!.openedBy} · aberto às ${hourMinute(session!.openedAt)}` : 'Caixa fechado'}</div>
       </div>
-      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+      <div className={s.headActions}>
         {queued > 0 && <Tag tone="warning">{queued} a enviar</Tag>}
         <Tag tone={open ? 'success' : 'warning'}>{open ? 'Caixa aberto' : 'Caixa fechado'}</Tag>
-        <button
-          type="button"
-          aria-label="Minha conta e sair"
-          onClick={() => setMenu(true)}
-          style={{ width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: 0, background: 'transparent', color: 'inherit', cursor: 'pointer' }}
-        >
+        <button type="button" aria-label="Minha conta e sair" className={s.account} onClick={() => setMenu(true)}>
           <Icon name="perfil" size={22} />
         </button>
       </div>

@@ -1,21 +1,36 @@
+/* D22: o saldo agora sai do bloco verde cheio e vira cartão de "conta corrente":
+   etiqueta, número grande, contas do banco e da gaveta alinhadas com faixa fina de separação */
 .balance {
+  position: relative;
   padding: 20px;
-  border-radius: var(--raio-folha);
-  background: var(--cor-primaria);
-  color: #FFFFFF;
-  box-shadow: var(--sombra-2);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra-1);
   display: flex;
   flex-direction: column;
   gap: 10px;
   font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+
+.balance::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: var(--raio-cartao) 0 0 var(--raio-cartao);
+  background: var(--cor-primaria);
 }
 
 .balanceHead {
   font: var(--apoio);
+  color: var(--texto-secundario);
 }
 
 .balanceValue {
-  font: 700 40px/44px var(--fonte-titulo);
+  font: 700 36px/40px var(--fonte-titulo);
+  letter-spacing: -0.02em;
 }
 
 .split {
@@ -23,13 +38,25 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--esp-2);
   padding-top: 10px;
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--linha);
+}
+
+.split > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--esp-3);
+  border-left: 2px solid var(--linha);
+}
+
+.split > span:first-child {
+  border-left-color: var(--cor-primaria);
 }
 
 .split small {
   display: block;
   font: 400 12px/16px var(--fonte-texto);
-  color: #E6F5EC;
+  color: var(--texto-secundario);
 }
 
 .split b {
@@ -57,12 +84,26 @@
   color: var(--texto-secundario);
 }
 
+.itemMain {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.itemTitle {
+  display: block;
+  font-weight: 600;
+}
+
 .end {
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--esp-1);
+}
+
+.end b {
+  font: 700 16px/22px var(--fonte-titulo);
 }
 
 .day {
@@ -91,20 +132,23 @@
   color: var(--texto-secundario);
 }
 
-/* computador: cartão sóbrio, sem faixa de cor cheia */
+.dayValue {
+  text-align: right;
+}
+
+.dayValue b {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  gap: var(--esp-2);
+  max-width: 480px;
+}
+
 @media (min-width: 1024px) {
-  .balance {
-    background: var(--superficie);
-    color: var(--texto);
-    border: 1px solid var(--linha);
-    border-radius: var(--raio-cartao);
-    box-shadow: var(--sombra-1);
-  }
-  .balance small,
-  .balanceSub {
-    color: var(--texto-secundario);
-  }
-  .split {
-    border-top-color: var(--linha);
+  .balanceValue {
+    font-size: 40px;
+    line-height: 44px;
   }
 }

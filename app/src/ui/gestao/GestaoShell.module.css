@@ -22,7 +22,8 @@
   display: none;
 }
 
-/* tablet e computador: menu lateral com os módulos (Resp-Gestao-Desktop) */
+/* tablet e computador: menu lateral com os módulos (Resp-Gestao-Desktop)
+   D22: fundo levemente distinto do conteúdo (fundo da operação) deixa o branco dos cartões "saltar" */
 @media (min-width: 768px) {
   .shell {
     flex-direction: row;
@@ -42,7 +43,7 @@
     flex-direction: column;
     gap: 2px;
     padding: 20px 12px 12px;
-    background: var(--superficie);
+    background: var(--fundo-operacao);
     border-right: 1px solid var(--linha);
     overflow-y: auto;
   }
@@ -145,14 +146,27 @@
 }
 
 .side a:hover {
-  background: var(--fundo-operacao);
+  background: var(--superficie);
   color: var(--texto);
 }
 
+/* D22: item ativo com faixa verde na borda esquerda, além da pílula (sinal redundante) */
 .side a[aria-current='page'] {
-  background: var(--cor-primaria-suave);
+  background: var(--superficie);
   color: var(--cor-primaria-sobre-suave);
   font-weight: 600;
+  box-shadow: var(--sombra-1);
+}
+
+.side a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--cor-primaria);
 }
 
 .sideFoot {
@@ -192,6 +206,6 @@
 }
 
 .sideFoot button:hover {
-  background: var(--fundo-operacao);
+  background: var(--superficie);
   color: var(--texto);
 }

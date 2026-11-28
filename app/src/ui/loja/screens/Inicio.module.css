@@ -1,3 +1,4 @@
+/* D22: faixa de topo com canto arredondado vindo do token (no tablet/computador já é 0) */
 .header {
   --foco: var(--barra-texto);
   display: flex;
@@ -7,7 +8,7 @@
   flex: none;
   background: var(--barra-fundo);
   color: var(--barra-texto);
-  border-radius: 0 0 var(--raio-folha) var(--raio-folha);
+  border-radius: 0 0 var(--barra-raio) var(--barra-raio);
 }
 
 .brand {
@@ -15,7 +16,11 @@
   letter-spacing: -0.03em;
 }
 
+/* Herói: amarelo cheio no celular. D22: ganha textura discreta de "lona de feira" feita só com gradientes */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: var(--esp-6) 20px;
   border-radius: var(--raio-folha);
   background: var(--cor-amarelo);
@@ -25,8 +30,20 @@
   align-items: center;
 }
 
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 92% 8%, rgb(255 255 255 / 0.38), transparent 46%),
+    repeating-linear-gradient(115deg, transparent 0 22px, rgb(10 61 42 / 0.03) 22px 23px);
+  pointer-events: none;
+}
+
 .heroSub {
   font: 500 15px/22px var(--fonte-texto);
+  max-width: 44ch;
 }
 
 .heroText {
@@ -37,7 +54,7 @@
 
 .heroTitle {
   font: 700 28px/32px var(--fonte-titulo);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .heroCta {
@@ -50,12 +67,21 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   font: 600 15px/20px var(--fonte-texto);
-  transition: background-color var(--dur-1) var(--ease-saida);
+  transition:
+    background-color var(--dur-1) var(--ease-saida),
+    transform var(--dur-1) var(--ease-saida);
 }
 
-.heroCta:hover {
-  background: var(--cor-primaria-pressionado);
+.heroCta:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .heroCta:hover {
+    background: var(--cor-primaria-pressionado);
+  }
 }
 
 .heroPhoto {
@@ -64,14 +90,15 @@
 
 @media (min-width: 1024px) {
   .hero {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    padding: 40px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding: 48px;
+    gap: var(--esp-8);
     border-radius: 24px;
   }
   .heroTitle {
     font-size: 48px;
     line-height: 52px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   .heroCta {
     height: var(--toque-acao);
@@ -86,6 +113,7 @@
     justify-content: center;
     font: 600 12px/16px var(--fonte-texto);
   }
+  /* D22: a busca desta tela some no computador porque o topo do site já tem uma (LojaShell) */
   .search {
     display: none !important;
   }
@@ -99,6 +127,8 @@
 }
 
 .about {
+  position: relative;
+  overflow: hidden;
   padding: 20px;
   border-radius: var(--raio-folha);
   background: var(--cor-floresta);
@@ -110,6 +140,7 @@
 
 .aboutText {
   font: 400 15px/22px var(--fonte-texto);
+  max-width: 62ch;
 }
 
 .onDark {
@@ -169,6 +200,14 @@
     background: var(--cor-floresta);
     color: var(--branco);
   }
+  .hero::before {
+    background:
+      radial-gradient(circle at 88% 0%, rgb(255 255 255 / 0.09), transparent 52%),
+      repeating-linear-gradient(115deg, transparent 0 28px, rgb(255 255 255 / 0.025) 28px 29px);
+  }
+  .heroSub {
+    color: #E8F6EE;
+  }
   .heroCta {
     background: var(--cor-amarelo);
     color: var(--cor-floresta);
@@ -178,5 +217,12 @@
   }
   .heroPhoto {
     border-color: rgb(255 255 255 / 0.4);
+  }
+  .about {
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria-sobre-suave);
+  }
+  .about .onDark {
+    color: var(--cor-primaria-sobre-suave);
   }
 }

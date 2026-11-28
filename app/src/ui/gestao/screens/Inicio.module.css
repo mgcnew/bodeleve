@@ -1,4 +1,8 @@
+/* Cartão de vendas do dia. Celular: verde cheio, o número manda.
+   D22: no computador ele deixa de ser um bloco hash e vira o cartão mais forte da tela,
+   com faixa de cor só à esquerda, números grandes e comparação legível. */
 .sales {
+  position: relative;
   padding: 20px;
   border-radius: var(--raio-folha);
   background: var(--cor-primaria);
@@ -9,6 +13,9 @@
   flex-direction: column;
   gap: 10px;
   font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-1) var(--ease-saida),
+    box-shadow var(--dur-2) var(--ease-saida);
 }
 
 .salesHead {
@@ -18,8 +25,13 @@
   font: var(--apoio);
 }
 
+.salesHead > svg {
+  transition: transform var(--dur-2) var(--ease-saida);
+}
+
 .salesValue {
   font: 700 40px/44px var(--fonte-titulo);
+  letter-spacing: -0.02em;
 }
 
 .salesSub {
@@ -53,6 +65,7 @@
   border: 1px solid rgb(127 140 131 / 0.3);
   color: inherit;
   font: 600 13px/18px var(--fonte-texto);
+  white-space: nowrap;
 }
 
 /* computador: cartão sóbrio, sem faixa de cor cheia */
@@ -63,13 +76,56 @@
     border: 1px solid var(--linha);
     border-radius: var(--raio-cartao);
     box-shadow: var(--sombra-1);
+    overflow: hidden;
+  }
+  .sales::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--cor-primaria);
+  }
+  .salesHead {
+    color: var(--texto-secundario);
+  }
+  .salesHead > svg {
+    color: var(--texto-secundario);
+  }
+  .salesValue {
+    font-size: 44px;
+    line-height: 48px;
+  }
+  .split {
+    margin-top: 6px;
+    padding-top: var(--esp-4);
   }
   .sales small,
-  .salesSub {
+  .salesSub,
+  .split small {
     color: var(--texto-secundario);
   }
   .split {
     border-top-color: var(--linha);
+  }
+  .split > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: var(--esp-3);
+    border-left: 2px solid var(--linha);
+  }
+  .split > span:first-child {
+    border-left-color: var(--cor-primaria);
+  }
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .sales:hover {
+    border-color: var(--linha-forte);
+    box-shadow: var(--sombra-2);
+  }
+  .sales:hover .salesHead > svg {
+    transform: translateX(3px);
   }
 }
 

@@ -12,6 +12,7 @@ import { plural } from '@/domain/catalog'
 import { staffOrdersStore } from '@/services/gestao/orders'
 import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../shared/OpsBits'
+import s from './Pedidos.module.css'
 
 type Tab = Exclude<StaffOrderStatus, 'delivered'>
 
@@ -46,7 +47,7 @@ export function Pedidos() {
   return (
     <div className={o.screen}>
       <PageHeader title="Pedidos" sub="Loja e balcão, do dia" />
-      <main className={o.main} style={{ gap: 16 }}>
+      <main className={o.main}>
         <FilterChips
           label="Filtrar por situação"
           value={tab}
@@ -70,34 +71,42 @@ export function Pedidos() {
   )
 }
 
+/*
+ * D22: o cartão do pedido deixa de ser tudo span inline.
+ * Esquerda: número do pedido como âncora + cliente. Direita: total com peso.
+ * No cartão novo, o pedido "Novo" ganha borda de destaque — a fila que pede ação salta.
+ */
 function OrderCard({ order }: { order: StaffOrder }) {
   const tag = orderTag[order.status]
   const delivery = order.fulfillment === 'delivery'
   return (
-    <Link to={`/gestao/pedidos/${order.id}`} className={o.card}>
-      <span className={o.cardHead}>
-        <span className={o.num} style={{ fontWeight: 600, fontSize: 17 }}>
-          #{order.number} · {order.customer.name}
+    <Link to={`/gestao/pedidos/${order.id}`} className={`${s.card} ${order.status === 'new' ? s.fresh : ''}`}>
+      <div className={s.top}>
+        <span className={s.who}>
+          <span className={s.number}>#{order.number}</span>
+          <span className={s.customer}>{order.customer.name}</span>
         </span>
         <Tag tone={tag.tone}>{tag.label}</Tag>
-      </span>
-      <span className={o.cardMeta}>
+      </div>
+      <div className={s.meta}>
         <span
           aria-hidden="true"
-          className={o.metaTile}
+          className={s.metaTile}
           style={{ background: delivery ? 'var(--info-fundo)' : 'var(--atencao-fundo)', color: delivery ? 'var(--info)' : 'var(--atencao)' }}
         >
           <Icon name={delivery ? 'entregas' : 'local'} size={16} />
         </span>
-        <span>
+        <span className={s.metaText}>
           {delivery ? 'Entrega' : 'Retirada'} · {plural(order.items.reduce((n, i) => n + i.quantity, 0), 'item', 'itens')} · {hourMinute(order.createdAt)}
           {order.courierName ? ` · com ${order.courierName}` : ''}
         </span>
-      </span>
-      <span className={o.cardHead} style={{ font: 'var(--apoio)' }}>
-        <span className={o.secondary}>{order.paid ? `${order.paymentLabel} · pago` : order.paymentLabel}</span>
-        <b className={o.num}>{formatCents(staffTotal(order))}</b>
-      </span>
+      </div>
+      <div className={s.foot}>
+        <span className={s.pay}>
+          {order.paid ? `${order.paymentLabel} · pago` : order.paymentLabel}
+        </span>
+        <b className={s.total}>{formatCents(staffTotal(order))}</b>
+      </div>
     </Link>
   )
 }

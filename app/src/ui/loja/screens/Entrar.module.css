@@ -8,16 +8,28 @@
   width: 100%;
   height: var(--toque-principal);
   border-radius: var(--raio-campo);
-  border: 1.5px solid var(--linha);
+  border: 1.5px solid var(--linha-forte);
   background: var(--superficie);
   text-align: center;
-  font: 600 22px/28px var(--fonte-texto);
+  font: 700 24px/28px var(--fonte-titulo);
+  font-variant-numeric: tabular-nums;
   color: var(--texto);
+  transition:
+    border-color var(--dur-1) var(--ease-saida),
+    box-shadow var(--dur-1) var(--ease-saida);
 }
 
+/* D22: foco de código igual ao dos campos (anel verde), não borda tinta */
 .digit:focus-visible {
   outline: none;
-  border-color: var(--cor-tinta);
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px var(--cor-primaria-suave);
+}
+
+/* D22: no lugar do style inline `<form className={l.main} style={{ padding: 0, gap: 20 }}>` */
+.formInner {
+  padding: 0;
+  gap: 20px;
 }
 
 .divider {

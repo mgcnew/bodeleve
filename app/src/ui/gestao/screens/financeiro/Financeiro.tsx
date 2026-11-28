@@ -50,8 +50,8 @@ export function Financeiro() {
               <Box>
                 {overdue.map((e) => (
                   <Link key={e.id} to={`/gestao/financeiro/contas/${e.id}`} className={s.item}>
-                    <span style={{ flex: '1 1 0', minWidth: 0 }}>
-                      <span className={o.bold} style={{ display: 'block' }}>{e.description}</span>
+                    <span className={s.itemMain}>
+                      <span className={s.itemTitle}>{e.description}</span>
                       <span className={o.small}>
                         Venceu em {shortDate(e.dueDate)} · {overdueDays(e)} {overdueDays(e) === 1 ? 'dia' : 'dias'} de atraso
                       </span>
@@ -65,8 +65,8 @@ export function Financeiro() {
                 ))}
                 {today.length > 0 && (
                   <Link to="/gestao/financeiro/contas" className={s.item}>
-                    <span style={{ flex: '1 1 0', minWidth: 0 }}>
-                      <span className={o.bold} style={{ display: 'block' }}>
+                    <span className={s.itemMain}>
+                      <span className={s.itemTitle}>
                         {today.length === 1 ? '1 conta vence hoje' : `${today.length} contas vencem hoje`}
                       </span>
                       <span className={o.small}>{today.map((e) => e.counterpart).join(' e ')}</span>
@@ -95,8 +95,8 @@ export function Financeiro() {
                   <div key={d.day} className={s.day}>
                     <span className={s.dayLabel}>{d.label || shortDate(daysFromToday(Number(d.day)))}</span>
                     <span className={s.dayText}>{d.text}</span>
-                    <span style={{ textAlign: 'right' }}>
-                      <b style={{ display: 'block', color: d.netCents > 0 ? 'var(--sucesso)' : undefined }}>
+                    <span className={s.dayValue}>
+                      <b style={{ color: d.netCents > 0 ? 'var(--sucesso)' : undefined }}>
                         {d.netCents > 0 ? '+' : '−'} {formatCents(Math.abs(d.netCents))}
                       </b>
                       <span className={o.small}>saldo {formatCents(d.balanceCents)}</span>
@@ -112,7 +112,7 @@ export function Financeiro() {
             )}
           </section>
         </div>
-        <div style={{ display: 'flex', gap: 8, maxWidth: 480 }}>
+        <div className={s.actions}>
           <ButtonLink to="/gestao/financeiro/contas" variant="secondary" block>
             Contas
           </ButtonLink>

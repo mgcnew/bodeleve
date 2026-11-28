@@ -73,7 +73,7 @@ export function Vender() {
   }
 
   const editWeight = (itemId: string) => {
-    const x = sellable.find((s) => s.item.id === itemId)
+    const x = sellable.find((v) => v.item.id === itemId)
     const l = cart.lines.find((c) => c.itemId === itemId)
     if (!x || !l) return
     setGrams(l.grams ?? 500)
@@ -98,45 +98,47 @@ export function Vender() {
         ))}
       </div>
       <div className={s.split}>
-        <main style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 12, minWidth: 0 }}>
-          {tab === 'cat' && (
-            <FilterChips label="Categoria" value={cat} onChange={setCat} options={categories.filter((c) => !['temperos', 'bebidas'].includes(c.id)).map((c) => ({ value: c.id, label: c.name }))} />
-          )}
-          {tab === 'search' && (
-            <div role="search" style={{ display: 'flex', alignItems: 'center', gap: 10, height: 48, padding: '0 16px', borderRadius: 999, background: 'var(--superficie)', border: '1px solid var(--cor-primaria)', boxShadow: '0 0 0 3px var(--cor-primaria-suave)' }}>
-              <Icon name="buscar" size={20} />
-              <input autoFocus type="search" aria-label="Buscar produto" placeholder="Nome do produto" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: '1 1 0', minWidth: 0, border: 0, background: 'transparent', font: 'var(--corpo)', outline: 'none' }} />
-            </div>
-          )}
-          {visible.length > 0 ? (
-            <div className={s.tiles}>
-              {visible.map((x) => (
-                <button
-                  key={x.item.id}
-                  type="button"
-                  className={s.tile}
-                  aria-label={`${x.item.name}, ${formatCents(x.item.priceCents!)}${x.item.soldByWeight ? ' por quilo' : ''}, estoque ${formatQty(x.available, x.item.unit)}`}
-                  onClick={() => tap(x)}
-                >
-                  <span className={s.tileName}>{x.item.name}</span>
-                  <span className={s.tileFoot}>
-                    <b>
-                      {formatCents(x.item.priceCents!)}
-                      {x.item.soldByWeight ? '/kg' : ''}
-                    </b>
-                    <span className={`${s.stock} ${x.low ? s.stockLow : ''}`}>{x.low && 'Baixo · '}{formatQty(x.available, x.item.unit)}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <EmptyState icon="buscar" title={tab === 'search' && !q.trim() ? 'Digite o nome do produto' : 'Nenhum produto aqui'} text={tab === 'fav' ? 'Marque produtos como favoritos no cadastro.' : undefined} />
-          )}
-          <p className={o.muted}>Toque para somar 1. Produtos por peso pedem o peso antes.</p>
-          <p className={`${o.muted} ${s.keysHelp}`}>
-            Teclado: <kbd>/</kbd> busca · <kbd>F4</kbd> cobra
-          </p>
-        </main>
+        <div className={s.start}>
+          <main className={s.benchMain}>
+            {tab === 'cat' && (
+              <FilterChips label="Categoria" value={cat} onChange={setCat} options={categories.filter((c) => !['temperos', 'bebidas'].includes(c.id)).map((c) => ({ value: c.id, label: c.name }))} />
+            )}
+            {tab === 'search' && (
+              <div role="search" className={s.search}>
+                <Icon name="buscar" size={20} />
+                <input autoFocus type="search" aria-label="Buscar produto" placeholder="Nome do produto" value={q} onChange={(e) => setQ(e.target.value)} />
+              </div>
+            )}
+            {visible.length > 0 ? (
+              <div className={s.tiles}>
+                {visible.map((x) => (
+                  <button
+                    key={x.item.id}
+                    type="button"
+                    className={s.tile}
+                    aria-label={`${x.item.name}, ${formatCents(x.item.priceCents!)}${x.item.soldByWeight ? ' por quilo' : ''}, estoque ${formatQty(x.available, x.item.unit)}`}
+                    onClick={() => tap(x)}
+                  >
+                    <span className={s.tileName}>{x.item.name}</span>
+                    <span className={s.tileFoot}>
+                      <b>
+                        {formatCents(x.item.priceCents!)}
+                        {x.item.soldByWeight ? '/kg' : ''}
+                      </b>
+                      <span className={`${s.stock} ${x.low ? s.stockLow : ''}`}>{x.low && 'Baixo · '}{formatQty(x.available, x.item.unit)}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <EmptyState icon="buscar" title={tab === 'search' && !q.trim() ? 'Digite o nome do produto' : 'Nenhum produto aqui'} text={tab === 'fav' ? 'Marque produtos como favoritos no cadastro.' : undefined} />
+            )}
+            <p className={o.muted}>Toque para somar 1. Produtos por peso pedem o peso antes.</p>
+            <p className={`${o.muted} ${s.keysHelp}`}>
+              Teclado: <kbd>/</kbd> busca · <kbd>F4</kbd> cobra
+            </p>
+          </main>
+        </div>
 
         <aside className={s.aside} aria-label="Sacola">
           <h2 className={o.h2}>Sacola</h2>
@@ -144,7 +146,7 @@ export function Vender() {
             <p className={o.muted}>Toque num produto para começar a venda.</p>
           ) : (
             <>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul className={s.cartLines}>
                 {cart.lines.map((l) => (
                   <CartLineView key={l.itemId} line={l} onQty={(n) => setLineQty(l.itemId, n)} onWeight={() => editWeight(l.itemId)} />
                 ))}

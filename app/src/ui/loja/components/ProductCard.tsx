@@ -7,6 +7,7 @@ import type { Product } from '@/domain/catalog'
 import { formatCents } from '@/domain/money'
 import { useCart } from '../state/cart'
 import l from '../loja.module.css'
+import p from '../photo.module.css'
 import s from './ProductCard.module.css'
 
 /** Foto do produto; sem foto (ou se a imagem não abrir) mostra o marcador do espaço (P-P) */
@@ -28,7 +29,7 @@ export function ProductPhoto({
   const [failed, setFailed] = useState(false)
   if (src && !failed) {
     return (
-      <div className={`${l.photo} ${l.photoImg} ${className ?? ''}`}>
+      <div className={`${p.photo} ${p.photoImg} ${className ?? ''}`}>
         <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       </div>
     )
@@ -37,7 +38,7 @@ export function ProductPhoto({
     <div
       role="img"
       aria-label={label === '[FOTO DA CASA]' ? 'Espaço para foto da casa' : 'Espaço para foto do produto'}
-      className={`${l.photo} ${white ? l.photoWhite : ''} ${className ?? ''}`}
+      className={`${p.photo} ${white ? p.photoWhite : ''} ${className ?? ''}`}
       data-origin={origin}
     >
       {label}
@@ -96,8 +97,8 @@ export function ProductCardSkeleton() {
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <div className={l.grid}>
-      {products.map((p) => (
-        <ProductCard key={p.id} product={p} />
+      {products.map((prod) => (
+        <ProductCard key={prod.id} product={prod} />
       ))}
     </div>
   )
@@ -118,10 +119,10 @@ export function ProductRow({ product }: { product: Product }) {
     <Link to={`/produto/${product.id}`} className={s.row}>
       <ProductPhoto className={s.rowPhoto} label="" src={product.photoUrl} alt={product.name} origin={product.origin} />
       <span className={s.rowText}>
-        <span style={{ fontWeight: 600 }}>{product.name}</span>
+        <span className={s.rowName}>{product.name}</span>
         <span className={s.size}>{product.sizeLabel}</span>
       </span>
-      <span className={s.price}>{formatCents(product.priceCents)}</span>
+      <span className={s.rowPrice}>{formatCents(product.priceCents)}</span>
     </Link>
   )
 }

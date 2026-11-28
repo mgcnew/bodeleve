@@ -33,6 +33,7 @@ export function Inicio() {
   const expiringRows = rows.filter((r) => r.expiring.length > 0)
   const names = (l: string[], n: number) => (l.length > n ? `${l.slice(0, n).join(', ')} e mais ${l.length - n}` : l.join(', '))
   const oldest = fresh.reduce<string | null>((acc, x) => (!acc || x.createdAt < acc ? x.createdAt : acc), null)
+  const actions = overdue.length + dueToday.length + expiringRows.length + low.length + fresh.length
 
   return (
     <div className={o.screen}>
@@ -46,86 +47,85 @@ export function Inicio() {
       <main className={o.main}>
         <div className={s.cols}>
           <div className={s.col}>
-          {/* H-G3 — vendas do dia separadas em balcão e internet, comparadas com ontem no mesmo horário */}
-          <Link to="/gestao/relatorios" className={s.sales}>
-            <span className={s.salesHead}>
-              <span>Vendas de hoje</span>
-              <Icon name="avancar" size={18} />
-            </span>
-            <span className={s.salesValue}>{formatCents(salesToday.total)}</span>
-            <span className={s.salesSub}>
-              {salesToday.count} {salesToday.count === 1 ? 'venda' : 'vendas'} · ontem até esta hora: {formatCents(yesterdaySameTime)}
-            </span>
-            <span className={s.split}>
-              <span>
-                <small>Balcão · {salesToday.counter.count}</small>
-                <b>{formatCents(salesToday.counter.total)}</b>
+            {/* H-G3 — vendas do dia separadas em balcão e internet, comparadas com ontem no mesmo horário */}
+            <Link to="/gestao/relatorios" className={s.sales}>
+              <span className={s.salesHead}>
+                <span>Vendas de hoje</span>
+                <Icon name="avancar" size={18} />
               </span>
-              <span>
-                <small>Internet · {salesToday.online.count}</small>
-                <b>{formatCents(salesToday.online.total)}</b>
+              <span className={s.salesValue}>{formatCents(salesToday.total)}</span>
+              <span className={s.salesSub}>
+                {salesToday.count} {salesToday.count === 1 ? 'venda' : 'vendas'} · ontem até esta hora: {formatCents(yesterdaySameTime)}
               </span>
-            </span>
-          </Link>
+              <span className={s.split}>
+                <span>
+                  <small>Balcão · {salesToday.counter.count}</small>
+                  <b>{formatCents(salesToday.counter.total)}</b>
+                </span>
+                <span>
+                  <small>Internet · {salesToday.online.count}</small>
+                  <b>{formatCents(salesToday.online.total)}</b>
+                </span>
+              </span>
+            </Link>
 
-          <section className={o.section}>
-            <h2 className={o.h2}>Pede ação hoje</h2>
-            <Box>
-              {fresh.length > 0 && (
-                <ListRow
-                  icon="pedidos"
-                  tone="info"
-                  title={fresh.length === 1 ? '1 pedido novo' : `${fresh.length} pedidos novos`}
-                  sub={`Aguardando aceite · o mais antigo há ${oldest ? minutesAgo(oldest) : 0} min`}
-                  to="/gestao/pedidos"
-                />
-              )}
-              {overdue.map((e) => (
-                <ListRow
-                  key={e.id}
-                  icon="alerta"
-                  tone="error"
-                  title={`${e.description} atrasado`}
-                  sub={`Venceu há ${overdueDays(e)} ${overdueDays(e) === 1 ? 'dia' : 'dias'} · ${formatCents(remaining(e))}`}
-                  to={`/gestao/financeiro/contas/${e.id}`}
-                />
-              ))}
-              {dueToday.length > 0 && (
-                <ListRow
-                  icon="financeiro"
-                  tone="warning"
-                  title={dueToday.length === 1 ? '1 conta vence hoje' : `${dueToday.length} contas vencem hoje`}
-                  sub={`${formatCents(sum(dueToday))} · ${dueToday.map((e) => e.counterpart).join(' e ')}`}
-                  to="/gestao/financeiro/contas"
-                />
-              )}
-              {expiringRows.length > 0 && (
-                <ListRow
-                  icon="validade"
-                  tone="warning"
-                  title={(() => {
-                    const n = expiringRows.reduce((acc, r) => acc + r.expiring.length, 0)
-                    return n === 1 ? '1 lote vence em até 7 dias' : `${n} lotes vencem em até 7 dias`
-                  })()}
-                  sub={names(expiringRows.map((r) => r.item.name.replace(/ \d+ ?(g|ml)$/, '')), 3)}
-                  to="/gestao/estoque"
-                />
-              )}
-              {low.length > 0 && (
-                <ListRow
-                  icon="estoque"
-                  tone="warning"
-                  title={`${low.length} ${low.length === 1 ? 'item com' : 'itens com'} estoque baixo`}
-                  sub={names(low.map((r) => r.item.name.replace(/ \d+ ?(g|ml)$/, '')), 2)}
-                  to="/gestao/estoque"
-                />
-              )}
-              {overdue.length + dueToday.length + expiringRows.length + low.length + fresh.length === 0 && (
-                <p className={o.muted} style={{ padding: '12px 0' }}>Nada pede ação agora.</p>
-              )}
-            </Box>
-          </section>
-
+            <section className={o.section}>
+              <h2 className={o.h2}>Pede ação hoje</h2>
+              <Box>
+                {fresh.length > 0 && (
+                  <ListRow
+                    icon="pedidos"
+                    tone="info"
+                    title={fresh.length === 1 ? '1 pedido novo' : `${fresh.length} pedidos novos`}
+                    sub={`Aguardando aceite · o mais antigo há ${oldest ? minutesAgo(oldest) : 0} min`}
+                    to="/gestao/pedidos"
+                  />
+                )}
+                {overdue.map((e) => (
+                  <ListRow
+                    key={e.id}
+                    icon="alerta"
+                    tone="error"
+                    title={`${e.description} atrasado`}
+                    sub={`Venceu há ${overdueDays(e)} ${overdueDays(e) === 1 ? 'dia' : 'dias'} · ${formatCents(remaining(e))}`}
+                    to={`/gestao/financeiro/contas/${e.id}`}
+                  />
+                ))}
+                {dueToday.length > 0 && (
+                  <ListRow
+                    icon="financeiro"
+                    tone="warning"
+                    title={dueToday.length === 1 ? '1 conta vence hoje' : `${dueToday.length} contas vencem hoje`}
+                    sub={`${formatCents(sum(dueToday))} · ${dueToday.map((e) => e.counterpart).join(' e ')}`}
+                    to="/gestao/financeiro/contas"
+                  />
+                )}
+                {expiringRows.length > 0 && (
+                  <ListRow
+                    icon="validade"
+                    tone="warning"
+                    title={(() => {
+                      const n = expiringRows.reduce((acc, r) => acc + r.expiring.length, 0)
+                      return n === 1 ? '1 lote vence em até 7 dias' : `${n} lotes vencem em até 7 dias`
+                    })()}
+                    sub={names(expiringRows.map((r) => r.item.name.replace(/ \d+ ?(g|ml)$/, '')), 3)}
+                    to="/gestao/estoque"
+                  />
+                )}
+                {low.length > 0 && (
+                  <ListRow
+                    icon="estoque"
+                    tone="warning"
+                    title={`${low.length} ${low.length === 1 ? 'item com' : 'itens com'} estoque baixo`}
+                    sub={names(low.map((r) => r.item.name.replace(/ \d+ ?(g|ml)$/, '')), 2)}
+                    to="/gestao/estoque"
+                  />
+                )}
+                {actions === 0 && (
+                  <p className={o.muted} style={{ padding: '12px 0' }}>Nada pede ação agora.</p>
+                )}
+              </Box>
+            </section>
           </div>
           <section className={o.section}>
             <h2 className={o.h2}>Hoje na casa</h2>

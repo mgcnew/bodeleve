@@ -3,6 +3,8 @@
  * Use estas variáveis no código; não redigite valores soltos.
  * Fonte: Geist (títulos e interface, 400–700), via Google Fonts.
  * Renovação visual de 2026-11-18 (D18): paleta nova, verde-folha como ação.
+ * Passada de consistência de 2026-11-20 (D22): raios, sombras e movimento afinados,
+ * faixa de topo colorida só até 768 px (tablet já entra no modo sóbrio).
  */
 :root {
   /* Marca */
@@ -60,42 +62,52 @@
   --raio-folha: 24px;    /* bottom sheets, modais */
   --raio-pilula: 999px;  /* chips, selos */
 
-  /* Profundidade: só em menus, folhas e hover */
-  --sombra-1: 0 1px 2px rgb(20 27 23 / 0.06), 0 1px 1px rgb(20 27 23 / 0.04);
-  --sombra-2: 0 6px 16px rgb(20 27 23 / 0.1), 0 2px 4px rgb(20 27 23 / 0.06);
-  --sombra-3: 0 18px 48px rgb(20 27 23 / 0.18), 0 4px 12px rgb(20 27 23 / 0.08);
+  /* Profundidade: só em menus, folhas e hover. D22: realce de borda em vez de sombra pesada */
+  --sombra-1: 0 1px 2px rgb(20 27 23 / 0.05);
+  --sombra-2: 0 4px 14px -4px rgb(20 27 23 / 0.12), 0 1px 3px rgb(20 27 23 / 0.06);
+  --sombra-3: 0 24px 60px -12px rgb(20 27 23 / 0.28), 0 6px 16px -4px rgb(20 27 23 / 0.1);
+  --realce: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
   /* Movimento: curto, ease-out; desligado com prefers-reduced-motion */
   --brilho: rgb(255 255 255 / 0.65);      /* faixa de brilho do esqueleto */
   --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrada: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-1: 120ms;
   --dur-2: 200ms;
 
-  /* Toque */
+  /* Toque (D17) */
   --toque-min: 44px;      /* mínimo de qualquer controle */
   --toque-acao: 48px;     /* botões comuns */
   --toque-principal: 56px;/* ação principal de rodapé, PDV, entregas */
 
-  /* Barra de topo: faixa de cor no celular, branca e sóbria no computador */
+  /* Barra de topo: faixa de cor no celular, branca e sóbria a partir de 768 px */
   --barra-fundo: var(--cor-floresta);
   --barra-texto: #FFFFFF;
   --barra-texto-suave: #BFE3CF;
   --barra-linha: transparent;
+  --barra-raio: var(--raio-folha);  /* canto arredondado da faixa no celular (D22) */
+
+  /* D22 — assinatura da casa na loja: cor de feira, só preenchimento */
+  --cor-feira: var(--cor-amarelo);
+  --cor-feira-tinta: var(--cor-floresta);
 
   /* Pontos de quebra */
   --bp-tablet: 768px;
   --bp-desktop: 1024px;
 }
 
+/* D22: o tablet (768–1023) já é modo sóbrio: faixa branca, igual ao computador */
 @media (min-width: 768px) {
   :root {
     --barra-fundo: var(--superficie);
     --barra-texto: var(--texto);
     --barra-texto-suave: var(--texto-secundario);
     --barra-linha: var(--linha);
+    --barra-raio: 0px;
   }
 }
 
+/* D22: no computador a escala desce um degrau e o raio do cartão fica um pouco mais firme que o campo */
 @media (min-width: 1024px) {
   :root {
     --raio-campo: 8px;
@@ -133,3 +145,7 @@
   --sombra-3: 0 18px 48px rgb(0 0 0 / 0.6), 0 4px 12px rgb(0 0 0 / 0.4);
   --brilho: rgb(255 255 255 / 0.07);
 }
+
+/* D22: no tema escuro o preenchimento amarelo da loja não muda (regra de D20);
+   o texto sobre ele continua floresta, que segue legível */
+

@@ -1,3 +1,4 @@
+/* Selo de origem: pílula cheia, texto sempre branco sobre preenchimento escuro (contraste medido em DESIGN_SYSTEM.md) */
 .seal {
   display: inline-block;
   padding: 3px 10px;
@@ -20,12 +21,25 @@
   background: var(--texto-secundario);
 }
 
+/* D22: etiqueta de status ganha um ponto de cor antes do texto.
+   O texto continua dizendo o estado sozinho (cor nunca é o único sinal). */
 .tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px;
   border-radius: var(--raio-pilula);
   font: 600 13px/18px var(--fonte-texto);
   white-space: nowrap;
+}
+
+.tag::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--raio-pilula);
+  background: currentColor;
 }
 
 .success {

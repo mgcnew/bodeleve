@@ -31,7 +31,8 @@
   line-height: 22px;
 }
 
+/* D22: o total da linha com peso, e o preço unitário um degrau abaixo */
 .itemTotal {
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

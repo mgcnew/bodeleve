@@ -1,3 +1,4 @@
+/* D22: painel da marca com textura discreta de lona (só gradientes, sem imagem) */
 .page {
   min-height: 100dvh;
   display: flex;
@@ -6,6 +7,9 @@
 }
 
 .brandPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   flex: none;
   display: flex;
   flex-direction: column;
@@ -14,6 +18,16 @@
   background: var(--cor-floresta);
   color: #FFFFFF;
   border-radius: 0 0 var(--raio-folha) var(--raio-folha);
+}
+
+.brandPanel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0% 100%, rgb(255 255 255 / 0.08), transparent 55%),
+    repeating-linear-gradient(115deg, transparent 0 26px, rgb(255 255 255 / 0.02) 26px 27px);
 }
 
 .brand {
