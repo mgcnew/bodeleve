@@ -178,3 +178,12 @@
     font: 600 14px/20px var(--fonte-texto);
   }
 }
+
+/* tamanho pequeno: ações dentro de linhas e painéis do computador */
+.s {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--raio-campo);
+  font: 600 13px/18px var(--fonte-texto);
+  gap: 6px;
+}

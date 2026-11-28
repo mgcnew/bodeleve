@@ -13,9 +13,11 @@ import { sessionStore } from '@/services/gestao/session'
 import o from '@/styles/ops.module.css'
 import { Kpi, ListRow } from '../../shared/OpsBits'
 import s from './Inicio.module.css'
+import { useMediaQuery } from '@/lib/useMediaQuery'
+import { InicioDesktop } from './InicioDesktop'
 
 // H-G2 — Início mostra primeiro "Pede ação hoje"; faturamento do mês e gráficos ficam em Relatórios
-export function Inicio() {
+function InicioMobile() {
   const { today: salesToday, yesterdaySameTime } = useSalesReport()
   const orders = staffOrdersStore.useStore()
   const session = sessionStore.useStore()
@@ -146,4 +148,10 @@ export function Inicio() {
       </main>
     </div>
   )
+}
+
+/** Celular e tablet: a tela de sempre. Computador (1024 px ou mais): painel próprio, pensado para trabalhar. */
+export function Inicio() {
+  const desktop = useMediaQuery('(min-width: 1024px)')
+  return desktop ? <InicioDesktop /> : <InicioMobile />
 }

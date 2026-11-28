@@ -8,14 +8,14 @@ type Variant = 'primary' | 'secondary' | 'quiet' | 'danger'
 type Look = {
   variant?: Variant
   /** l = 56 px: ação principal de rodapé, PDV e entregas */
-  size?: 'm' | 'l'
+  size?: 's' | 'm' | 'l'
   block?: boolean
   /** rótulo à esquerda e valor à direita (ex.: "Continuar · R$ 81,20") */
   spread?: boolean
 }
 
 function cls({ variant = 'primary', size = 'm', block, spread }: Look, extra?: string) {
-  return [styles.btn, styles[variant], size === 'l' && styles.l, block && styles.block, spread && styles.spread, extra]
+  return [styles.btn, styles[variant], size === 'l' && styles.l, size === 's' && styles.s, block && styles.block, spread && styles.spread, extra]
     .filter(Boolean)
     .join(' ')
 }

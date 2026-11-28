@@ -196,6 +196,15 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Não muda | Celular, tablet, telas de toque e a loja. |
 | Conferido | Capturas em 1440 px (Início, Entregas, Pedidos, Produtos, Produto, Estoque, Financeiro, PDV) e ausência de estouro de largura em 1024, 1280 e 1920 px em 19 telas. |
 
+## Início do computador (2026-11-28, D25)
+
+| Item | Situação |
+|---|---|
+| Painel | **Feito**: em 1024 px ou mais, Início é outra tela (`InicioDesktop`): faixa com vendas de hoje (e % contra ontem), pedidos em aberto, a pagar hoje e a receber na semana; três colunas: **Pedidos** (Aceitar, Conferir e Cliente retirou na própria linha), **Pede ação hoje** (atrasos, contas, lotes e estoque por urgência) e **Vendas · 7 dias** (gráfico de barras, balcão x internet e atalhos); embaixo, **Próximos vencimentos**. Em 1024 a 1359 px as colunas se reorganizam. |
+| Celular e tablet | **Sem mudança**: a tela anterior continua. A escolha é feita por largura (`useMediaQuery`). |
+| Pedido a prazo | O botão Aceitar fica desligado se o cliente pediu a prazo e não tem prazo (mesma regra da tela do pedido). |
+| Próximas telas | As demais telas do computador seguem a escala densa de D24; a ideia é redesenhar uma a uma (Pedidos, Estoque, Financeiro...). |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
