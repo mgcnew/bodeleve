@@ -171,6 +171,14 @@ Limites: sem limite de crédito por cliente, sem juros e sem aviso de atraso.
 
 Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é apagado sozinho). Sem o Supabase (dados de exemplo) a foto fica só no aparelho e não aparece na loja de exemplo, que é outro cadastro. A foto da casa (página "Sobre") e o logotipo continuam como marcador.
 
+## Publicação na Vercel
+
+- **Projeto**: Root Directory `app`, Framework Vite, Build `npm run build`, Output `dist`, Node 22. Deixe ligada a opção "Include source files outside of the Root Directory" (o app lê `design/tokens.css`, que fica fora de `app/`).
+- **Variáveis de ambiente** (Production e Preview): só duas, `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a chave "publishable" é feita para ir no navegador). **Não** criar as `VITE_DEV_*`: são senhas de teste e tudo com prefixo `VITE_` pode ir para o arquivo público.
+- **Rotas**: `app/vercel.json` manda qualquer endereço (`/gestao`, `/pdv`, `/pedidos/…`) para o app; sem ele, abrir ou recarregar uma página interna dá 404.
+- **Supabase** (Authentication > URL Configuration): Site URL = o endereço da Vercel; Redirect URLs com o endereço e `/gestao/redefinir-senha`. Sem isso, o link de "esqueci minha senha" não volta para o app.
+- **Atenção**: o projeto Supabase atual é o de desenvolvimento (tem pedidos e usuários de teste). Para uso de verdade, crie outro projeto, aplique o esquema e os arquivos em `supabase/patches/`, e use as chaves dele na Vercel.
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
