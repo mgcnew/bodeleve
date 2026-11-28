@@ -205,6 +205,15 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Pedido a prazo | O botão Aceitar fica desligado se o cliente pediu a prazo e não tem prazo (mesma regra da tela do pedido). |
 | Próximas telas | As demais telas do computador seguem a escala densa de D24; a ideia é redesenhar uma a uma (Pedidos, Estoque, Financeiro...). |
 
+## Pedidos do computador (2026-11-28, D26)
+
+| Item | Situação |
+|---|---|
+| Tela | **Feito**: em 1024 px ou mais, Pedidos é uma tela só com lista à esquerda (busca por número, nome ou celular; abas Novos, Em preparo, Prontos, Em rota e Concluídos com contagem) e o pedido aberto à direita: andamento em 4 passos, cartões de cliente, entrega e pagamento, e tabela de itens com lote e total. O endereço acompanha a seleção (`/gestao/pedidos/:id`). |
+| Ações | **Feito**: Aceitar e separar, conferência item a item, Marcar como pronto, Desfazer, Cliente retirou e Atribuir entregador no topo do pedido, com as mesmas regras do celular, incluindo pedido a prazo (bloqueio sem prazo, trocar o pagamento, marcar como a prazo). Depois de aceitar, abre o próximo pedido da fila. |
+| Teclado | ↑ ↓ trocam de pedido; A aceita o pedido novo selecionado. |
+| Celular e tablet | **Sem mudança** (a escolha é pela largura da tela). |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
