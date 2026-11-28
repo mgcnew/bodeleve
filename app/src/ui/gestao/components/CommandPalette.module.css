@@ -12,7 +12,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(10 30 22 / 0.45);
+  background: rgb(22 24 29 / 0.45);
   animation: veu var(--dur-2) var(--ease-saida) both;
 }
 

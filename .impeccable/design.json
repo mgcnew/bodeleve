@@ -1,67 +1,112 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-18T12:10:16.779004Z",
+  "generatedAt": "2026-11-28T13:19:22Z",
   "title": "Design System: Bodeleve",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
-        "displayName": "Verde-folha",
-        "canonical": "#0F7A43",
+        "displayName": "Vermelho-alaranjado",
+        "canonical": "#D63A12",
         "tonalRamp": [
-          "#052514",
-          "#083D22",
-          "#0A552F",
-          "#0D6B3B",
-          "#0F7A43",
-          "#57A27B",
-          "#9FCAB4",
-          "#DBEBE3"
+          "#471306",
+          "#76200A",
+          "#A52D0E",
+          "#D43912",
+          "#D63A12",
+          "#F1795A",
+          "#F7B3A1",
+          "#FCE4DE"
         ]
       },
       "primary-pressed": {
         "role": "primary",
-        "displayName": "Verde-folha pressionado",
-        "canonical": "#0B6236",
+        "displayName": "Vermelho-alaranjado pressionado",
+        "canonical": "#B72F0A",
         "tonalRamp": [
-          "#031D10",
-          "#06311B",
-          "#084526",
-          "#0A5630",
-          "#0B6236",
-          "#549172",
-          "#9DC0AF",
-          "#DAE7E1"
+          "#491304",
+          "#791F07",
+          "#A92B09",
+          "#DA380C",
+          "#B72F0A",
+          "#F67856",
+          "#FAB29E",
+          "#FDE4DD"
         ]
       },
       "primary-soft": {
         "role": "primary",
-        "displayName": "Verde suave",
-        "canonical": "#E4F4EA",
+        "displayName": "Acento suave",
+        "canonical": "#FFF1EB",
         "tonalRamp": [
-          "#444946",
-          "#727A75",
-          "#A0ABA4",
-          "#C9D7CE",
-          "#E4F4EA",
-          "#ECF7F0",
-          "#F4FBF7",
-          "#FBFDFC"
+          "#4C1700",
+          "#802600",
+          "#B23600",
+          "#E64500",
+          "#FFF1EB",
+          "#FF824D",
+          "#FFB899",
+          "#FFE6DB"
         ]
       },
-      "forest": {
-        "role": "secondary",
-        "displayName": "Verde-floresta",
-        "canonical": "#0A3D2A",
+      "primary-text": {
+        "role": "primary",
+        "displayName": "Acento como texto",
+        "canonical": "#C2340F",
         "tonalRamp": [
-          "#03120D",
-          "#051E15",
-          "#072B1D",
-          "#093625",
-          "#0A3D2A",
-          "#54776A",
-          "#9DB1AA",
-          "#DAE2DF"
+          "#471305",
+          "#762009",
+          "#A62C0D",
+          "#D53910",
+          "#C2340F",
+          "#F27959",
+          "#F8B2A0",
+          "#FCE4DE"
+        ]
+      },
+      "graphite": {
+        "role": "secondary",
+        "displayName": "Grafite",
+        "canonical": "#16181D",
+        "tonalRamp": [
+          "#21242B",
+          "#373C48",
+          "#4D5466",
+          "#636C82",
+          "#16181D",
+          "#9AA0B2",
+          "#C5C9D3",
+          "#EBECF0"
+        ]
+      },
+      "house-green": {
+        "role": "secondary",
+        "displayName": "Verde do selo",
+        "canonical": "#1B6B43",
+        "tonalRamp": [
+          "#0F3D26",
+          "#1A6640",
+          "#248F59",
+          "#2EB773",
+          "#1B6B43",
+          "#70DBA6",
+          "#AEEACC",
+          "#E2F8ED"
+        ]
+      },
+      "fair": {
+        "role": "secondary",
+        "displayName": "Cor de feira",
+        "canonical": "#FFF0C7",
+        "tonalRamp": [
+          "#4C3800",
+          "#805D00",
+          "#B28300",
+          "#E6A800",
+          "#FFF0C7",
+          "#FFCF4D",
+          "#FFE499",
+          "#FFF5DB"
         ]
       },
       "orange": {
@@ -69,14 +114,14 @@
         "displayName": "Laranja",
         "canonical": "#E8590C",
         "tonalRamp": [
-          "#461B04",
-          "#742C06",
-          "#A23E08",
-          "#CC4E0B",
+          "#491C04",
+          "#792F06",
+          "#AA4109",
+          "#DA540B",
           "#E8590C",
-          "#EF8B55",
-          "#F6BD9E",
-          "#FCE6DB"
+          "#F68E55",
+          "#FABE9E",
+          "#FDE8DD"
         ]
       },
       "orange-text": {
@@ -84,29 +129,14 @@
         "displayName": "Laranja de texto",
         "canonical": "#B4470A",
         "tonalRamp": [
-          "#361503",
-          "#5A2405",
-          "#7E3207",
-          "#9E3E09",
+          "#481D04",
+          "#793007",
+          "#A94309",
+          "#D9560C",
           "#B4470A",
-          "#CA7E54",
-          "#E1B59D",
-          "#F4E3DA"
-        ]
-      },
-      "orange-seal": {
-        "role": "secondary",
-        "displayName": "Laranja do selo",
-        "canonical": "#C2410C",
-        "tonalRamp": [
-          "#3A1404",
-          "#612006",
-          "#882E08",
-          "#AB390B",
-          "#C2410C",
-          "#D47A55",
-          "#E7B39E",
-          "#F6E2DB"
+          "#F68F56",
+          "#FABF9E",
+          "#FDE9DD"
         ]
       },
       "yellow": {
@@ -114,89 +144,134 @@
         "displayName": "Amarelo",
         "canonical": "#F6C343",
         "tonalRamp": [
-          "#4A3B14",
-          "#7B6222",
-          "#AC882F",
-          "#D8AC3B",
+          "#493503",
+          "#7A5906",
+          "#AA7C08",
+          "#DBA00A",
           "#F6C343",
-          "#F9D57B",
-          "#FBE7B4",
-          "#FEF6E3"
+          "#F7C955",
+          "#FAE09E",
+          "#FDF4DD"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Tinta",
-        "canonical": "#141B17",
+        "canonical": "#16181D",
         "tonalRamp": [
-          "#060807",
-          "#0A0E0C",
-          "#0E1310",
-          "#121814",
-          "#141B17",
-          "#5A5F5D",
-          "#A1A4A2",
-          "#DCDDDC"
+          "#21242B",
+          "#373C48",
+          "#4D5466",
+          "#636C82",
+          "#16181D",
+          "#9AA0B2",
+          "#C5C9D3",
+          "#EBECF0"
         ]
       },
       "ops-bg": {
         "role": "neutral",
         "displayName": "Fundo de operação",
-        "canonical": "#F4F6F4",
+        "canonical": "#F7F7F5",
         "tonalRamp": [
-          "#494A49",
-          "#7A7B7A",
-          "#ABACAB",
-          "#D7D8D7",
-          "#F4F6F4",
-          "#F7F9F7",
-          "#FBFBFB",
-          "#FDFEFD"
+          "#2A2A22",
+          "#474739",
+          "#63634F",
+          "#7F7F66",
+          "#F7F7F5",
+          "#B0B09C",
+          "#D2D2C6",
+          "#EFEFEB"
         ]
       },
       "store-bg": {
         "role": "neutral",
         "displayName": "Fundo da loja",
-        "canonical": "#F6F8F5",
+        "canonical": "#FAFAF8",
         "tonalRamp": [
-          "#4A4A4A",
-          "#7B7C7A",
-          "#ACAEAC",
-          "#D8DAD8",
-          "#F6F8F5",
-          "#F9FAF8",
-          "#FBFCFB",
-          "#FEFEFE"
+          "#2D2D20",
+          "#4A4A35",
+          "#68684A",
+          "#868660",
+          "#FAFAF8",
+          "#B5B597",
+          "#D4D4C4",
+          "#F0F0EA"
+        ]
+      },
+      "soft-bg": {
+        "role": "neutral",
+        "displayName": "Fundo suave",
+        "canonical": "#F0F0EC",
+        "tonalRamp": [
+          "#2B2B22",
+          "#474738",
+          "#64644F",
+          "#808065",
+          "#F0F0EC",
+          "#B0B09B",
+          "#D2D2C6",
+          "#EFEFEB"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#ECECE7",
+        "tonalRamp": [
+          "#2B2B22",
+          "#474738",
+          "#64644F",
+          "#808065",
+          "#ECECE7",
+          "#B0B09B",
+          "#D2D2C6",
+          "#EFEFEB"
         ]
       },
       "line-strong": {
         "role": "neutral",
         "displayName": "Linha forte",
-        "canonical": "#C8D0C9",
+        "canonical": "#D6D6CF",
         "tonalRamp": [
-          "#3C3E3C",
-          "#646864",
-          "#8C928D",
-          "#B0B7B1",
-          "#C8D0C9",
-          "#D8DED9",
-          "#E9ECE9",
-          "#F7F8F7"
+          "#292923",
+          "#45453B",
+          "#606052",
+          "#7C7C6A",
+          "#D6D6CF",
+          "#ADAD9F",
+          "#D0D0C8",
+          "#EFEFEC"
         ]
       },
       "text-secondary": {
         "role": "neutral",
         "displayName": "Texto secundário",
-        "canonical": "#4E5A52",
+        "canonical": "#5C6168",
         "tonalRamp": [
-          "#171B19",
-          "#272D29",
-          "#373F39",
-          "#454F48",
-          "#4E5A52",
-          "#838C86",
-          "#B8BDBA",
-          "#E4E6E5"
+          "#242629",
+          "#3C3F44",
+          "#54585F",
+          "#6C727A",
+          "#5C6168",
+          "#A0A5AB",
+          "#C9CBCF",
+          "#ECEDEE"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Sucesso",
+        "canonical": "#0B6236",
+        "tonalRamp": [
+          "#084526",
+          "#0D733F",
+          "#12A058",
+          "#17CE72",
+          "#0B6236",
+          "#5FEDA5",
+          "#A3F5CC",
+          "#DFFBED"
         ]
       },
       "error": {
@@ -204,14 +279,14 @@
         "displayName": "Erro",
         "canonical": "#B3173A",
         "tonalRamp": [
-          "#360711",
-          "#5A0C1D",
-          "#7D1029",
+          "#440916",
+          "#710F25",
           "#9E1433",
+          "#CB1A42",
           "#B3173A",
-          "#CA5D75",
-          "#E1A2B0",
-          "#F4DCE1"
+          "#EB6180",
+          "#F3A5B6",
+          "#FBDFE6"
         ]
       },
       "info": {
@@ -219,14 +294,14 @@
         "displayName": "Info",
         "canonical": "#1D5FA8",
         "tonalRamp": [
-          "#091D32",
-          "#0E3054",
-          "#144276",
-          "#1A5494",
+          "#0B2541",
+          "#133D6D",
+          "#1A5698",
+          "#226FC4",
           "#1D5FA8",
-          "#618FC2",
-          "#A5BFDC",
-          "#DDE7F2"
+          "#67A3E5",
+          "#A8CAF0",
+          "#E1EDFA"
         ]
       },
       "hue-pink": {
@@ -234,14 +309,14 @@
         "displayName": "Rosa de categoria",
         "canonical": "#A3265B",
         "tonalRamp": [
-          "#310B1B",
-          "#52132E",
-          "#721B40",
-          "#8F2150",
+          "#3E0E23",
+          "#67183A",
+          "#912251",
+          "#BA2B68",
           "#A3265B",
-          "#BF678C",
-          "#DAA8BD",
-          "#F1DEE6"
+          "#DD6E9D",
+          "#ECACC7",
+          "#F8E2EB"
         ]
       }
     },
@@ -266,23 +341,23 @@
     "shadows": [
       {
         "name": "sombra-1",
-        "value": "0 1px 2px rgb(20 27 23 / 0.06), 0 1px 1px rgb(20 27 23 / 0.04)",
+        "value": "0 1px 2px rgb(20 27 23 / 0.05)",
         "purpose": "Botões sólidos e segmento ativo."
       },
       {
         "name": "sombra-2",
-        "value": "0 6px 16px rgb(20 27 23 / 0.1), 0 2px 4px rgb(20 27 23 / 0.06)",
+        "value": "0 4px 14px -4px rgb(20 27 23 / 0.12), 0 1px 3px rgb(20 27 23 / 0.06)",
         "purpose": "Menus e hover de cartão."
       },
       {
         "name": "sombra-3",
-        "value": "0 18px 48px rgb(20 27 23 / 0.18), 0 4px 12px rgb(20 27 23 / 0.08)",
+        "value": "0 24px 60px -12px rgb(20 27 23 / 0.28), 0 6px 16px -4px rgb(20 27 23 / 0.1)",
         "purpose": "Folha, modal e paleta de comandos."
       },
       {
         "name": "foco-campo",
-        "value": "0 0 0 3px #E4F4EA",
-        "purpose": "Anel de foco de campo, com borda verde."
+        "value": "0 0 0 3px #FFF1EB",
+        "purpose": "Anel de foco de campo, com borda de acento."
       }
     ],
     "motion": [
@@ -304,7 +379,12 @@
       {
         "name": "entra",
         "value": "opacity 0 e translateY(6px) para o repouso, 200ms",
-        "purpose": "Entrada de tela ao trocar de rota."
+        "purpose": "Entrada de tela nos ambientes de operação."
+      },
+      {
+        "name": "entra-leve",
+        "value": "opacity 0 para 1, 140ms, ease-entrada cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Troca de página da loja, sem deslocar; páginas já vistas voltam da memória (useAsync cacheKey)."
       },
       {
         "name": "brilho",
@@ -321,7 +401,7 @@
       {
         "name": "tablet",
         "value": "768px",
-        "note": "--barra-* passa de floresta para branca; folha vira janela; chips quebram linha"
+        "note": "folha vira janela; chips quebram linha; menu lateral recolhível"
       },
       {
         "name": "desktop",
@@ -329,14 +409,9 @@
         "note": "raios 12/8/16, títulos menores, barra inferior vira coluna lateral de 88px, KPIs em 4 colunas"
       },
       {
-        "name": "barra-mobile",
-        "value": "--barra-fundo #0A3D2A, texto #FFFFFF, suave #BFE3CF, linha transparent",
-        "note": "abaixo de 768px"
-      },
-      {
-        "name": "barra-tablet-desktop",
-        "value": "--barra-fundo #FFFFFF, texto #141B17, suave #4E5A52, linha #E1E6E1",
-        "note": "a partir de 768px"
+        "name": "barra",
+        "value": "--barra-fundo #FFFFFF, texto #16181D, suave #5C6168, linha #ECECE7, raio 0",
+        "note": "igual em todas as larguras (D23)"
       }
     ]
   },
@@ -345,9 +420,9 @@
       "name": "Botão primário",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ação principal, sempre verde.",
+      "description": "Ação principal, sempre no acento.",
       "html": "<button class=\"ds-btn-primary\">Fechar venda</button>",
-      "css": ".ds-btn-primary{font-family:Geist,system-ui,sans-serif;height:48px;padding:0 20px;border:0;border-radius:16px;background:var(--cor-primaria,#0F7A43);color:#fff;font-weight:600;font-size:16px;box-shadow:0 1px 2px rgb(20 27 23/.06);cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1),transform 120ms cubic-bezier(.22,1,.36,1)}.ds-btn-primary:hover{background:#0B6236}.ds-btn-primary:active{transform:scale(.98);background:#0B6236}.ds-btn-primary:focus-visible{outline:2px solid #0F7A43;outline-offset:2px}"
+      "css": ".ds-btn-primary{font-family:Geist,system-ui,sans-serif;height:48px;padding:0 20px;border:0;border-radius:16px;background:var(--cor-primaria,#D63A12);color:#fff;font-weight:600;font-size:16px;box-shadow:0 1px 2px rgb(20 27 23/.05);cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1),transform 120ms cubic-bezier(.22,1,.36,1)}.ds-btn-primary:hover{background:#B72F0A}.ds-btn-primary:active{transform:scale(.98);background:#B72F0A}.ds-btn-primary:focus-visible{outline:2px solid #D63A12;outline-offset:2px}"
     },
     {
       "name": "Botão secundário",
@@ -355,23 +430,23 @@
       "refersTo": "button-secondary",
       "description": "Ação alternativa.",
       "html": "<button class=\"ds-btn-sec\">Cancelar</button>",
-      "css": ".ds-btn-sec{font-family:Geist,system-ui,sans-serif;height:48px;padding:0 20px;border:1px solid #C8D0C9;border-radius:16px;background:#fff;color:#141B17;font-weight:600;font-size:16px;cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1)}.ds-btn-sec:hover{background:#F4F6F4;border-color:#4E5A52}.ds-btn-sec:focus-visible{outline:2px solid #0F7A43;outline-offset:2px}"
+      "css": ".ds-btn-sec{font-family:Geist,system-ui,sans-serif;height:48px;padding:0 20px;border:1px solid #D6D6CF;border-radius:16px;background:#fff;color:#16181D;font-weight:600;font-size:16px;cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1)}.ds-btn-sec:hover{background:#F7F7F5;border-color:#5C6168}.ds-btn-sec:focus-visible{outline:2px solid #D63A12;outline-offset:2px}"
     },
     {
       "name": "Campo",
       "kind": "input",
       "refersTo": "input",
-      "description": "Campo de texto de 48px com anel verde no foco.",
+      "description": "Campo de texto de 48px com anel de acento no foco.",
       "html": "<label class=\"ds-f\"><span>Nome</span><input class=\"ds-in\" placeholder=\"Maria\"></label>",
-      "css": ".ds-f{font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.ds-in{height:48px;padding:0 14px;border:1px solid #C8D0C9;border-radius:10px;background:#fff;font:400 16px Geist,system-ui,sans-serif;transition:border-color 120ms cubic-bezier(.22,1,.36,1)}.ds-in:hover{border-color:#4E5A52}.ds-in:focus-visible{outline:none;border-color:#0F7A43;box-shadow:0 0 0 3px #E4F4EA}"
+      "css": ".ds-f{font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.ds-in{height:48px;padding:0 14px;border:1px solid #D6D6CF;border-radius:10px;background:#fff;font:400 16px Geist,system-ui,sans-serif;transition:border-color 120ms cubic-bezier(.22,1,.36,1)}.ds-in:hover{border-color:#5C6168}.ds-in:focus-visible{outline:none;border-color:#D63A12;box-shadow:0 0 0 3px #FFF1EB}"
     },
     {
       "name": "Chip de filtro",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filtro em pílula; selecionado fica verde.",
+      "description": "Filtro em pílula; selecionado fica no acento.",
       "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Todos</button> <button class=\"ds-chip\" aria-pressed=\"true\">Feito na casa</button>",
-      "css": ".ds-chip{font-family:Geist,system-ui,sans-serif;height:44px;padding:0 16px;border:1px solid #C8D0C9;border-radius:999px;background:#fff;color:#141B17;font-weight:600;font-size:14px;cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1)}.ds-chip:hover{border-color:#0F7A43}.ds-chip[aria-pressed=true]{background:#0F7A43;border-color:#0F7A43;color:#fff}.ds-chip:focus-visible{outline:2px solid #0F7A43;outline-offset:2px}"
+      "css": ".ds-chip{font-family:Geist,system-ui,sans-serif;height:44px;padding:0 16px;border:1px solid #D6D6CF;border-radius:999px;background:#fff;color:#16181D;font-weight:600;font-size:14px;cursor:pointer;transition:background-color 120ms cubic-bezier(.22,1,.36,1)}.ds-chip:hover{border-color:#D63A12}.ds-chip[aria-pressed=true]{background:#D63A12;border-color:#D63A12;color:#fff}.ds-chip:focus-visible{outline:2px solid #D63A12;outline-offset:2px}"
     },
     {
       "name": "Cartão",
@@ -379,7 +454,7 @@
       "refersTo": "card",
       "description": "Cartão branco com linha fina, sem sombra.",
       "html": "<div class=\"ds-card\"><strong>Pedido 1042</strong><span>2 itens, entrega hoje</span></div>",
-      "css": ".ds-card{font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #E1E6E1;border-radius:16px;background:#fff;color:#141B17}.ds-card span{font-size:14px;color:#4E5A52}"
+      "css": ".ds-card{font-family:Geist,system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #ECECE7;border-radius:16px;background:#fff;color:#16181D}.ds-card span{font-size:14px;color:#5C6168}"
     },
     {
       "name": "Selos e etiquetas",
@@ -387,23 +462,23 @@
       "refersTo": "seal-house-made",
       "description": "Origem do produto e estado.",
       "html": "<span class=\"ds-seal\">Feito na casa</span> <span class=\"ds-tag\">Pago</span> <span class=\"ds-tag ds-w\">Vence em 3 dias</span>",
-      "css": ".ds-seal{font-family:Geist,system-ui,sans-serif;display:inline-block;padding:3px 10px;border-radius:999px;background:#0F7A43;color:#fff;font-weight:600;font-size:12px;line-height:18px}.ds-tag{font-family:Geist,system-ui,sans-serif;display:inline-block;padding:4px 10px;border-radius:999px;background:#E1F3E8;color:#0B6236;font-weight:600;font-size:13px;line-height:18px}.ds-w{background:#FFF1CC;color:#8A5A00}"
+      "css": ".ds-seal{font-family:Geist,system-ui,sans-serif;display:inline-block;padding:3px 10px;border-radius:999px;background:#1B6B43;color:#fff;font-weight:600;font-size:12px;line-height:18px}.ds-tag{font-family:Geist,system-ui,sans-serif;display:inline-block;padding:4px 10px;border-radius:999px;background:#E1F3E8;color:#0B6236;font-weight:600;font-size:13px;line-height:18px}.ds-w{background:#FFF1CC;color:#8A5A00}"
     },
     {
       "name": "Navegação inferior em pílula",
       "kind": "nav",
       "refersTo": "nav-item-active",
-      "description": "Barra do celular; aba ativa em pílula verde suave com peso 700.",
+      "description": "Barra do celular; aba ativa em pílula de acento suave com peso 700.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-it\" aria-current=\"page\" href=\"#\">Início</a><a class=\"ds-it\" href=\"#\">Pedidos</a><a class=\"ds-it\" href=\"#\">Estoque</a></nav>",
-      "css": ".ds-nav{font-family:Geist,system-ui,sans-serif;display:flex;gap:2px;padding:6px 8px;background:#fff;border-top:1px solid #E1E6E1}.ds-it{flex:1;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;color:#4E5A52;font-weight:500;font-size:12px;transition:background-color 200ms cubic-bezier(.22,1,.36,1)}.ds-it[aria-current=page]{background:#E4F4EA;color:#0B6236;font-weight:700}.ds-it:hover:not([aria-current]){background:#F4F6F4;color:#141B17}"
+      "css": ".ds-nav{font-family:Geist,system-ui,sans-serif;display:flex;gap:2px;padding:6px 8px;background:#fff;border-top:1px solid #ECECE7}.ds-it{flex:1;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;color:#5C6168;font-weight:500;font-size:12px;transition:background-color 200ms cubic-bezier(.22,1,.36,1)}.ds-it[aria-current=page]{background:#FFF1EB;color:#B72F0A;font-weight:700}.ds-it:hover:not([aria-current]){background:#F7F7F5;color:#16181D}"
     },
     {
-      "name": "Faixa de topo (celular)",
+      "name": "Barra de topo",
       "kind": "custom",
-      "refersTo": "top-bar-mobile",
-      "description": "Faixa floresta com cantos inferiores arredondados; no computador vira branca com linha.",
+      "refersTo": "top-bar",
+      "description": "Barra branca com linha fina, igual em todas as larguras.",
       "html": "<header class=\"ds-bar\"><h1>Início</h1><p>3 pedidos pedem ação</p></header>",
-      "css": ".ds-bar{font-family:Geist,system-ui,sans-serif;padding:16px 16px 24px;background:#0A3D2A;color:#fff;border-radius:0 0 24px 24px}.ds-bar h1{margin:0;font:700 26px/32px Geist,system-ui,sans-serif;letter-spacing:-.015em}.ds-bar p{margin:4px 0 0;color:#BFE3CF;font-size:14px}@media(min-width:768px){.ds-bar{background:#fff;color:#141B17;border-bottom:1px solid #E1E6E1;border-radius:0}.ds-bar p{color:#4E5A52}}"
+      "css": ".ds-bar{font-family:Geist,system-ui,sans-serif;padding:16px;background:#fff;color:#16181D;border-bottom:1px solid #ECECE7}.ds-bar h1{margin:0;font:700 26px/32px Geist,system-ui,sans-serif;letter-spacing:-.015em}.ds-bar p{margin:4px 0 0;color:#5C6168;font-size:14px}"
     },
     {
       "name": "Esqueleto",
@@ -411,41 +486,59 @@
       "refersTo": "card",
       "description": "Bloco cinza com brilho que cruza.",
       "html": "<div class=\"ds-sk\"></div>",
-      "css": ".ds-sk{position:relative;overflow:hidden;height:64px;border-radius:12px;background:#EBEFEB}.ds-sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgb(255 255 255/.65),transparent);animation:ds-b 1.4s cubic-bezier(.22,1,.36,1) infinite}@keyframes ds-b{to{transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){.ds-sk::after{animation:none}}"
+      "css": ".ds-sk{position:relative;overflow:hidden;height:64px;border-radius:12px;background:#F0F0EC}.ds-sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgb(255 255 255/.65),transparent);animation:ds-b 1.4s cubic-bezier(.22,1,.36,1) infinite}@keyframes ds-b{to{transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){.ds-sk::after{animation:none}}"
     },
     {
       "name": "Paleta de comandos",
       "kind": "custom",
       "refersTo": "sheet",
-      "description": "Ctrl/⌘ K; item ativo verde suave, teclas em kbd.",
+      "description": "Ctrl/⌘ K; item ativo acento suave, teclas em kbd.",
       "html": "<div class=\"ds-cp\"><div class=\"ds-cpf\">Buscar ou ir para...</div><div class=\"ds-cpi\">Pedidos <kbd>G</kbd><kbd>P</kbd></div></div>",
-      "css": ".ds-cp{font-family:Geist,system-ui,sans-serif;width:360px;border-radius:24px;background:#fff;box-shadow:0 18px 48px rgb(20 27 23/.18);overflow:hidden}.ds-cpf{height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #E1E6E1;color:#4E5A52}.ds-cpi{display:flex;gap:4px;align-items:center;min-height:44px;margin:8px;padding:0 12px;border-radius:10px;background:#E4F4EA;color:#0B6236;font-weight:600}kbd{height:20px;padding:0 6px;border:1px solid #C8D0C9;border-bottom-width:2px;border-radius:6px;background:#fff;color:#4E5A52;font:600 11px/18px Geist,system-ui,sans-serif}"
+      "css": ".ds-cp{font-family:Geist,system-ui,sans-serif;width:360px;border-radius:24px;background:#fff;box-shadow:0 18px 48px rgb(20 27 23/.28);overflow:hidden}.ds-cpf{height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #ECECE7;color:#5C6168}.ds-cpi{display:flex;gap:4px;align-items:center;min-height:44px;margin:8px;padding:0 12px;border-radius:10px;background:#FFF1EB;color:#B72F0A;font-weight:600}kbd{height:20px;padding:0 6px;border:1px solid #D6D6CF;border-bottom-width:2px;border-radius:6px;background:#fff;color:#5C6168;font:600 11px/18px Geist,system-ui,sans-serif}"
+    },
+    {
+      "name": "Herói da loja",
+      "kind": "custom",
+      "refersTo": "store-hero",
+      "description": "Única superfície de cor de feira; texto tinta.",
+      "html": "<section class=\"ds-hero\"><h2>Direto do Norte</h2><p>Feito na casa, toda semana.</p></section>",
+      "css": ".ds-hero{font-family:Geist,system-ui,sans-serif;padding:24px 16px;border-radius:16px;background:#FFF0C7;color:#16181D}.ds-hero h2{margin:0 0 4px;font:700 26px/32px Geist,system-ui,sans-serif;letter-spacing:-.015em}.ds-hero p{margin:0;font-size:16px}"
     }
   ],
   "narrative": {
-    "northStar": "A Casa em Folha e Floresta",
-    "overview": "**Creative North Star: \"A Casa em Folha e Floresta\"**\n\nO sistema é o padrão da categoria executado com rigor: referências de acabamento Linear e Stripe no painel, iFood e Shopify na loja. No celular, uma faixa verde-floresta no topo diz em um olhar onde a pessoa está, com chips, atalhos e cartões coloridos abaixo. No computador a mesma interface fica sóbria, clara e densa: barra de topo branca, menu lateral, tabelas com hover, teclado em primeiro plano. Uma única fonte (Geist), números tabulares, cartões brancos com linha fina e sombras só quando algo flutua.\n\nA ação principal é sempre verde-folha e fica no mesmo lugar. Laranja e amarelo são destaque e origem de produto; azul e rosa existem só como matiz de categoria e informação. O movimento é curto e some com `prefers-reduced-motion`. A direção recusa o painel cinza com um acento só e a loja de comida com textura regional decorativa. A marca aparece apenas como a palavra \"Bodeleve\"; não há logotipo.",
+    "northStar": "A Casa Clara",
+    "overview": "**Creative North Star: \"A Casa Clara\"**\n\nO sistema é o padrão da categoria executado com rigor, agora claro e leve (D23): referências de acabamento Linear e Stripe no painel, iFood e Shopify na loja. Celular e computador seguem a mesma ideia: barra de topo branca com linha fina, fundo neutro quente, cartões brancos com linha de 1 px. A cor mora num único acento vermelho-alaranjado (botões, destino ativo, contador da sacola), nos selos pequenos e no herói da loja. Uma só fonte (Geist), números tabulares, sombras só quando algo flutua.\n\nA ação principal é sempre o acento e fica no mesmo lugar. O verde saiu das faixas e dos blocos grandes: sobrevive só no selo \"Feito na casa\" e nos estados de sucesso. Grafite faz poucos blocos escuros de âncora; a cor de feira (amarelo suave) é a assinatura da loja e só aparece no herói. O movimento é curto e some com `prefers-reduced-motion`. A marca aparece apenas como a palavra \"Bodeleve\"; não há logotipo.",
     "keyCharacteristics": [
-      "Neutros frios com matiz de verde; verde-folha como única cor de ação.",
-      "Faixa de topo que muda por breakpoint (floresta no celular, branca a partir de 768 px).",
+      "Base clara neutra; um só acento vivo (`primary`) como cor de ação.",
+      "Barra de topo branca com linha fina em todas as larguras, sem faixa de cor (`--barra-*`).",
       "Raios macios no celular (16 px), firmes no computador (12 px).",
-      "Profundidade tonal e por linha; sombra só em menu, folha, modal e botões sólidos leves.",
+      "Profundidade por linha; sombra só em menu, folha, modal, hover e botões sólidos leves.",
       "Alvos de toque de 44, 48 e 56 px; cor nunca é o único sinal."
     ],
     "rules": [
       {
-        "name": "The One Action Rule",
-        "body": "Verde-folha é a única cor de ação. Laranja e amarelo destacam, mas nunca recebem clique primário.",
+        "name": "The One Accent Rule",
+        "body": "`primary` é a única cor de ação e recebe todo clique primário, uma vez por tela. Verde, grafite, laranja e amarelo nunca viram botão principal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green-In-Details Rule",
+        "body": "Verde existe só no selo Feito na casa e nos estados de sucesso; não volta a faixas, botões nem fundos grandes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fair-Color Rule",
+        "body": "`fair` é preenchimento do herói da loja e nada mais.",
         "section": "colors"
       },
       {
         "name": "The Fill-Only Rule",
-        "body": "`orange` e `yellow` não são cor de texto; texto laranja usa `orange-text`.",
+        "body": "`orange` e `yellow` não são cor de texto.",
         "section": "colors"
       },
       {
         "name": "The Pair Rule",
-        "body": "Estado semântico é sempre texto escuro sobre o fundo suave do mesmo matiz, com palavra ou ícone junto.",
+        "body": "Estado semântico é sempre texto escuro sobre o fundo suave do mesmo matiz, com palavra ou ícone junto; erro (carmim) nunca se confunde com o acento.",
         "section": "colors"
       },
       {
@@ -461,7 +554,7 @@
     ],
     "dos": [
       "**Do** usar os tokens de `design/tokens.css` por nome; nunca redigitar cor, raio ou espaço.",
-      "**Do** usar `primary` para a ação principal e manter a faixa de topo em `--barra-*` para a cor mudar por breakpoint.",
+      "**Do** usar `primary` para a ação principal, uma por tela, e a barra de topo pelos tokens `--barra-*` (branca com linha fina).",
       "**Do** manter alvos de 44 px no mínimo, 48 px em botão e campo, 56 px na ação principal.",
       "**Do** combinar cor com texto, ícone ou peso em todo estado (aba ativa, erro, etiqueta).",
       "**Do** limitar transições a 120 ou 200 ms com `--ease-saida`, em cor, fundo, sombra e transform; hover só dentro de `@media (hover: hover)`.",
@@ -471,9 +564,11 @@
     ],
     "donts": [
       "**Don't** usar laranja ou amarelo como texto; texto laranja é `orange-text`.",
+      "**Don't** trazer o verde de volta a faixas, botões ou fundos grandes, nem usar `fair` fora do herói da loja.",
+      "**Don't** pôr faixa de cor na barra de topo.",
       "**Don't** pôr sombra em cartão em repouso nem animar layout (largura, altura, posição).",
       "**Don't** usar azul ou rosa como cor de ação; são só matizes de categoria e informação.",
-      "**Don't** usar textura regional decorativa, ilustração de folha, nem painel cinza de um acento só.",
+      "**Don't** usar textura regional decorativa, ilustração de folha, nem painel cinza sem acento.",
       "**Don't** escrever hex solto em componente quando existe token.",
       "**Don't** usar a cor como único sinal nem botão de ícone sem nome acessível."
     ]

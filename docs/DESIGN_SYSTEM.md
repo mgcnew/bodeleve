@@ -43,7 +43,7 @@ Regras: amarelo e laranja de preenchimento nunca são texto; erro nunca é a cor
 
 ## Tema escuro
 
-Escolhido em Configurações > Aparência (claro, escuro ou automático); fica no aparelho e o padrão é claro. `lib/theme.ts` põe `data-theme` na raiz; os valores escuros estão no fim de `design/tokens.css`. Texto sobre preenchimento colorido usa `--branco` (igual nos dois temas); verde como texto usa `--cor-primaria-texto` e `--cor-primaria-sobre-suave`. Fundo `#0E1411`, superfície `#151D18`, texto `#E8EFEA`. Amarelo do destaque da loja e a faixa floresta não mudam.
+Escolhido em Configurações > Aparência (claro, escuro ou automático); fica no aparelho e o padrão é claro. `lib/theme.ts` põe `data-theme` na raiz; os valores escuros estão no fim de `design/tokens.css`. Texto sobre preenchimento colorido usa `--branco` (igual nos dois temas); o acento como texto usa `--cor-primaria-texto` (#FF8A63 no escuro) e `--cor-primaria-sobre-suave`. Fundo `#0F1115`, superfície `#16181D`, texto `#ECEEF1`.
 
 ## Tipografia
 
@@ -103,12 +103,12 @@ Com o Supabase, cada ambiente mostra um esqueleto no formato da tela (painel, li
 
 ## Regras de uso
 
-- Uma ação principal (terracota) por tela.
+- Uma ação principal (acento) por tela.
 - Rótulo de campo sempre visível acima; mensagem de erro diz como corrigir.
 - Bottom sheet só para escolhas curtas ligadas à tela; confirmação crítica vai em modal ou tela cheia.
 - Barra inferior some em checkout, pagamento e entrega em rota.
 - Carregamento de tela usa esqueleto no formato do conteúdo; ação em andamento mostra indicador no próprio botão.
-- Selos de origem: "Marca Bodeleve" (terracota) e "Feito na casa" (verde) aparecem na loja; "Revenda" só na gestão.
+- Selos de origem: "Marca Bodeleve" (grafite) e "Feito na casa" (verde) aparecem na loja; "Revenda" só na gestão.
 
 ## Responsivo
 

@@ -15,7 +15,7 @@ Audience/task: dono e atendente trabalhando o dia todo; cliente comprando no cel
 
 THESIS: o padrão da categoria feito com rigor. Celular com cor viva em faixas, chips e cartões; computador sóbrio, denso e limpo, com teclado e movimento curto. Recusa o painel cinza com um acento só e a loja de comida com textura "regional" decorativa.
 
-OWN-WORLD: neutros frios com matiz de verde, verde-folha como ação (#0F7A43), verde-floresta escuro como faixa no celular, laranja e amarelo como destaque, azul e rosa só como matizes de categoria e informação. Cartões brancos com linha fina; sombras suaves só em menus, folhas e hover. Fonte única Geist, números tabulares. Raios 16/12 no celular, 12/8 no computador.
+OWN-WORLD (revisto em D23, 2026-11-28): base clara e neutra, acento vermelho-alaranjado (#D63A12) como ação, barra de topo branca sem faixa de cor, verde só em selo e estados, laranja e amarelo como destaque, azul e rosa só como matizes de categoria e informação. Cartões brancos com linha fina; sombras suaves só em menus, folhas e hover. Fonte única Geist, números tabulares. Raios 16/12 no celular, 12/8 no computador.
 
 STORY: quem abre o app sabe em um olhar onde está (cor do topo no celular, menu lateral no computador), vê o que pede ação antes de gráfico e conclui a tarefa com poucos toques. Cliente compra como convidado sem atrito.
 
