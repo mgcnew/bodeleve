@@ -10,7 +10,7 @@ import s from './Institucional.module.css'
 
 export function Linha() {
   const establishment = useEstablishment()
-  const products = useAsync(() => listProducts({ origin: 'bodeleve_brand' }), [])
+  const products = useAsync(() => listProducts({ origin: 'bodeleve_brand' }), [], 'loja:linha')
   const line = establishment.brandLine
   const facts: [IconName, string, string][] = [
     ['producao', 'Onde é produzida', line.madeBy],

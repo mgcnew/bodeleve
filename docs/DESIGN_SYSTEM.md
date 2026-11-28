@@ -1,45 +1,45 @@
 # DESIGN_SYSTEM — Bodeleve
 
-Status: aprovado (D10, D11), auditado na Etapa 7 e renovado em 2026-11-18 (D18). Tokens em código: `design/tokens.css`. Os cinco quadros estão na página "Etapa 2 · Design system" do canvas Bodeleve.
+Status: aprovado (D10, D11), auditado na Etapa 7, renovado em 2026-11-18 (D18) e reajustado em 2026-11-28 (D23: claro e leve, acento vivo). Tokens em código: `design/tokens.css`. Os cinco quadros estão na página "Etapa 2 · Design system" do canvas Bodeleve.
 
 ## Direção
 
-Atualizada em 2026-11-18 (D18): **o padrão da categoria, bem executado**, no nível de acabamento de Linear e Stripe (painel), iFood e Rappi, Shopify (loja). Verde-folha como ação, neutros frios, laranja e amarelo como destaque.
+Atualizada em 2026-11-28 (D23): **claro e leve, com um acento vivo**. O verde pesado saiu das faixas e dos blocos grandes; sobram neutros quentes, branco e um acento vermelho-alaranjado nas ações. Referência de acabamento: Linear e Stripe (painel), iFood e Shopify (loja), como em D18.
 
-- **Celular**: cor viva. Faixa de topo em verde-floresta com título branco, cartões e atalhos em matizes (laranja, verde, amarelo, azul, rosa), fotos de produto com marcador tingido pela origem.
-- **Computador (≥ 768 px)**: sóbrio e denso. Topo branco com linha fina, cartões brancos, a cor fica nos estados, nos botões e no número. Menu lateral agrupado, busca por comando e atalhos de teclado.
-- Movimento curto e barato: 120 e 200 ms, ease-out, só cor, fundo, sombra, opacidade e transform. Desligado com `prefers-reduced-motion`.
+- **Celular e computador usam a mesma ideia**: barra de topo branca com linha fina, cartões brancos, fundo `#FAFAF8`. A cor mora no acento (botões, destino ativo, contador da sacola), nos selos pequenos e no destaque da loja (cor de feira, amarelo suave).
+- **Verde só em detalhes**: selo "Feito na casa", estados de sucesso e "em estoque". Não é mais a cor da marca.
+- Movimento curto e barato (120 e 200 ms). Troca de página da loja: fade de 140 ms, sem deslocar; páginas já vistas voltam na hora, sem esqueleto.
 
 Não existe logotipo oficial. A marca aparece só como a palavra "Bodeleve" em texto.
 
 ## Tokens de cor
 
-Fonte: `design/tokens.css`. Razões de contraste medidas contra o fundo em que o par é usado.
+Fonte: `design/tokens.css`. Razões de contraste medidas no par em que são usados.
 
 | Token | Hex | Uso |
 |---|---|---|
-| `cor.primaria` | #0F7A43 | Ação principal, destino ativo, selo "Feito na casa" (5,41 : 1 com branco) |
-| `cor.primaria.pressionado` | #0B6236 | Hover e toque (7,46 : 1 com branco) |
-| `cor.primaria.suave` | #E4F4EA | Item ativo, foco, opção escolhida |
-| `cor.floresta` | #0A3D2A | Faixa de topo no celular, destaques (12,25 : 1 com branco) |
-| `cor.laranja` / `.texto` / `.suave` | #E8590C / #B4470A / #FFEDD5 | Destaque; só preenchimento no primeiro; selo "Marca Bodeleve" usa #C2410C |
-| `cor.amarelo` | #F6C343 | Só preenchimento; texto floresta sobre ele (7,47 : 1) |
-| `cor.tinta` | #141B17 | Texto e foco forte |
-| `fundo.loja` / `fundo.operacao` | #F6F8F5 / #F4F6F4 | Fundos de página |
-| `fundo.suave` | #EBEFEB | Campo desligado, esqueleto, marcador de foto |
+| `cor.primaria` | #D63A12 | Acento: ação principal, destino ativo, contador (4,69 : 1 com branco) |
+| `cor.primaria.pressionado` | #B72F0A | Hover e toque |
+| `cor.primaria.suave` | #FFF1EB | Item ativo, foco, opção escolhida |
+| `cor.primaria.texto` / `.sobre.suave` | #C2340F / #B72F0A | Acento usado como texto (5,4 : 1 e 5,6 : 1) |
+| `cor.grafite` | #16181D | Poucos blocos escuros (total do PDV), selo Marca Bodeleve |
+| `cor.verde.selo` | #1B6B43 | Selo "Feito na casa" |
+| `cor.feira` | #FFF0C7 | Destaque da loja (herói), só preenchimento; texto tinta |
+| `cor.amarelo` / `cor.laranja` | #F6C343 / #E8590C | Só preenchimento |
+| `fundo.loja` / `fundo.operacao` | #FAFAF8 / #F7F7F5 | Fundos de página |
+| `fundo.suave` | #F0F0EC | Campo desligado, esqueleto |
 | `superficie` | #FFFFFF | Cartões, folhas, barras |
-| `linha` / `linha.forte` | #E1E6E1 / #C8D0C9 | Divisores / bordas de campo e botão secundário |
-| `texto` / `texto.secundario` | #141B17 / #4E5A52 | 16,13 : 1 / 6,65 : 1 sobre o fundo da operação |
+| `linha` / `linha.forte` | #ECECE7 / #D6D6CF | Divisores / bordas de campo e botão secundário |
+| `texto` / `texto.secundario` | #16181D / #5C6168 | 16,99 : 1 / 5,97 : 1 sobre o fundo |
 
-| Semântico | Texto | Fundo | Razão | Uso |
-|---|---|---|---|---|
-| sucesso | #0B6236 | #E1F3E8 | ≥ 6 | Em estoque, pago, pronto, entregue |
-| atenção | #8A5A00 | #FFF1CC | 5,28 | Estoque baixo, vence em breve, em preparo |
-| erro | #B3173A | #FDE6EA | 5,70 | Sem estoque, vencido, atrasado, cancelado |
-| informação | #1D5FA8 | #E3EEFA | 5,49 | Novo, em produção, em rota |
-| matiz rosa | #A3265B | #FCE7F0 | 5,97 | Categorias e atalhos |
+| Semântico | Texto | Fundo | Uso |
+|---|---|---|---|
+| sucesso | #0B6236 | #E1F3E8 | Em estoque, pago, pronto, entregue |
+| atenção | #8A5A00 | #FFF1CC | Estoque baixo, vence em breve |
+| erro | #B3173A | #FDE6EA | Sem estoque, vencido, atrasado (sempre com ícone ou texto) |
+| informação | #1D5FA8 | #E3EEFA | Novo, em produção, em rota |
 
-Regras: amarelo e laranja de preenchimento nunca são texto; erro sempre vem com ícone ou texto; cor nunca é o único sinal (destino ativo = pílula + peso).
+Regras: amarelo e laranja de preenchimento nunca são texto; erro nunca é a cor do acento (carmim, com ícone); cor nunca é o único sinal (destino ativo = pílula + peso).
 
 ## Tema escuro
 

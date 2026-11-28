@@ -23,8 +23,8 @@
   overflow: hidden;
   padding: var(--esp-6) 20px;
   border-radius: var(--raio-folha);
-  background: var(--cor-amarelo);
-  color: var(--cor-floresta);
+  background: var(--cor-feira);
+  color: var(--cor-feira-tinta);
   display: grid;
   gap: var(--esp-6);
   align-items: center;
@@ -37,7 +37,7 @@
   z-index: -1;
   background:
     radial-gradient(circle at 92% 8%, rgb(255 255 255 / 0.38), transparent 46%),
-    repeating-linear-gradient(115deg, transparent 0 22px, rgb(10 61 42 / 0.03) 22px 23px);
+    repeating-linear-gradient(115deg, transparent 0 22px, rgb(22 24 29 / 0.03) 22px 23px);
   pointer-events: none;
 }
 
@@ -62,7 +62,7 @@
   height: var(--toque-min);
   padding: 0 18px;
   border-radius: var(--raio-cartao);
-  background: var(--cor-floresta);
+  background: var(--cor-primaria);
   color: var(--branco);
   text-decoration: none;
   display: inline-flex;
@@ -108,7 +108,7 @@
     display: flex;
     height: 260px;
     border-radius: 16px;
-    border: 1px dashed rgb(10 61 42 / 0.45);
+    border: 1px dashed rgb(22 24 29 / 0.25);
     align-items: center;
     justify-content: center;
     font: 600 12px/16px var(--fonte-texto);
@@ -131,8 +131,8 @@
   overflow: hidden;
   padding: 20px;
   border-radius: var(--raio-folha);
-  background: var(--cor-floresta);
-  color: var(--branco);
+  background: var(--fundo-suave);
+  color: var(--texto);
   display: flex;
   flex-direction: column;
   gap: var(--esp-2);
@@ -144,7 +144,7 @@
 }
 
 .onDark {
-  color: var(--branco);
+  color: var(--cor-primaria-texto);
 }
 
 /* atalhos em cores diferentes: cada seção tem a sua */
@@ -155,9 +155,9 @@
 }
 
 .tintGreen {
-  background: var(--cor-primaria-suave);
+  background: var(--sucesso-fundo);
   border-color: transparent;
-  color: var(--cor-primaria-sobre-suave);
+  color: var(--sucesso);
 }
 
 .tintYellow {
@@ -194,35 +194,3 @@
   }
 }
 
-/* computador: destaque em verde-floresta, mais sóbrio que o amarelo do celular */
-@media (min-width: 1024px) {
-  .hero {
-    background: var(--cor-floresta);
-    color: var(--branco);
-  }
-  .hero::before {
-    background:
-      radial-gradient(circle at 88% 0%, rgb(255 255 255 / 0.09), transparent 52%),
-      repeating-linear-gradient(115deg, transparent 0 28px, rgb(255 255 255 / 0.025) 28px 29px);
-  }
-  .heroSub {
-    color: #E8F6EE;
-  }
-  .heroCta {
-    background: var(--cor-amarelo);
-    color: var(--cor-floresta);
-  }
-  .heroCta:hover {
-    background: #E7B230;
-  }
-  .heroPhoto {
-    border-color: rgb(255 255 255 / 0.4);
-  }
-  .about {
-    background: var(--cor-primaria-suave);
-    color: var(--cor-primaria-sobre-suave);
-  }
-  .about .onDark {
-    color: var(--cor-primaria-sobre-suave);
-  }
-}

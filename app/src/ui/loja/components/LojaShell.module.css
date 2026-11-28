@@ -41,7 +41,7 @@
   height: 3px;
   margin-top: 2px;
   border-radius: 2px;
-  background: var(--cor-feira);
+  background: var(--cor-primaria);
 }
 
 .sections {
@@ -165,8 +165,8 @@
   height: 20px;
   padding: 0 5px;
   border-radius: var(--raio-pilula);
-  background: var(--cor-feira);
-  color: var(--cor-feira-tinta);
+  background: var(--cor-primaria);
+  color: var(--branco);
   box-shadow: 0 0 0 2px var(--barra-fundo);
   font: 700 12px/20px var(--fonte-texto);
   text-align: center;

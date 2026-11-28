@@ -131,6 +131,17 @@ a {
   animation: entra var(--dur-2) var(--ease-saida) both;
 }
 
+/* troca de página da loja: só um fade curto, sem deslocar o conteúdo (nada de salto) */
+@keyframes entra-leve {
+  from {
+    opacity: 0;
+  }
+}
+
+.entra-leve {
+  animation: entra-leve 140ms var(--ease-entrada) backwards;
+}
+
 /* contêiner da tela atual: ocupa a altura toda e anima a entrada ao trocar de rota */
 .rota {
   flex: 1 1 auto;

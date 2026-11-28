@@ -16,7 +16,7 @@ import s from './Produto.module.css'
 
 export function Produto() {
   const { id = '' } = useParams()
-  const product = useAsync(() => getProduct(id), [id])
+  const product = useAsync(() => getProduct(id), [id], 'loja:produto')
   const { add } = useCart()
   const navigate = useNavigate()
   const [qty, setQty] = useState(1)

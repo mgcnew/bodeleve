@@ -13,8 +13,8 @@
 }
 
 .photo[data-origin='house_made'] {
-  background: var(--cor-primaria-suave);
-  color: var(--cor-primaria-sobre-suave);
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
   border-color: transparent;
 }
 

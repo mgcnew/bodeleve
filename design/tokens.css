@@ -8,29 +8,30 @@
  */
 :root {
   /* Marca */
-  --cor-primaria: #0F7A43;               /* ação principal, destino ativo, selo Feito na casa */
-  --cor-primaria-pressionado: #0B6236;
-  --cor-primaria-suave: #E4F4EA;
-  --cor-floresta: #0A3D2A;               /* faixa de topo e destaques no celular */
+  --cor-primaria: #D63A12;               /* acento vivo (D23): ação principal, destino ativo; texto branco passa de 4,5 : 1 */
+  --cor-primaria-pressionado: #B72F0A;
+  --cor-primaria-suave: #FFF1EB;
+  --cor-grafite: #16181D;                /* poucos blocos escuros de âncora (total do PDV, selo Marca Bodeleve) */
+  --cor-verde-selo: #1B6B43;             /* selo Feito na casa: o verde fica só nos detalhes (D23) */
   --cor-laranja: #E8590C;                /* destaque e selo Marca Bodeleve (só preenchimento) */
   --cor-laranja-texto: #B4470A;
   --cor-laranja-suave: #FFEDD5;
   --cor-laranja-selo: #C2410C;           /* fundo do selo Marca Bodeleve: texto branco passa de 4,5 : 1 */
   --cor-amarelo: #F6C343;                /* só preenchimento; nunca texto */
-  --cor-tinta: #141B17;                  /* foco, seleção, texto */
+  --cor-tinta: #16181D;                  /* foco, seleção, texto */
   --branco: #FFFFFF;                     /* texto sobre preenchimento colorido (igual nos dois temas) */
-  --cor-primaria-texto: #0F7A43;         /* verde usado como texto sobre fundo neutro */
-  --cor-primaria-sobre-suave: #0B6236;   /* verde usado como texto sobre o verde suave */
+  --cor-primaria-texto: #C2340F;         /* acento usado como texto sobre fundo neutro (5,4 : 1) */
+  --cor-primaria-sobre-suave: #B72F0A;   /* acento usado como texto sobre o acento suave (5,6 : 1) */
 
   /* Superfícies e texto */
-  --fundo-loja: #F6F8F5;
-  --fundo-operacao: #F4F6F4;             /* gestão, PDV, entregas */
-  --fundo-suave: #EBEFEB;                /* campos desligados, marcadores de foto */
+  --fundo-loja: #FAFAF8;
+  --fundo-operacao: #F7F7F5;             /* gestão, PDV, entregas */
+  --fundo-suave: #F0F0EC;                /* campos desligados, marcadores de foto */
   --superficie: #FFFFFF;
-  --linha: #E1E6E1;
-  --linha-forte: #C8D0C9;
-  --texto: #141B17;
-  --texto-secundario: #4E5A52;
+  --linha: #ECECE7;
+  --linha-forte: #D6D6CF;
+  --texto: #16181D;
+  --texto-secundario: #5C6168;
 
   /* Semânticos (texto / fundo) */
   --sucesso: #0B6236;     --sucesso-fundo: #E1F3E8;
@@ -81,30 +82,19 @@
   --toque-principal: 56px;/* ação principal de rodapé, PDV, entregas */
 
   /* Barra de topo: faixa de cor no celular, branca e sóbria a partir de 768 px */
-  --barra-fundo: var(--cor-floresta);
-  --barra-texto: #FFFFFF;
-  --barra-texto-suave: #BFE3CF;
-  --barra-linha: transparent;
-  --barra-raio: var(--raio-folha);  /* canto arredondado da faixa no celular (D22) */
+  --barra-fundo: var(--superficie);
+  --barra-texto: var(--texto);
+  --barra-texto-suave: var(--texto-secundario);
+  --barra-linha: var(--linha);
+  --barra-raio: 0px;                /* D23: sem faixa de cor; a barra é branca com linha fina em qualquer largura */
 
   /* D22 — assinatura da casa na loja: cor de feira, só preenchimento */
-  --cor-feira: var(--cor-amarelo);
-  --cor-feira-tinta: var(--cor-floresta);
+  --cor-feira: #FFF0C7;
+  --cor-feira-tinta: var(--cor-tinta);
 
   /* Pontos de quebra */
   --bp-tablet: 768px;
   --bp-desktop: 1024px;
-}
-
-/* D22: o tablet (768–1023) já é modo sóbrio: faixa branca, igual ao computador */
-@media (min-width: 768px) {
-  :root {
-    --barra-fundo: var(--superficie);
-    --barra-texto: var(--texto);
-    --barra-texto-suave: var(--texto-secundario);
-    --barra-linha: var(--linha);
-    --barra-raio: 0px;
-  }
 }
 
 /* D22: no computador a escala desce um degrau e o raio do cartão fica um pouco mais firme que o campo */
@@ -121,20 +111,22 @@
 /* Tema escuro (D20): escolhido em Configurações > Aparência; `data-theme` é posto na raiz por lib/theme.ts */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --cor-primaria-texto: #5FD497;
-  --cor-primaria-sobre-suave: #8FE6B5;
-  --cor-primaria-suave: #153525;
+  --cor-primaria-texto: #FF8A63;
+  --cor-primaria-sobre-suave: #FFB29A;
+  --cor-primaria-suave: #3A1E14;
+  --cor-grafite: #262B33;
+  --cor-feira: #3A3320;
   --cor-laranja-texto: #FFA36B;
   --cor-laranja-suave: #3B2412;
-  --cor-tinta: #E8EFEA;
-  --fundo-loja: #0E1411;
-  --fundo-operacao: #0E1411;
-  --fundo-suave: #1B2620;
-  --superficie: #151D18;
-  --linha: #26332B;
-  --linha-forte: #3A4A40;
-  --texto: #E8EFEA;
-  --texto-secundario: #A6B5AB;
+  --cor-tinta: #ECEEF1;
+  --fundo-loja: #0F1115;
+  --fundo-operacao: #0F1115;
+  --fundo-suave: #1B1E24;
+  --superficie: #16181D;
+  --linha: #262A31;
+  --linha-forte: #3A3F48;
+  --texto: #ECEEF1;
+  --texto-secundario: #A3A9B3;
   --sucesso: #6FDBA0;  --sucesso-fundo: #123223;
   --atencao: #F3C65A;  --atencao-fundo: #36290B;
   --erro: #FF8FA0;     --erro-fundo: #3E1820;

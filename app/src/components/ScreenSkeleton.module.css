@@ -14,7 +14,7 @@
   padding: var(--esp-4) var(--esp-4) var(--esp-6);
   background: var(--barra-fundo);
   border-bottom: 1px solid var(--barra-linha);
-  border-radius: 0 0 var(--raio-folha) var(--raio-folha);
+  border-radius: 0 0 var(--barra-raio) var(--barra-raio);
 }
 
 .body {

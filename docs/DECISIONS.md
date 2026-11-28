@@ -27,6 +27,7 @@ Registro único de decisões. Outros documentos referenciam os IDs daqui em vez 
 | D19 | 2026-11-18 | Fase atual sem entrega: o cliente só retira na loja e fecha o pedido enviando-o por escrito ao WhatsApp da casa. O pedido é salvo no sistema antes (fila da gestão, estoque e relatórios seguem funcionando) e continua reservando estoque até o gestor aceitar ou cancelar. Entrega, quando pedida, é combinada na conversa. O checkout completo (entrega, Pix, cartão, código) fica guardado atrás de `hypotheses.checkoutMode` ('whatsapp' ou 'complete') | Usuário |
 | D20 | 2026-11-18 | Configurações completas: seções "Minha conta" (Meu perfil, Aparência e teclado), visíveis a todos, e "A casa" (Dados da casa com WhatsApp, Horário de funcionamento, Loja online, Equipe e permissões), só do dono. Tema claro, escuro ou automático, escolhido por aparelho (padrão: claro) | Usuário |
 | D21 | 2026-11-18 | Prazo por cliente: cada cliente pode ter um prazo em dias (1 a 365), cadastrado em Clientes. No balcão, quem escolhe um cliente com prazo ganha a forma "A prazo" (além de dinheiro, Pix, débito e crédito); a venda vira uma conta a receber que vence hoje + prazo. Sem limite de crédito e sem juros nesta versão | Usuário |
+| D23 | 2026-11-28 | Visual mais leve pedido pelo dono: sai o verde pesado (faixas e blocos escuros), entra base clara e neutra com um acento vermelho-alaranjado (#D63A12); verde só em selos e estados. Troca de página da loja sem piscar (fade curto e cache da última resposta) | Usuário |
 | D14 | 2026-11-15 | Seguir até concluir todas as etapas sem parar; o que depender do usuário é documentado como pendência | Usuário |
 
 ## Propostas da Etapa 1 — aprovadas (D10)
@@ -169,4 +170,5 @@ Marcadores de conteúdo nas telas:
 
 | Data | Decisão alterada | Mudança | Motivo |
 |---|---|---|---|
+| 2026-11-28 | D18 (paleta verde-folha e floresta) | Acento passa a #D63A12 e a barra de topo fica branca em todas as larguras; floresta vira grafite; verde só no selo e nos estados | Pedido do dono (D23) |
 | 2026-11-18 | P-A (paleta), P-B (fontes), P-C (fundos), P-J (tokens), P-L/P-M (estados e navegação) | Terracota, creme e Bricolage/Inter saem. Entram verde-folha (#0F7A43), verde-floresta, laranja e amarelo, neutros frios e Geist. Sombras e movimento curto passam a fazer parte do sistema. Tokens renomeados (`--cor-terracota` → `--cor-primaria`). PDV ganha coluna de navegação no computador; app de entregas vira coluna centralizada no computador | Pedido do dono (D18). `design/*.dc.html` mostram o visual antigo e deixam de ser referência de cor e fonte; seguem valendo para estrutura, textos e comportamento |

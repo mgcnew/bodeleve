@@ -37,7 +37,7 @@ export function Buscar() {
 }
 
 function Categories() {
-  const data = useAsync(() => Promise.all([listCategories(), countByCategory()]), [])
+  const data = useAsync(() => Promise.all([listCategories(), countByCategory()]), [], 'loja:buscar-categorias')
   return (
     <div className={l.stack}>
       <h2 className={l.h2}>Categorias</h2>

@@ -224,7 +224,7 @@
 .panelBox {
   padding: 20px;
   border-radius: var(--raio-folha);
-  background: var(--cor-floresta);
+  background: var(--cor-grafite);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;

@@ -25,7 +25,7 @@ async function loadHome() {
 
 export function Inicio() {
   const establishment = useEstablishment()
-  const home = useAsync(loadHome, [])
+  const home = useAsync(loadHome, [], 'loja:inicio')
   const navigate = useNavigate()
   const [q, setQ] = useState('')
 

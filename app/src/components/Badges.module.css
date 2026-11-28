@@ -9,12 +9,12 @@
 }
 
 .house_made {
-  background: var(--cor-primaria);
+  background: var(--cor-verde-selo);
 }
 
 /* laranja escuro: branco sobre #E8590C não chega a 4,5 : 1 */
 .bodeleve_brand {
-  background: var(--cor-laranja-selo);
+  background: var(--cor-grafite);
 }
 
 .third_party {

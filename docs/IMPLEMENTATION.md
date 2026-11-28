@@ -179,6 +179,14 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 - **Supabase** (Authentication > URL Configuration): Site URL = o endereço da Vercel; Redirect URLs com o endereço e `/gestao/redefinir-senha`. Sem isso, o link de "esqueci minha senha" não volta para o app.
 - **Atenção**: o projeto Supabase atual é o de desenvolvimento (tem pedidos e usuários de teste). Para uso de verdade, crie outro projeto, aplique o esquema e os arquivos em `supabase/patches/`, e use as chaves dele na Vercel.
 
+## Visual claro e leve + transição da loja (2026-11-28, D23)
+
+| Item | Situação |
+|---|---|
+| Paleta | **Feito**: base clara e neutra, acento #D63A12, barra de topo branca no celular também, herói da loja em cor de feira (amarelo suave), blocos de vendas e saldo em cartão branco, painel de entrada claro. Selo "Feito na casa" em verde, "Marca Bodeleve" em grafite. Tema escuro ajustado para a mesma paleta. |
+| Transição | **Feito**: troca de página da loja com fade de 140 ms (sem deslocar), rolagem volta ao topo e as telas de catálogo guardam a última resposta: ao voltar para uma página já vista o conteúdo aparece na hora, sem esqueleto, e atualiza por baixo. |
+| Conferido | Capturas no celular e no computador (loja, gestão, PDV, entrada). Faltam conferir uma a uma as telas internas de formulário. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.

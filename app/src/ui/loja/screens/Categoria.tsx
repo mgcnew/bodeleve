@@ -15,7 +15,7 @@ type Filter = 'all' | Exclude<ProductOrigin, 'third_party'>
 export function Categoria() {
   const { id = '' } = useParams()
   const [filter, setFilter] = useState<Filter>('all')
-  const data = useAsync(() => Promise.all([getCategory(id), listProducts({ categoryId: id })]), [id])
+  const data = useAsync(() => Promise.all([getCategory(id), listProducts({ categoryId: id })]), [id], 'loja:categoria')
 
   if (data.status === 'ready' && !data.data[0]) {
     return (
