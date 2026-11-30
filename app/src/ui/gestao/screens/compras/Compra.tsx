@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
-import { ButtonLink } from '@/components/Button'
+import { ButtonAnchor, ButtonLink } from '@/components/Button'
 import { EmptyState } from '@/components/Feedback'
 import { purchaseTotal } from '@/domain/backoffice'
 import { shortDate } from '@/domain/dates'
@@ -73,30 +73,31 @@ export function Compra() {
       <div className={o.secondary}>{p.paymentTerms}. A conta a pagar é criada no recebimento, com o valor do que chegou.</div>
     </div>
   )
+  const whatsapp =
+    canReceive && supplier.phone
+      ? whatsappLink(
+          supplier.phone,
+          [`Olá, ${supplier.contactName}! Pedido ${p.number} da Bodeleve:`, ...p.items.map((i) => `• ${i.qty} × ${i.name}`), `Previsão: ${new Date(p.expectedAt).toLocaleDateString('pt-BR')}`, `Pagamento: ${p.paymentTerms}`].join('\n'),
+        )
+      : null
+  // ação principal em cima; as secundárias lado a lado, para o rodapé não tomar a tela do celular
   const actions = (
     <>
-      {canReceive && supplier.phone && (
-        <a
-          className={o.linkInline}
-          style={{ justifyContent: 'center' }}
-          target="_blank"
-          rel="noopener noreferrer"
-          href={whatsappLink(
-            supplier.phone,
-            [`Olá, ${supplier.contactName}! Pedido ${p.number} da Bodeleve:`, ...p.items.map((i) => `• ${i.qty} × ${i.name}`), `Previsão: ${new Date(p.expectedAt).toLocaleDateString('pt-BR')}`, `Pagamento: ${p.paymentTerms}`].join('\n'),
-          )}
-        >
-          Enviar pelo WhatsApp
-        </a>
-      )}
       {canReceive && (
         <ButtonLink to={`/gestao/compras/${p.id}/receber`} size="l" block>
           Receber mercadoria
         </ButtonLink>
       )}
-      <ButtonLink to={`/gestao/fornecedores/${supplier.id}`} variant="secondary" block>
-        Ver fornecedor
-      </ButtonLink>
+      <div style={{ display: 'grid', gridTemplateColumns: whatsapp ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 8 }}>
+        {whatsapp && (
+          <ButtonAnchor href={whatsapp} variant="secondary" block>
+            Enviar no WhatsApp
+          </ButtonAnchor>
+        )}
+        <ButtonLink to={`/gestao/fornecedores/${supplier.id}`} variant="secondary" block>
+          Ver fornecedor
+        </ButtonLink>
+      </div>
     </>
   )
   return (

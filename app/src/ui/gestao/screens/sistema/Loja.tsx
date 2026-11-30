@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { ButtonLink } from '@/components/Button'
 import { Box } from '@/components/Card'
 import { Banner } from '@/components/Feedback'
 import { hypotheses } from '@/config/hypotheses'
@@ -20,12 +20,12 @@ export function Loja() {
           (ok ? (
             <Banner tone="success">Pedidos por WhatsApp ligados. Os clientes enviam o pedido para {whatsapp}.</Banner>
           ) : (
-            <Banner tone="warning">
-              O número do WhatsApp ainda não foi cadastrado, então a loja não consegue receber pedidos.{' '}
-              <Link to="/gestao/configuracoes/casa" style={{ fontWeight: 600 }}>
-                Cadastrar agora
-              </Link>
-            </Banner>
+            <>
+              <Banner tone="warning">O número do WhatsApp ainda não foi cadastrado, então a loja não consegue receber pedidos.</Banner>
+              <ButtonLink to="/gestao/configuracoes/casa" variant="secondary" style={{ alignSelf: 'flex-start' }}>
+                Cadastrar o WhatsApp
+              </ButtonLink>
+            </>
           ))}
         <Box>
           <ListRow title="Como o cliente pede" sub={whatsappMode ? 'Escolhe os itens e envia o pedido por escrito para o WhatsApp da casa' : 'Checkout completo, com entrega e pagamento'} />
