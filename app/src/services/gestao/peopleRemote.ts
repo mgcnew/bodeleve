@@ -191,6 +191,29 @@ export async function remoteArchiveProduct(item: Item) {
   await refreshBackoffice()
 }
 
+/**
+ * Exclui o produto. Sem histórico (vendas, compras, estoque, produção, ficha), apaga de vez; com histórico, o banco
+ * recusa (chaves RESTRICT) e o produto é arquivado. Venda não trava a exclusão no banco (`order_items` vira nulo),
+ * por isso é conferida antes, para o pedido não perder o produto.
+ */
+export async function remoteDeleteProduct(item: Item): Promise<'deleted' | 'archived'> {
+  const { count, error: soldError } = await supabase!.from('order_items').select('id', { count: 'exact', head: true }).eq('product_id', item.dbId!)
+  if (soldError) throw soldError
+  if (count) {
+    await remoteArchiveProduct(item)
+    return 'archived'
+  }
+  const { data, error } = await supabase!.from('products').delete().eq('id', item.dbId!).select('id')
+  if (error?.code === '23503') {
+    await remoteArchiveProduct(item)
+    return 'archived'
+  }
+  if (error) throw error
+  if (!data?.length) throw Object.assign(new Error('forbidden'), { code: '42501' })
+  await refreshBackoffice()
+  return 'deleted'
+}
+
 export function productErrorMessage(e: unknown) {
   const msg = String((e as { message?: string; code?: string })?.message ?? '')
   const code = String((e as { code?: string })?.code ?? '')

@@ -10,7 +10,7 @@ import { formatCents, parseCents } from '@/domain/money'
 import { supabase } from '@/lib/supabase'
 import { itemsStore } from '@/services/gestao/backoffice'
 import { categoriesStore } from '@/services/gestao/people'
-import { productErrorMessage, remoteArchiveProduct, remoteCreateProduct, remoteSaveProduct } from '@/services/gestao/peopleRemote'
+import { productErrorMessage, remoteCreateProduct, remoteDeleteProduct, remoteSaveProduct } from '@/services/gestao/peopleRemote'
 import { Sheet } from '@/components/Sheet'
 import { internalCategories } from '@/mocks/catalog'
 import o from '@/styles/ops.module.css'
@@ -120,7 +120,17 @@ export function Produto() {
 
   return (
     <div className={o.screen}>
-      <Bar title={isNew ? 'Novo produto' : item.name} back="/gestao/produtos" />
+      <Bar
+        title={isNew ? 'Novo produto' : item.name}
+        back="/gestao/produtos"
+        action={
+          !isNew && (
+            <Button variant="secondary" onClick={() => setConfirming(true)}>
+              Excluir produto
+            </Button>
+          )
+        }
+      />
       <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
         {form.itemType !== 'raw_material' && <PhotoField value={form.photoUrl ?? null} onChange={(photoUrl) => set({ photoUrl })} />}
         <TextField label="Nome" value={form.name} onChange={(e) => set({ name: e.target.value })} />
@@ -175,14 +185,14 @@ export function Produto() {
         {saved && <Banner tone="success">Produto salvo.</Banner>}
         {problem && <Banner tone="error">{problem}</Banner>}
         {!isNew && (
-          <Button variant="quiet" style={{ alignSelf: 'flex-start', padding: 0 }} onClick={() => setConfirming(true)}>
-            Arquivar produto
+          <Button variant="secondary" className={o.hideDesk} onClick={() => setConfirming(true)}>
+            Excluir produto
           </Button>
         )}
       </main>
-      <Sheet open={confirming} onClose={() => setConfirming(false)} title="Arquivar este produto?" variant="modal">
+      <Sheet open={confirming} onClose={() => setConfirming(false)} title="Excluir este produto?" variant="modal">
         <p className={o.muted}>
-          {item.name} sai da loja, do balcão e do estoque. O histórico de vendas e compras continua guardado.
+          {item.name} sai da loja, do balcão e do estoque. Se já teve venda, compra, estoque ou produção, o histórico continua guardado.
         </p>
         <Button
           variant="danger"
@@ -191,9 +201,9 @@ export function Produto() {
           onClick={async () => {
             setBusy(true)
             try {
-              if (supabase) await remoteArchiveProduct(item)
-              else itemsStore.set((all) => all.filter((i) => i.id !== item.id))
-              navigate('/gestao/produtos', { replace: true })
+              const result = supabase ? await remoteDeleteProduct(item) : 'deleted'
+              if (!supabase) itemsStore.set((all) => all.filter((i) => i.id !== item.id))
+              navigate('/gestao/produtos', { replace: true, state: { removed: { name: item.name, result } } })
             } catch (e) {
               setConfirming(false)
               setProblem(productErrorMessage(e))
@@ -202,7 +212,7 @@ export function Produto() {
             }
           }}
         >
-          Arquivar
+          Excluir
         </Button>
         <Button variant="secondary" block onClick={() => setConfirming(false)}>
           Voltar

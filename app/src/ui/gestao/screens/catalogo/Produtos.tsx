@@ -2,7 +2,7 @@ import { Pagination, usePagination } from '@/components/Pagination'
 import { useState } from 'react'
 import { Box } from '@/components/Card'
 import { ButtonLink } from '@/components/Button'
-import { EmptyState } from '@/components/Feedback'
+import { Banner, EmptyState } from '@/components/Feedback'
 import { FilterChips } from '@/components/Field'
 import { normalize } from '@/domain/catalog'
 import type { Item } from '@/domain/backoffice'
@@ -12,7 +12,7 @@ import o from '@/styles/ops.module.css'
 import { Bar } from '../../../shared/OpsBits'
 import { ItemSeal } from '../../components/ItemSeal'
 import { SearchBox } from '../compras/Fornecedores'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Icon } from '@/components/Icon'
 
 type Filter = 'all' | 'house_made' | 'bodeleve_brand' | 'resale' | 'raw_material'
@@ -32,6 +32,7 @@ function channel(i: Item) {
 
 export function Produtos() {
   const items = itemsStore.useStore()
+  const removed = (useLocation().state as { removed?: { name: string; result: 'deleted' | 'archived' } } | null)?.removed
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
   const visible = items.filter((i) => match(i, filter) && normalize(i.name).includes(normalize(q.trim())))
@@ -58,6 +59,13 @@ export function Produtos() {
         }
       />
       <main className={`${o.main} ${o.mainTop}`}>
+        {removed && (
+          <Banner tone="success">
+            {removed.result === 'deleted'
+              ? `${removed.name} foi excluído.`
+              : `${removed.name} foi excluído das telas. Como já tem histórico, as vendas e compras dele continuam nos relatórios.`}
+          </Banner>
+        )}
         <SearchBox label="Buscar produto" value={q} onChange={setQ} />
         <FilterChips
           label="Filtrar por tipo"
