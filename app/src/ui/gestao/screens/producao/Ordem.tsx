@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 import { useParams } from 'react-router-dom'
 import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
@@ -15,12 +16,13 @@ import { backofficeErrorMessage } from '@/services/gestao/backofficeRemote'
 import { suggestLotCode } from '@/services/gestao/stock'
 import { completeOrder, defaultExpiry, startOrder, undoCompletion, type Completion } from '@/services/gestao/production'
 import o from '@/styles/ops.module.css'
-import { Bar, StepBars, SumRow } from '../../../shared/OpsBits'
+import { Bar, StepBars, SumRow, DeskSplit } from '../../../shared/OpsBits'
 import s from '../estoque/Estoque.module.css'
 
 const stepFor = (unit: string) => (unit === 'kg' ? 0.1 : unit === 'ml' ? 5 : 1)
 
 export function Ordem() {
+  const desk = useMediaQuery('(min-width: 1024px)')
   const { id = '' } = useParams()
   const op = productionStore.useStore().find((p) => p.id === id)
   const items = itemsStore.useStore()
@@ -177,73 +179,92 @@ export function Ordem() {
     )
   }
 
+  const title = (
+    <div className={o.section}>
+      <StepBars total={3} done={1} current={1} />
+      <div style={{ font: '700 24px/30px var(--fonte-titulo)' }}>{product.name}</div>
+      <div className={`${o.muted} ${o.num}`}>
+        {when} · iniciada {daysUntil(op.startAt) === 0 ? 'hoje' : fullDate(op.startAt)} {hourMinute(op.startAt)}, termina {hourMinute(op.endAt)}
+      </div>
+    </div>
+  )
+  const consumption = (
+    <section className={o.section}>
+      <h2 className={o.h2}>Consumo real</h2>
+      <p className={o.muted}>Ajuste se usou mais ou menos que a ficha.</p>
+      <Box>
+        {recipe.lines.map((l) => {
+          const it = items.find((i) => i.id === l.itemId)!
+          const diff = Math.round((qtyUsed(l.itemId) - planned[l.itemId]) * 1000) / 1000
+          return (
+            <div key={l.itemId} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 0', borderBottom: '1px solid var(--linha)' }}>
+              <div className={o.cardHead}>
+                <span className={o.bold}>{it.name}</span>
+                {diff === 0 ? <Tag tone="success">Como previsto</Tag> : <Tag tone="warning">{`${diff > 0 ? '+' : '−'}${formatQty(Math.abs(diff), it.unit)}`}</Tag>}
+              </div>
+              <div className={o.cardHead}>
+                <span className={`${o.muted} ${o.num}`}>Previsto {formatQty(planned[l.itemId], it.unit)}</span>
+                <QuantityStepper label={`Consumo real de ${it.name}`} value={qtyUsed(l.itemId)} step={stepFor(it.unit)} onChange={(v) => setUsed((u) => ({ ...u, [l.itemId]: v }))} />
+              </div>
+            </div>
+          )
+        })}
+      </Box>
+    </section>
+  )
+  const yieldBox = (
+    <section className={o.section}>
+      <h2 className={o.h2}>Rendimento</h2>
+      <div className={o.card} style={{ gap: 10 }}>
+        <div className={o.cardHead}>
+          <span>
+            <b id="boas">Unidades boas</b>
+            <span className={`${o.small} ${o.num}`} style={{ display: 'block' }}>
+              previsto {op.plannedQty} · {Math.round((goodQty / op.plannedQty) * 100)}% do previsto
+            </span>
+          </span>
+          <QuantityStepper labelledBy="boas" value={goodQty} onChange={(v) => setGood(Math.min(v, op.plannedQty + 4))} />
+        </div>
+        {product.tracksLots && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            <TextField label="Lote" value={lotCode} onChange={(e) => setLot(e.target.value)} />
+            <TextField label="Validade" type="date" value={expiryValue} onChange={(e) => setExpiry(e.target.value)} />
+          </div>
+        )}
+      </div>
+    </section>
+  )
+  const unitCost = (
+    <div className={o.card}>
+      <SumRow label="Custo previsto / un" value={formatCents(prevUnit)} />
+      <div className={`${o.sumTotal} ${o.num}`}>
+        <span>Custo real / un</span>
+        <span>{realUnit !== null ? formatCents(realUnit) : '—'}</span>
+      </div>
+    </div>
+  )
+  const actions = (
+    <>
+      {problem && <Banner tone="error">{problem}</Banner>}
+      <Button size="l" block disabled={busy} onClick={finish}>
+        Concluir produção
+      </Button>
+    </>
+  )
   return (
     <div className={o.screen}>
       <Bar title={op.number} back="/gestao/producao" />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
-        <div className={o.section}>
-          <StepBars total={3} done={1} current={1} />
-          <div style={{ font: '700 24px/30px var(--fonte-titulo)' }}>{product.name}</div>
-          <div className={`${o.muted} ${o.num}`}>
-            {when} · iniciada {daysUntil(op.startAt) === 0 ? 'hoje' : fullDate(op.startAt)} {hourMinute(op.startAt)}, termina {hourMinute(op.endAt)}
-          </div>
-        </div>
-        <section className={o.section}>
-          <h2 className={o.h2}>Consumo real</h2>
-          <p className={o.muted}>Ajuste se usou mais ou menos que a ficha.</p>
-          <Box>
-            {recipe.lines.map((l) => {
-              const it = items.find((i) => i.id === l.itemId)!
-              const diff = Math.round((qtyUsed(l.itemId) - planned[l.itemId]) * 1000) / 1000
-              return (
-                <div key={l.itemId} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 0', borderBottom: '1px solid var(--linha)' }}>
-                  <div className={o.cardHead}>
-                    <span className={o.bold}>{it.name}</span>
-                    {diff === 0 ? <Tag tone="success">Como previsto</Tag> : <Tag tone="warning">{`${diff > 0 ? '+' : '−'}${formatQty(Math.abs(diff), it.unit)}`}</Tag>}
-                  </div>
-                  <div className={o.cardHead}>
-                    <span className={`${o.muted} ${o.num}`}>Previsto {formatQty(planned[l.itemId], it.unit)}</span>
-                    <QuantityStepper label={`Consumo real de ${it.name}`} value={qtyUsed(l.itemId)} step={stepFor(it.unit)} onChange={(v) => setUsed((u) => ({ ...u, [l.itemId]: v }))} />
-                  </div>
-                </div>
-              )
-            })}
-          </Box>
-        </section>
-        <section className={o.section}>
-          <h2 className={o.h2}>Rendimento</h2>
-          <div className={o.card} style={{ gap: 10 }}>
-            <div className={o.cardHead}>
-              <span>
-                <b id="boas">Unidades boas</b>
-                <span className={`${o.small} ${o.num}`} style={{ display: 'block' }}>
-                  previsto {op.plannedQty} · {Math.round((goodQty / op.plannedQty) * 100)}% do previsto
-                </span>
-              </span>
-              <QuantityStepper labelledBy="boas" value={goodQty} onChange={(v) => setGood(Math.min(v, op.plannedQty + 4))} />
-            </div>
-            {product.tracksLots && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
-                <TextField label="Lote" value={lotCode} onChange={(e) => setLot(e.target.value)} />
-                <TextField label="Validade" type="date" value={expiryValue} onChange={(e) => setExpiry(e.target.value)} />
-              </div>
-            )}
-          </div>
-        </section>
-        <div className={o.card}>
-          <SumRow label="Custo previsto / un" value={formatCents(prevUnit)} />
-          <div className={`${o.sumTotal} ${o.num}`}>
-            <span>Custo real / un</span>
-            <span>{realUnit !== null ? formatCents(realUnit) : '—'}</span>
-          </div>
-        </div>
-      </main>
-      <div className={o.footer}>
-        {problem && <Banner tone="error">{problem}</Banner>}
-        <Button size="l" block disabled={busy} onClick={finish}>
-          Concluir produção
-        </Button>
-      </div>
+      {desk ? (
+        <DeskSplit head={title} main={<>{consumption}</>} side={<>{yieldBox}{unitCost}{actions}</>} />
+      ) : (
+        <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+          {title}
+          {consumption}
+          {yieldBox}
+          {unitCost}
+        </main>
+      )}
+      {!desk && <div className={o.footer}>{actions}</div>}
     </div>
   )
 }

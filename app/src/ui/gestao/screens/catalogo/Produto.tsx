@@ -9,7 +9,7 @@ import type { ProductOrigin } from '@/domain/catalog'
 import { formatCents, parseCents } from '@/domain/money'
 import { supabase } from '@/lib/supabase'
 import { useMediaQuery } from '@/lib/useMediaQuery'
-import { itemsStore, recipesStore } from '@/services/gestao/backoffice'
+import { itemsStore, productionStore, recipesStore } from '@/services/gestao/backoffice'
 import { categoriesStore } from '@/services/gestao/people'
 import { productErrorMessage, remoteCreateProduct, remoteDeleteProduct, remoteSaveProduct } from '@/services/gestao/peopleRemote'
 import { Sheet } from '@/components/Sheet'
@@ -55,6 +55,7 @@ export function Produto() {
   const found = items.find((i) => i.id === id)
   const categories = categoriesStore.useStore()
   const recipes = recipesStore.useStore()
+  const production = productionStore.useStore()
   // produto novo parte de um modelo em branco; o existente, do cadastro
   const item = isNew ? blank(categories[0]?.id ?? '') : found
   const [form, setForm] = useState<Item | null>(item ?? null)
@@ -270,7 +271,11 @@ export function Produto() {
           block
           disabled={busy}
           onClick={async () => {
-            // ficha técnica que usa o produto (como resultado ou ingrediente) ficaria sem ele
+            // ficha técnica ou ordem de produção que usa o produto (como resultado ou ingrediente) ficaria sem ele
+            if (production.some((op) => op.productId === item.id)) {
+              setConfirming(false)
+              return setProblem('Este produto tem ordem de produção e não pode ser excluído. Para tirá-lo de venda, desligue “Publicar na loja online” e “Favorito no PDV”.')
+            }
             const inRecipe = recipes.find((r) => r.productId === item.id || r.lines.some((l) => l.itemId === item.id))
             if (inRecipe) {
               setConfirming(false)

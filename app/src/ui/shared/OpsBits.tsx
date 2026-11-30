@@ -136,3 +136,16 @@ export function StepBars({ total, done, current }: { total: number; done: number
     </div>
   )
 }
+
+/** D27 — ficha no computador: cabeçalho, conteúdo à esquerda e resumo e ações à direita (fixos ao rolar). No celular a tela usa o próprio `<main>`. */
+export function DeskSplit({ head, main, side }: { head?: ReactNode; main: ReactNode; side: ReactNode }) {
+  return (
+    <main className={`${o.main} ${o.mainTop}`}>
+      {head}
+      <div className={o.split}>
+        <div className={o.splitMain}>{main}</div>
+        <div className={o.splitSide}>{side}</div>
+      </div>
+    </main>
+  )
+}

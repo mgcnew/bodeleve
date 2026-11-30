@@ -708,6 +708,13 @@ a.card {
 .splitSide {
   position: sticky;
   top: 16px;
+  /* coluna mais alta que a janela rola por dentro, para a ação do fim nunca ficar fora de alcance */
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* folga para o anel de foco e a sombra não serem cortados */
+  padding: 4px;
+  margin: -4px;
 }
 
 /* quadro: colunas por etapa, lado a lado */

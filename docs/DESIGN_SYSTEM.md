@@ -88,7 +88,7 @@ A partir de 1024 px a gestão usa a largura da tela, até 1440 px. Cada tela esc
 
 - **Lista** (clientes, contas, lançamentos, fichas, entregadores, relatórios): largura toda. Lista com várias informações por linha vira tabela (`.table`, `.tHead`, `.tRow`, colunas em `--cols`).
 - **Quadro** (entregas): uma coluna por etapa (`.board`, `.boardCol`) e o painel de apoio à direita.
-- **Ficha** (produto, cliente): `.split`, com campos à esquerda e resumo e ações à direita (`.splitSide`, fixo ao rolar). A ação principal fica na coluna da direita, e o rodapé fixo some.
+- **Ficha** (produto, cliente, fornecedor, compra, ficha técnica, ordem de produção): `.split` (ou `DeskSplit` em `ui/shared/OpsBits.tsx`), com conteúdo à esquerda e resumo e ações à direita (`.splitSide`, fixo ao rolar e com rolagem própria quando passa da altura da janela). As ações do rodapé vão para a coluna da direita, e o rodapé fixo some.
 - **Formulário e tarefa** (fornecedor, compra, ajuste, configurações): coluna `.narrow` de 880 px. O rodapé fixo fica alinhado a ela e tem fundo, para não ficar sobre o texto.
 
 ## Movimento
