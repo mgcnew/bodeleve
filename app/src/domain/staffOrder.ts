@@ -40,6 +40,30 @@ export type StaffOrder = {
   itemIds?: string[]
   /** entrega reservada ou publicada, ainda sem entregador em rota */
   deliveryNote?: string
+  /** D29 — pagamentos registrados no pedido (pode ser dividido e em partes) */
+  payments?: OrderPayment[]
+}
+
+export type OrderPayMethod = 'cash' | 'pix' | 'debit' | 'credit' | 'on_account'
+export type OrderPayment = { method: OrderPayMethod; cents: Cents }
+
+export const payMethodLabels: Record<OrderPayMethod, string> = { cash: 'Dinheiro', pix: 'Pix', debit: 'Cartão de débito', credit: 'Cartão de crédito', on_account: 'Fiado' }
+
+export function receivedCents(o: StaffOrder): Cents {
+  return (o.payments ?? []).reduce((n, p) => n + p.cents, 0)
+}
+
+/** O que falta receber. Pedido marcado como pago antes do D29, sem pagamento registrado, conta como quitado */
+export function dueCents(o: StaffOrder): Cents {
+  if (!o.payments?.length && o.paid) return 0
+  return Math.max(0, staffTotal(o) - receivedCents(o))
+}
+
+export const hasFiado = (o: StaffOrder) => (o.payments ?? []).some((p) => p.method === 'on_account')
+
+/** "Pix R$ 10,00 + Dinheiro R$ 22,90" */
+export function paymentsLine(o: StaffOrder, format: (c: Cents) => string) {
+  return (o.payments ?? []).map((p) => `${payMethodLabels[p.method]} ${format(p.cents)}`).join(' + ')
 }
 
 export const staffStatusLabels: Record<StaffOrderStatus, string> = {

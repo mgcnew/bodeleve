@@ -103,6 +103,8 @@ export type FinancialEntry = {
   origin: string
   ref: string | null
   recurring: boolean
+  /** cliente da conta a receber (fiado e venda a prazo), quando o banco liga */
+  customerId?: string | null
 }
 
 export const unitLabel: Record<StockUnit, string> = { un: 'un', kg: 'kg', L: 'L', ml: 'ml' }

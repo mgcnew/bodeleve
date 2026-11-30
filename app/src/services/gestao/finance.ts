@@ -31,6 +31,11 @@ function nextMonth(iso: string) {
   return d.toISOString()
 }
 
+/** D29 — fiado e vendas a prazo em aberto de um cliente (pelo cliente ligado à conta ou, nos dados de exemplo, pelo nome) */
+export function customerReceivables(entries: FinancialEntry[], customer: { id: string; name: string }) {
+  return openEntries(entries, 'receivable').filter((e) => (e.customerId ? e.customerId === customer.id : e.counterpart === customer.name))
+}
+
 export type Settlement = { entryId: string; previous?: FinancialEntry; ledgerId?: string; nextId?: string | null; remoteTxId?: string; nextRemoteId?: string | null }
 
 /**

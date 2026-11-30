@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
 import { Button, ButtonLink } from '@/components/Button'
 import { Banner, EmptyState } from '@/components/Feedback'
 import { Icon } from '@/components/Icon'
 import { fullDate, hourMinute, shortDate } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
-import { staffStatusLabels, staffSubtotal, staffTotal, type StaffOrder } from '@/domain/staffOrder'
+import { dueCents, staffStatusLabels, staffSubtotal, staffTotal, type StaffOrder } from '@/domain/staffOrder'
 import { staffOrdersStore, toggleChecked } from '@/services/gestao/orders'
-import { acceptOrder, actionErrorMessage, completePickup, creditDaysOf, markOrderReady, setOrderPayment, undoOrderReady } from '@/services/gestao/orderActions'
+import { acceptOrder, actionErrorMessage, completePickup, creditDaysOf, markOrderReady, setOrderPayment, undoOrderReady, undoReceive } from '@/services/gestao/orderActions'
 import { customersStore } from '@/services/gestao/people'
 import o from '@/styles/ops.module.css'
 import { Bar, StepBars, SumRow, SumTotal } from '../../shared/OpsBits'
+import { ReceberPedido } from '../components/ReceberPedido'
+import { PaymentStatus } from '../components/PaymentStatus'
 
 const hints: Record<StaffOrder['status'], (x: StaffOrder) => string> = {
   new: (x) =>
@@ -35,6 +36,7 @@ export function Pedido() {
   const customers = customersStore.useStore()
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string>()
+  const [receiving, setReceiving] = useState<'only' | 'pickup' | null>(null)
   const run = async (action: () => Promise<void>) => {
     setBusy(true)
     setProblem(undefined)
@@ -144,9 +146,7 @@ export function Pedido() {
             <SumRow label="Subtotal" value={formatCents(staffSubtotal(order))} />
             <SumRow label={order.fulfillment === 'delivery' ? 'Entrega' : 'Retirada'} value={order.feeCents ? formatCents(order.feeCents) : 'Grátis'} />
             <SumTotal value={formatCents(staffTotal(order))} />
-            <div style={{ paddingTop: 4 }}>
-              {order.paid ? <Tag tone="success">Pago · {order.paymentLabel}</Tag> : <Tag tone="warning">{order.paymentLabel}</Tag>}
-            </div>
+            <PaymentStatus order={order} busy={busy} onReceive={() => setReceiving('only')} onUndo={() => run(() => undoReceive(order.id))} />
           </div>
         </section>
 
@@ -199,6 +199,15 @@ export function Pedido() {
               <ButtonLink to={`/gestao/entregas/atribuir/${order.id}`} block>
                 Atribuir entregador
               </ButtonLink>
+            ) : dueCents(order) > 0 ? (
+              <>
+                <Button block disabled={busy} onClick={() => setReceiving('pickup')}>
+                  Receber e entregar
+                </Button>
+                <Button variant="quiet" block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
+                  Retirou e paga depois
+                </Button>
+              </>
             ) : (
               <Button block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
                 Cliente retirou
@@ -215,6 +224,7 @@ export function Pedido() {
           </ButtonLink>
         )}
       </div>
+      <ReceberPedido order={order} open={receiving !== null} onClose={() => setReceiving(null)} then={receiving === 'pickup' ? () => completePickup(order.id) : undefined} thenLabel="entregar" />
     </div>
   )
 }

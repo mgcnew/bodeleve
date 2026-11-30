@@ -7,13 +7,15 @@ import { Icon } from '@/components/Icon'
 import { fullDate, hourMinute, minutesAgo, shortDate } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
 import { normalize } from '@/domain/catalog'
-import { staffStatusLabels, staffSubtotal, staffTotal, type StaffOrder, type StaffOrderStatus } from '@/domain/staffOrder'
+import { dueCents, staffStatusLabels, staffSubtotal, staffTotal, type StaffOrder, type StaffOrderStatus } from '@/domain/staffOrder'
 import { staffOrdersStore, toggleChecked } from '@/services/gestao/orders'
-import { acceptOrder, actionErrorMessage, completePickup, creditDaysOf, markOrderReady, setOrderPayment, undoOrderReady } from '@/services/gestao/orderActions'
+import { acceptOrder, actionErrorMessage, completePickup, creditDaysOf, markOrderReady, setOrderPayment, undoOrderReady, undoReceive } from '@/services/gestao/orderActions'
 import { customersStore } from '@/services/gestao/people'
 import { whatsappDigits } from '@/services/gestao/purchases'
 import { orderTag } from './Pedidos'
 import s from './PedidosDesktop.module.css'
+import { PaymentStatus } from '../components/PaymentStatus'
+import { ReceberPedido } from '../components/ReceberPedido'
 
 type Tab = StaffOrderStatus
 
@@ -205,6 +207,8 @@ function Detail({
   const needsCredit = !!order.onAccount && !credit
   const delivery = order.fulfillment === 'delivery'
   const stepAt = order.status === 'en_route' ? 2 : steps.findIndex((x) => x.status === order.status)
+  const [receiving, setReceiving] = useState<'only' | 'pickup' | null>(null)
+  const due = dueCents(order)
 
   return (
     <div className={s.pane}>
@@ -240,6 +244,15 @@ function Detail({
               </Button>
               {delivery ? (
                 <ButtonLink to={`/gestao/entregas/atribuir/${order.id}`}>Atribuir entregador</ButtonLink>
+              ) : due > 0 ? (
+                <>
+                  <Button variant="quiet" disabled={busy} onClick={() => run(() => completePickup(order.id))}>
+                    Retirou e paga depois
+                  </Button>
+                  <Button disabled={busy} onClick={() => setReceiving('pickup')}>
+                    Receber e entregar
+                  </Button>
+                </>
               ) : (
                 <Button loading={busy} disabled={busy} onClick={() => run(() => completePickup(order.id))}>
                   Cliente retirou
@@ -369,10 +382,11 @@ function Detail({
             <header className={s.cardHead}>
               <h3 id="h-pag">Pagamento</h3>
             </header>
-            <div>{order.paid ? <Tag tone="success">Pago · {order.paymentLabel}</Tag> : <Tag tone="warning">{order.paymentLabel}</Tag>}</div>
+            <PaymentStatus order={order} busy={busy} onReceive={() => setReceiving('only')} onUndo={() => run(() => undoReceive(order.id))} />
           </section>
         </div>
       </div>
+      <ReceberPedido order={order} open={receiving !== null} onClose={() => setReceiving(null)} then={receiving === 'pickup' ? () => completePickup(order.id) : undefined} thenLabel="entregar" />
     </div>
   )
 }

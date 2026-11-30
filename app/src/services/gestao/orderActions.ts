@@ -2,10 +2,13 @@
 // estoque pelo lote e avisam o cliente); sem ele, mudam o estado local de exemplo.
 import { supabase } from '@/lib/supabase'
 import { setStatus, staffOrdersStore } from './orders'
+import { dueCents, hasFiado, receivedCents, staffTotal, type OrderPayMethod } from '@/domain/staffOrder'
 import { daysFromToday } from '@/domain/dates'
 import { customersStore } from './people'
-import { entriesStore, newId } from './backoffice'
-import { remoteAccept, remoteCompletePickup, remoteMarkReady, remoteSetPayment, remoteUndoReady } from './ordersRemote'
+import { entriesStore, ledgerStore, newId } from './backoffice'
+import { refreshFinance } from './financeRemote'
+import { refreshCustomers } from './peopleRemote'
+import { remoteAccept, remoteCompletePickup, remoteMarkReady, remoteReceive, remoteSetPayment, remoteUndoReady, remoteUndoReceive } from './ordersRemote'
 
 const find = (id: string) => staffOrdersStore.get().find((o) => o.id === id)
 
@@ -38,20 +41,76 @@ export function creditDaysOf(order: { customer: { phone: string } }) {
 }
 
 export async function completePickup(id: string) {
-  if (supabase) return remoteCompletePickup(id)
-  const o = find(id)
-  const days = o?.onAccount ? creditDaysOf(o) : null
-  if (o?.onAccount) {
-    if (!days) throw new Error('no_credit')
-    // pedido a prazo: a retirada gera a conta a receber do cliente
-    const total = o.items.reduce((n, i) => n + i.quantity * i.unitPriceCents, 0) + o.feeCents
-    entriesStore.set((all) => [
-      { id: newId('fe'), direction: 'receivable', description: o.customer.name, counterpart: o.customer.name, categoryId: 'vendas', amountCents: total, dueDate: daysFromToday(days), paidAt: null, paidAmountCents: 0, accountId: null, origin: 'venda', ref: o.number, recurring: false },
-      ...all,
-    ])
-    patchPaid(id, false)
+  if (supabase) {
+    await remoteCompletePickup(id)
+    return void Promise.all([refreshFinance(), refreshCustomers()])
   }
+  const o = find(id)
+  if (!o) return
+  // pedido a prazo sem recebimento registrado: a retirada gera a conta a receber do cliente, como antes
+  if (o.onAccount && !o.payments?.length) {
+    const days = creditDaysOf(o)
+    if (!days) throw new Error('no_credit')
+    addFiado(o.number, o.customer.name, staffTotal(o), days)
+    staffOrdersStore.set((all) => all.map((x) => (x.id === id ? { ...x, payments: [{ method: 'on_account', cents: staffTotal(o) }] } : x)))
+  }
+  const now = find(id)!
+  patchPaid(id, dueCents(now) === 0 && !hasFiado(now))
   setStatus(id, 'delivered')
+}
+
+function addFiado(number: string, name: string, cents: number, days: number) {
+  entriesStore.set((all) => [
+    { id: newId('fe'), direction: 'receivable', description: `Pedido ${number} · fiado`, counterpart: name, categoryId: 'vendas', amountCents: cents, dueDate: daysFromToday(days), paidAt: null, paidAmountCents: 0, accountId: null, origin: 'venda', ref: number, recurring: false },
+    ...all,
+  ])
+}
+
+export type ReceiveLine = { method: OrderPayMethod; cents: number; receivedCents?: number }
+
+/**
+ * D29 — recebe o pedido, em uma ou mais formas e em partes. Dinheiro entra no caixa, Pix no banco,
+ * cartão fica registrado no pedido (como no balcão) e fiado vira conta a receber do cliente.
+ */
+export async function receiveOrder(id: string, lines: ReceiveLine[]) {
+  if (supabase) {
+    await remoteReceive(id, lines.map((l) => ({ method: l.method, cents: l.cents, ...(l.receivedCents ? { received_cents: l.receivedCents } : {}) })))
+    return void Promise.all([refreshFinance(), refreshCustomers()])
+  }
+  const o = find(id)
+  if (!o) throw new Error('not_found')
+  const sum = lines.reduce((n, l) => n + l.cents, 0)
+  if (receivedCents(o) + sum > staffTotal(o)) throw new Error('over_total')
+  const fiado = lines.filter((l) => l.method === 'on_account').reduce((n, l) => n + l.cents, 0)
+  if (fiado > 0) {
+    const days = creditDaysOf(o)
+    if (!days) throw new Error('no_credit')
+    addFiado(o.number, o.customer.name, fiado, days)
+  }
+  const into = (method: OrderPayMethod, accountId: string, label: string) => {
+    const cents = lines.filter((l) => l.method === method).reduce((n, l) => n + l.cents, 0)
+    if (cents > 0) ledgerStore.set((l) => [{ id: newId('lx'), at: new Date().toISOString(), title: `Pedido ${o.number} · ${label}`, sub: 'Loja', accountId, amountCents: cents, kind: 'in', entryId: null }, ...l])
+  }
+  into('cash', 'caixa', 'dinheiro')
+  into('pix', 'banco', 'Pix')
+  const payments = [...(o.payments ?? []), ...lines.map((l) => ({ method: l.method, cents: l.cents }))]
+  const next = { ...o, payments }
+  staffOrdersStore.set((all) => all.map((x) => (x.id === id ? { ...next, paid: dueCents(next) === 0 && !hasFiado(next) } : x)))
+}
+
+/** Desfaz os recebimentos do pedido: estorna caixa e banco e apaga o fiado ainda não recebido */
+export async function undoReceive(id: string) {
+  if (supabase) {
+    await remoteUndoReceive(id)
+    return void Promise.all([refreshFinance(), refreshCustomers()])
+  }
+  const o = find(id)
+  if (!o?.payments?.length) throw new Error('nothing_to_undo')
+  const fiado = entriesStore.get().filter((e) => e.ref === o.number && e.direction === 'receivable')
+  if (fiado.some((e) => e.paidAmountCents > 0)) throw new Error('cannot_reverse')
+  entriesStore.set((all) => all.filter((e) => !fiado.includes(e)))
+  ledgerStore.set((l) => l.filter((t) => !t.title.startsWith(`Pedido ${o.number} · `)))
+  staffOrdersStore.set((all) => all.map((x) => (x.id === id ? { ...x, payments: [], paid: false } : x)))
 }
 
 function patchPaid(id: string, paid: boolean) {
@@ -70,6 +129,10 @@ export async function setOrderPayment(id: string, method: 'on_pickup' | 'on_acco
 export function actionErrorMessage(e: unknown) {
   const msg = String((e as { message?: string })?.message ?? '')
   if (msg.includes('no_credit')) return 'Este cliente não tem prazo cadastrado. Cadastre o prazo na tela do cliente ou mude o pagamento para "na retirada".'
+  if (msg.includes('over_total')) return 'O valor passa do que falta receber. Confira os valores.'
+  if (msg.includes('cannot_reverse')) return 'Parte do fiado deste pedido já foi recebida. Desfaça esse recebimento em Financeiro > Contas antes.'
+  if (msg.includes('nothing_to_undo')) return 'Este pedido não tem recebimento para desfazer.'
+  if (msg.includes('invalid_payment')) return 'Confira as formas e os valores do pagamento.'
   if (msg.includes('items_not_checked')) return 'Confira todos os itens antes de marcar como pronto.'
   if (msg.includes('invalid_transition')) return 'Este pedido já mudou de situação. A tela foi atualizada.'
   if (msg.includes('out_of_stock') || msg.includes('insufficient')) return 'Falta estoque para separar este pedido. Confira o estoque e tente de novo.'

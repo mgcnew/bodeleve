@@ -214,6 +214,18 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Teclado | ↑ ↓ trocam de pedido; A aceita o pedido novo selecionado. |
 | Celular e tablet | **Sem mudança** (a escolha é pela largura da tela). |
 
+## Receber o pedido e fiado (2026-11-30, D29)
+
+| Item | Situação |
+|---|---|
+| Receber no pedido | **Feito**: botão "Receber" no pagamento do pedido (celular e computador), em qualquer etapa. Forma: Pix, dinheiro (com troco), cartão de débito, cartão de crédito ou fiado; dá para dividir em mais de uma forma e receber em partes (sinal e resto). |
+| Retirada | **Feito**: pedido pronto e ainda não pago mostra "Receber e entregar" (recebe e marca a retirada no mesmo toque) e "Retirou e paga depois". Pago antes, segue "Cliente retirou". |
+| Dinheiro no lugar | **Feito**: dinheiro entra no caixa, Pix no banco, cartão fica registrado no pedido (como no balcão) e fiado vira conta a receber do cliente, com vencimento de hoje + prazo dele. Antes disso, "Cliente retirou" dava o pedido como pago sem pôr o dinheiro em lugar nenhum. |
+| Fiado | **Feito**: cliente sem prazo ganha o prazo na própria folha (fica salvo no cadastro). A ficha do cliente mostra quanto ele deve e cada conta em aberto, com link para receber; o Financeiro mostra "Quem deve (fiado)", com total e atraso. |
+| Desfazer | **Feito**: "Desfazer recebimento" estorna caixa e banco e apaga o fiado ainda não recebido. Se parte do fiado já foi recebida, é preciso desfazer essa baixa em Financeiro primeiro. |
+| Banco | `supabase/patches/2026-11-30_order_receive.sql`: `order_receive`, `order_undo_receive` e `order_complete_pickup` ajustada. Testado como o gestor com reversão: sinal e resto, troco, recusa acima do total, desfazer, fiado sem prazo recusado e com prazo criando a conta. |
+| Falta | O app do entregador ainda não pergunta como o cliente pagou nem registra o dinheiro que fica com ele (acerto do entregador). Cartão ainda não vira "a receber da maquininha", nem no pedido nem no balcão. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
@@ -228,7 +240,8 @@ Itens que o código não resolve sozinho, por tipo.
 
 - **Dinheiro do caixa**: abrir o caixa com troco (ex.: R$ 150) não lança nada na conta "Caixa (gaveta)"; só vendas, sangria e suprimento mexem nela. Por isso uma sangria pode deixar a conta com saldo negativo. Decidir se o fundo de troco entra como saldo inicial do caixa.
 - **Produto vendido por peso**: o PDV cobra o preço do item como preço do quilo e o banco cobra `weight_price_cents`. Ao salvar um produto "por peso" a tela grava os dois iguais; confirme se o preço por quilo e o da embalagem podem ser diferentes (então o cadastro precisa de dois campos). Nenhum produto de teste é vendido por peso, então esse caminho ficou sem teste de venda.
-- **Fiado e contas a receber**: o banco não tem venda fiada, saldo de cliente nem função para receber (`pay_entry` só paga). A tela de cliente mostra zero. Decidir se entra antes de abrir o balcão.
+- **Cartão e maquininha**: cartão (no pedido e no balcão) fica só registrado na venda e não entra no saldo. Se há maquininha, dizer em quantos dias cai o débito e o crédito e qual a taxa, para virar "a receber da maquininha".
+- **Limite de fiado**: hoje não há limite de quanto cada cliente pode dever, nem juros por atraso. Dizer se precisa.
 - **Clientes**: a loja cria o cliente pelo celular informado no pedido. Falta decidir como juntar dois cadastros do mesmo cliente e como atender o pedido de apagar a conta (LGPD).
 - **Telas novas para você conferir**: editar ficha técnica, saldo inicial das contas e cadastrar cliente já existem; veja se os campos e os textos servem. O PIN do gestor (`set_my_pin`) tem tela em "Meu perfil".
 - **Fórmula do "Resultado do mês"**: hoje é vendas do mês (todo pedido não cancelado, mesmo o da loja ainda não pago ou não entregue) menos as contas a pagar quitadas no mês. Não separa custo da mercadoria de despesa nem desconta taxa de maquininha. Decidir se serve ou se quer competência (custo do que foi vendido) e só pedidos pagos.

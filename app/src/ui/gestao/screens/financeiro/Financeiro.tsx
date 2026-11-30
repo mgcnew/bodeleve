@@ -8,6 +8,7 @@ import { Icon } from '@/components/Icon'
 import { daysUntil, longNow, shortDate, daysFromToday } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
 import { accountsStore, entriesStore, ledgerStore } from '@/services/gestao/backoffice'
+import { customersStore } from '@/services/gestao/people'
 import { accountBalance, forecast, openEntries, overdueDays, remaining, totalBalance } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../../shared/OpsBits'
@@ -26,6 +27,18 @@ export function Financeiro() {
   const overdue = payables.filter((e) => overdueDays(e) > 0)
   const today = payables.filter((e) => daysUntil(e.dueDate) === 0)
   const days = forecast(entries, total)
+  const customers = customersStore.useStore()
+  // D29 — quem deve: fiado e vendas a prazo em aberto, somados por cliente
+  const debtors = [...openEntries(entries, 'receivable')
+    .filter((e) => (e.origin === 'venda' || e.origin === 'sale') && e.counterpart !== 'Maquininha')
+    .reduce((m, e) => {
+      const key = e.customerId ?? e.counterpart
+      const d = m.get(key) ?? { name: e.counterpart, cents: 0, late: 0, customerId: e.customerId ?? customers.find((c) => c.name === e.counterpart)?.id }
+      d.cents += remaining(e)
+      d.late = Math.max(d.late, overdueDays(e))
+      return m.set(key, d)
+    }, new Map<string, { name: string; cents: number; late: number; customerId?: string | null }>())
+    .values()].sort((a, b) => b.late - a.late || b.cents - a.cents)
   const last = days.at(-1)
 
   return (
@@ -138,6 +151,25 @@ export function Financeiro() {
             )}
           </section>
         </div>
+        {debtors.length > 0 && (
+          <section className={o.section}>
+            <div className={o.cardHead}>
+              <h2 className={o.h2}>Quem deve (fiado)</h2>
+              <span className={`${o.muted} ${o.num}`}>{formatCents(debtors.reduce((n, d) => n + d.cents, 0))} no total</span>
+            </div>
+            <div className={o.list}>
+              {debtors.map((d) => (
+                <Link key={d.name} to={d.customerId ? `/gestao/clientes/${d.customerId}` : '/gestao/financeiro/contas'} className={o.card} style={{ gap: 4 }}>
+                  <span className={o.cardHead}>
+                    <b>{d.name}</b>
+                    <b className={o.num} style={{ color: d.late > 0 ? 'var(--erro)' : undefined }}>{formatCents(d.cents)}</b>
+                  </span>
+                  <span className={o.small}>{d.late > 0 ? <Tag tone="error">{`${d.late} ${d.late === 1 ? 'dia' : 'dias'} de atraso`}</Tag> : 'Dentro do prazo'}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <Button size="l" block className={o.hideDesk} onClick={() => setAdding(true)}>
           Nova entrada ou saída
         </Button>

@@ -16,6 +16,8 @@ import { supabase } from '@/lib/supabase'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import { customerErrorMessage, remoteSaveCustomerNotes, remoteSetCustomerCredit } from '@/services/gestao/peopleRemote'
 import { customersStore } from '@/services/gestao/people'
+import { entriesStore } from '@/services/gestao/backoffice'
+import { customerReceivables, overdueDays, remaining } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { Bar, ListRow } from '../../../shared/OpsBits'
 import { orderTag } from '../Pedidos'
@@ -49,6 +51,7 @@ export function Cliente() {
     }
   }
   const orders = staffOrdersStore.useStore().filter((x) => x.customer.id === id)
+  const entries = entriesStore.useStore()
 
   if (!c) {
     return (
@@ -60,6 +63,37 @@ export function Cliente() {
   }
 
   const since = new Date(c.since).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })
+  // D29 — o que o cliente deve: fiado e vendas a prazo em aberto, cada um com Receber
+  const owed = customerReceivables(entries, c)
+  const owedCents = owed.length ? owed.reduce((n, e) => n + remaining(e), 0) : c.fiadoCents
+  const fiado = (
+    <section className={o.section}>
+      <h2 className={o.h2}>Fiado</h2>
+      <div className={o.card}>
+        <div className={o.cardHead}>
+          <span className={o.muted}>{owedCents > 0 ? 'Deve hoje' : 'Nada em aberto'}</span>
+          <b className={o.num} style={{ fontSize: 18, color: owedCents > 0 ? 'var(--erro)' : undefined }}>
+            {formatCents(owedCents)}
+          </b>
+        </div>
+        {owed.map((e) => (
+          <ListRow
+            key={e.id}
+            title={e.description}
+            sub={overdueDays(e) > 0 ? `venceu ${shortDate(e.dueDate)} · ${overdueDays(e)} ${overdueDays(e) === 1 ? 'dia' : 'dias'} de atraso` : `vence ${shortDate(e.dueDate)}`}
+            to={`/gestao/financeiro/contas/${e.id}`}
+            end={
+              <>
+                <b>{formatCents(remaining(e))}</b>
+                {overdueDays(e) > 0 ? <Tag tone="error">Atrasado</Tag> : <Tag tone="info">Receber</Tag>}
+              </>
+            }
+          />
+        ))}
+        {!c.creditDays && <p className={o.small}>Para vender fiado, cadastre um prazo para este cliente.</p>}
+      </div>
+    </section>
+  )
 
   return (
     <div className={o.screen}>
@@ -141,6 +175,7 @@ export function Cliente() {
                 {c.address}
               </div>
             </div>
+            {fiado}
             <section className={o.section}>
               <h2 className={o.h2}>Prazo para pagar</h2>
               <div className={o.card}>
@@ -197,6 +232,7 @@ export function Cliente() {
               {c.address}
             </div>
           </div>
+          {fiado}
           <section className={o.section}>
             <h2 className={o.h2}>Prazo para pagar</h2>
             <div className={o.card}>

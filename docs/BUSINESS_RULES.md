@@ -48,7 +48,7 @@ Entregas
 
 Financeiro e fiscal
 - Q12. Haverá emissão de nota/cupom fiscal pelo sistema no futuro? (Muda o cadastro de produto.)
-- Q13. Vendas fiado / conta de cliente existem?
+- Q13. Vendas fiado / conta de cliente existem? **Respondida em 2026-11-30: sim, o negócio vende fiado** (D21 e D29). Em aberto: limite por cliente e juros por atraso.
 - Q14. Contas bancárias e maquininhas usadas hoje (para conciliação futura)?
 
 Marca

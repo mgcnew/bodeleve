@@ -2,7 +2,7 @@
 // ele é um cache alimentado aqui (busca, Realtime e atualização a cada 15 s) e as ações chamam
 // as funções `order_*` do banco, que fazem a baixa por lote, a conferência e o aviso ao cliente.
 import { markLoaded } from '@/services/firstLoad'
-import type { StaffOrder, StaffOrderItem, StaffOrderStatus } from '@/domain/staffOrder'
+import type { OrderPayMethod, StaffOrder, StaffOrderItem, StaffOrderStatus } from '@/domain/staffOrder'
 import { refreshCouriers, refreshPeople } from './peopleRemote'
 import { supabase } from '@/lib/supabase'
 import { staffOrdersStore } from './orders'
@@ -36,6 +36,7 @@ type Row = {
     products: { slug?: string } | { slug?: string }[] | null
   }[]
   deliveries: { status: string; courier_id: string | null; couriers: { name: string } | { name: string }[] | null }[] | null
+  payments: { method: string; cents: number }[] | null
 }
 
 const statusMap: Record<string, StaffOrderStatus | null> = {
@@ -101,11 +102,12 @@ function toStaff(r: Row, previous: StaffOrder | undefined): StaffOrder | null {
     courierStage: delivery?.status === 'accepted' ? 'accepted' : undefined,
     // a função do banco confere pelos ids dos produtos, na mesma ordem dos itens
     itemIds: r.order_items.map((i) => i.product_id ?? ''),
+    payments: (r.payments ?? []).map((p) => ({ method: p.method as OrderPayMethod, cents: Number(p.cents) })),
   }
 }
 
 const SELECT =
-  'id, number, fulfillment, status, customer_id, contact_name, contact_phone, address, delivery_window, delivery_fee_cents, payment_method, payment_paid, delivery_code, courier_name, created_at, customers(since), order_items(id, product_id, name, unit, qty, unit_price_cents, lots, products(slug)), deliveries(status, courier_id, couriers(name))'
+  'id, number, fulfillment, status, customer_id, contact_name, contact_phone, address, delivery_window, delivery_fee_cents, payment_method, payment_paid, delivery_code, courier_name, created_at, customers(since), order_items(id, product_id, name, unit, qty, unit_price_cents, lots, products(slug)), deliveries(status, courier_id, couriers(name)), payments(method, cents)'
 
 let loading: Promise<void> | null = null
 let rerun: Promise<void> | null = null
@@ -150,6 +152,7 @@ export function startStaffSync() {
       void refreshStaffOrders()
       void refreshSales()
     })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'payments' }, () => void refreshStaffOrders())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'deliveries' }, () => {
       void refreshStaffOrders()
       void refreshCouriers()
@@ -172,3 +175,5 @@ export const remoteAccept = (id: string) => call('order_accept', { p_order: id }
 export const remoteMarkReady = (id: string, checkedItemIds: string[]) => call('order_mark_ready', { p_order: id, p_checked: checkedItemIds })
 export const remoteUndoReady = (id: string) => call('order_undo_ready', { p_order: id })
 export const remoteCompletePickup = (id: string) => call('order_complete_pickup', { p_order: id })
+export const remoteReceive = (id: string, payments: { method: OrderPayMethod; cents: number; received_cents?: number }[]) => call('order_receive', { p_order: id, p_payments: payments })
+export const remoteUndoReceive = (id: string) => call('order_undo_receive', { p_order: id })
