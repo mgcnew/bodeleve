@@ -70,7 +70,7 @@ export function NovoLancamento({ open, onClose, onSaved }: { open: boolean; onCl
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title="Nova entrada ou saída" variant="modal">
+    <Sheet open={open} onClose={onClose} title="Nova entrada ou saída">
       <form onSubmit={(e) => void submit(e)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Segmented<EntryDirection>
           label="Tipo de lançamento"

@@ -192,30 +192,30 @@ export function Pedido() {
           ))}
         {order.status === 'ready' && (
           <>
-            <Banner tone="success">
-              {order.fulfillment === 'delivery' ? 'Pronto. Aguardando entregador.' : 'Pronto. Aguardando retirada.'}
-            </Banner>
+            {/* a situação "Pronto" já está no topo da tela; o rodapé fica só com as ações, a principal em cima */}
             {order.fulfillment === 'delivery' ? (
-              <ButtonLink to={`/gestao/entregas/atribuir/${order.id}`} block>
+              <ButtonLink to={`/gestao/entregas/atribuir/${order.id}`} size="l" block>
                 Atribuir entregador
               </ButtonLink>
             ) : dueCents(order) > 0 ? (
-              <>
-                <Button block disabled={busy} onClick={() => setReceiving('pickup')}>
-                  Receber e entregar
-                </Button>
-                <Button variant="quiet" block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
-                  Retirou e paga depois
-                </Button>
-              </>
+              <Button size="l" block disabled={busy} onClick={() => setReceiving('pickup')}>
+                Receber e entregar
+              </Button>
             ) : (
-              <Button block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
+              <Button size="l" block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
                 Cliente retirou
               </Button>
             )}
-            <Button variant="secondary" block disabled={busy} onClick={() => run(() => undoOrderReady(order.id))}>
-              Desfazer
-            </Button>
+            <div style={{ display: 'grid', gridTemplateColumns: order.fulfillment === 'pickup' && dueCents(order) > 0 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 8 }}>
+              {order.fulfillment === 'pickup' && dueCents(order) > 0 && (
+                <Button variant="secondary" block disabled={busy} onClick={() => run(() => completePickup(order.id))}>
+                  Paga depois
+                </Button>
+              )}
+              <Button variant="secondary" block disabled={busy} onClick={() => run(() => undoOrderReady(order.id))}>
+                Desfazer pronto
+              </Button>
+            </div>
           </>
         )}
         {order.status === 'en_route' && (

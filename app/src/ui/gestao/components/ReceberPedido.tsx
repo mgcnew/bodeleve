@@ -17,6 +17,8 @@ import { SumRow } from '../../shared/OpsBits'
 type Line = { method: OrderPayMethod; amount: string; given: string }
 
 const methods: OrderPayMethod[] = ['pix', 'cash', 'debit', 'credit', 'on_account']
+// nos botões, nomes curtos para caber na largura do celular; o campo de valor usa o nome completo
+const shortLabels: Record<OrderPayMethod, string> = { pix: 'Pix', cash: 'Dinheiro', debit: 'Débito', credit: 'Crédito', on_account: 'Fiado' }
 const brl = (cents: number) => (cents / 100).toFixed(2).replace('.', ',')
 const digits = (s: string) => s.replace(/\D/g, '')
 
@@ -98,7 +100,7 @@ export function ReceberPedido({ order, open, onClose, then, thenLabel }: { order
   const label = then ? `${verb} e ${thenLabel ?? 'concluir'}` : verb
 
   return (
-    <Sheet open={open} onClose={onClose} title={`Receber pedido #${order.number}`} variant="modal">
+    <Sheet open={open} onClose={onClose} title={`Receber pedido #${order.number}`}>
       {done ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <Banner tone="success">{done.text}</Banner>
@@ -130,9 +132,17 @@ export function ReceberPedido({ order, open, onClose, then, thenLabel }: { order
           {lines.map((l, i) => {
             const given = l.method === 'cash' && l.given ? (parseCents(l.given) ?? 0) - cents[i] : null
             return (
-              <fieldset key={i} style={{ border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <fieldset key={i} style={{ margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10, ...(lines.length > 1 ? { padding: 12, border: '1px solid var(--linha)', borderRadius: 'var(--raio-cartao)' } : { padding: 0, border: 0 }) }}>
                 <legend className="sr-only">Forma de pagamento {i + 1}</legend>
-                <FilterChips<OrderPayMethod> label={`Forma de pagamento ${i + 1}`} value={l.method} onChange={(m) => set(i, { method: m, given: '' })} options={methods.map((m) => ({ value: m, label: payMethodLabels[m] }))} />
+                {lines.length > 1 && (
+                  <div className={o.cardHead}>
+                    <span className={o.bold}>{i + 1}ª forma</span>
+                    <Button type="button" size="s" variant="quiet" onClick={() => setLines(lines.filter((_, j) => j !== i))}>
+                      Tirar
+                    </Button>
+                  </div>
+                )}
+                <FilterChips<OrderPayMethod> label={`Forma de pagamento ${i + 1}`} value={l.method} onChange={(m) => set(i, { method: m, given: '' })} options={methods.map((m) => ({ value: m, label: shortLabels[m] }))} wrap />
                 <div style={{ display: 'grid', gridTemplateColumns: l.method === 'cash' ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 10, alignItems: 'start' }}>
                   <TextField label={`Valor em ${payMethodLabels[l.method].toLowerCase()}`} inputMode="decimal" value={l.amount} onChange={(e) => set(i, { amount: e.target.value })} />
                   {l.method === 'cash' && (
@@ -146,11 +156,6 @@ export function ReceberPedido({ order, open, onClose, then, thenLabel }: { order
                     />
                   )}
                 </div>
-                {lines.length > 1 && (
-                  <Button type="button" variant="quiet" style={{ alignSelf: 'flex-start', padding: 0 }} onClick={() => setLines(lines.filter((_, j) => j !== i))}>
-                    Tirar esta forma
-                  </Button>
-                )}
               </fieldset>
             )
           })}

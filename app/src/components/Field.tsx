@@ -113,14 +113,17 @@ export function FilterChips<T extends string>({
   options,
   value,
   onChange,
+  wrap,
 }: {
   label: string
   options: { value: T; label: string }[]
   value: T
   onChange: (value: T) => void
+  /** quebra em linhas em vez de rolar para o lado: para escolhas que precisam ficar todas à vista */
+  wrap?: boolean
 }) {
   return (
-    <div role="group" aria-label={label} className={styles.chips}>
+    <div role="group" aria-label={label} className={`${styles.chips} ${wrap ? styles.chipsWrap : ''}`}>
       {options.map((o) => (
         <button
           key={o.value}
