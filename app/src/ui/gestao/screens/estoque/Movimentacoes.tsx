@@ -33,7 +33,7 @@ export function Movimentacoes() {
   return (
     <div className={o.screen}>
       <Bar title="Movimentações" back={`/gestao/estoque/${id}`} />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <div>
           <div className={o.bold}>{item.name}</div>
           <div className={o.muted}>Saldo físico atual: {formatQty(running, item.unit)}</div>

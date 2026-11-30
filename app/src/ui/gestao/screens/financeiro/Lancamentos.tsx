@@ -26,7 +26,7 @@ export function Lancamentos() {
   return (
     <div className={o.screen}>
       <Bar title="Lançamentos" back="/gestao/financeiro" />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <FilterChips
           label="Filtrar lançamentos"
           value={filter}

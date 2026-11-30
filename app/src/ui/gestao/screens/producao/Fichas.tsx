@@ -13,7 +13,8 @@ import { ItemSeal } from '../../components/ItemSeal'
 export function Fichas() {
   const recipes = recipesStore.useStore()
   const items = itemsStore.useStore()
-  const pg = usePagination(recipes)
+  // ficha cujo produto saiu do cadastro (arquivado) não aparece, para a lista não quebrar
+  const pg = usePagination(recipes.filter((r) => items.some((i) => i.id === r.productId)))
   return (
     <div className={o.screen}>
       <Bar
@@ -26,7 +27,7 @@ export function Fichas() {
           </ButtonLink>
         }
       />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <p className={o.muted}>A ficha diz o que entra, quanto rende e quanto custa cada unidade. É dela que sai a ordem de produção.</p>
         <Box>
           {pg.items.map((r) => {

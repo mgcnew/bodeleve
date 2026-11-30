@@ -1,11 +1,12 @@
 import { Pagination, usePagination } from '@/components/Pagination'
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
 import { Button } from '@/components/Button'
 import { TextField } from '@/components/Field'
 import { Sheet } from '@/components/Sheet'
+import type { Customer } from '@/domain/backoffice'
 import { formatPhone } from '@/domain/order'
 import { supabase } from '@/lib/supabase'
 import { newId } from '@/services/gestao/backoffice'
@@ -19,6 +20,10 @@ import { customersStore } from '@/services/gestao/people'
 import o from '@/styles/ops.module.css'
 import { Bar } from '../../../shared/OpsBits'
 import { SearchBox } from '../compras/Fornecedores'
+import { useMediaQuery } from '@/lib/useMediaQuery'
+
+const situation = (c: Customer) =>
+  c.fiadoCents > 0 ? <Tag tone="warning">Deve {formatCents(c.fiadoCents)}</Tag> : c.creditDays ? <Tag tone="info">Prazo {c.creditDays} dias</Tag> : c.orderCount === 1 ? <Tag tone="info">Novo</Tag> : null
 
 export function Clientes() {
   const customers = customersStore.useStore()
@@ -30,6 +35,7 @@ export function Clientes() {
   const [errors, setErrors] = useState<{ name?: string; phone?: string; form?: string }>({})
   const [busy, setBusy] = useState(false)
   const digits = q.replace(/\D/g, '')
+  const desk = useMediaQuery('(min-width: 1024px)')
 
   const create = async (e: FormEvent) => {
     e.preventDefault()
@@ -79,10 +85,33 @@ export function Clientes() {
           </Button>
         }
       />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <SearchBox label="Nome ou celular" value={q} onChange={setQ} />
         {visible.length === 0 ? (
           <EmptyState icon="buscar" title={`Nada encontrado para “${q}”`} text="Confira a escrita ou busque pelo celular." />
+        ) : desk ? (
+          <div className={o.table} style={{ '--cols': 'minmax(220px, 2fr) 150px 90px minmax(140px, 1fr) 150px 120px 20px' } as CSSProperties}>
+            <div className={o.tHead} role="presentation">
+              <span>Cliente</span>
+              <span>Celular</span>
+              <span className={o.tEnd}>Pedidos</span>
+              <span>Último pedido</span>
+              <span>Situação</span>
+              <span className={o.tEnd}>Total comprado</span>
+              <span />
+            </div>
+            {pg.items.map((c) => (
+              <Link key={c.id} to={`/gestao/clientes/${c.id}`} className={o.tRow}>
+                <span className={o.rowTitle}>{c.name}</span>
+                <span className={o.secondary}>{c.phone}</span>
+                <span className={o.tEnd}>{c.orderCount}</span>
+                <span className={o.secondary}>{c.lastOrderLabel}</span>
+                <span>{situation(c)}</span>
+                <b className={o.tEnd}>{formatCents(c.totalCents)}</b>
+                <Icon name="avancar" size={16} />
+              </Link>
+            ))}
+          </div>
         ) : (
           <Box>
             {pg.items.map((c) => (
@@ -98,7 +127,7 @@ export function Clientes() {
                 </span>
                 <span className={o.rowEnd}>
                   <b>{formatCents(c.totalCents)}</b>
-                  {c.fiadoCents > 0 ? <Tag tone="warning">Deve {formatCents(c.fiadoCents)}</Tag> : c.creditDays ? <Tag tone="info">Prazo {c.creditDays} dias</Tag> : c.orderCount === 1 ? <Tag tone="info">Novo</Tag> : null}
+                  {situation(c)}
                 </span>
                 <Icon name="avancar" size={18} />
               </Link>

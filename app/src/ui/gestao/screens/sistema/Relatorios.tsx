@@ -30,7 +30,7 @@ export function Relatorios() {
   return (
     <div className={o.screen}>
       <Bar title="Relatórios" back="/gestao/mais" />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <p className={o.muted}>Números do mês até hoje. Toque em Vendas para ver por período.</p>
         <Box>
           <ListRow title="Vendas" sub="Balcão e loja online, por dia e forma de pagamento" end={<b>{formatCents(month.total)}</b>} to="/gestao/relatorios/vendas" />

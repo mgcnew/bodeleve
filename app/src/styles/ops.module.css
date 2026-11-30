@@ -604,3 +604,141 @@ a.card {
     flex: 0 0 min(280px, 40%);
   }
 }
+
+/* D27 — computador com largura de trabalho: listas ocupam a tela (até 1440 px), formulários em coluna de 880 px
+   com a ação alinhada a ela, tabelas para listas com várias informações e telas de ficha em duas colunas.
+   As telas escolhem o arranjo de computador com `useMediaQuery('(min-width: 1024px)')`. */
+@media (min-width: 1024px) {
+  .main,
+  .pageHeader,
+  .bar,
+  .footer {
+    max-width: 1440px;
+  }
+  .screen:has(> .narrow) > .footer {
+    max-width: 880px;
+  }
+  /* o rodapé fixo esconde o que rola por baixo, para o botão não ficar sobre texto */
+  .footer {
+    background: linear-gradient(to top, var(--fundo-operacao) 75%, transparent);
+    padding-top: var(--esp-3);
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :global([data-densidade='compacta']) .screen:has(> .narrow) > .footer {
+    max-width: 880px;
+  }
+  :global([data-densidade='compacta']) .footer {
+    padding-top: 12px;
+  }
+}
+
+/* tabela: cabeçalho e linhas com as mesmas colunas (`--cols` no elemento) */
+.table {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  overflow: hidden;
+}
+
+.tHead,
+.tRow {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.tHead {
+  min-height: 36px;
+  background: var(--fundo-suave);
+  border-bottom: 1px solid var(--linha);
+  font: 600 12px/16px var(--fonte-texto);
+  color: var(--texto-secundario);
+}
+
+.tRow {
+  min-height: 48px;
+  border-bottom: 1px solid var(--linha);
+  text-decoration: none;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.tRow:last-child {
+  border-bottom: 0;
+}
+
+.tRow > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tEnd {
+  text-align: right;
+  justify-self: end;
+}
+
+@media (hover: hover) {
+  a.tRow:hover {
+    background: var(--fundo-suave);
+  }
+}
+
+/* ficha em duas colunas: campos à esquerda, resumo e ações à direita, fixos ao rolar */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.splitMain,
+.splitSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.splitSide {
+  position: sticky;
+  top: 16px;
+}
+
+/* quadro: colunas por etapa, lado a lado */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-cols, 3), minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.boardCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--raio-cartao);
+  background: var(--fundo-suave);
+  border: 1px solid var(--linha);
+}
+
+.boardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px 4px;
+  font: 650 13px/18px var(--fonte-texto);
+}
+
+.boardEmpty {
+  padding: 12px 4px;
+  font: 400 13px/18px var(--fonte-texto);
+  color: var(--texto-secundario);
+}

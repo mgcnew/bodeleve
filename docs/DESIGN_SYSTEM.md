@@ -82,6 +82,15 @@ Gestão e PDV, em telas de 1024 px ou mais com mouse (`pointer: fine`), ligam `d
 
 Como funciona: os tokens da escala estão no fim de `design/tokens.css`; cada módulo CSS tem, no fim, um bloco `@media (min-width: 1024px) and (pointer: fine)` com `:global([data-densidade='compacta'])`.
 
+## Largura de trabalho no computador (D27)
+
+A partir de 1024 px a gestão usa a largura da tela, até 1440 px. Cada tela escolhe o arranjo com `useMediaQuery('(min-width: 1024px)')`, e o celular fica como está:
+
+- **Lista** (clientes, contas, lançamentos, fichas, entregadores, relatórios): largura toda. Lista com várias informações por linha vira tabela (`.table`, `.tHead`, `.tRow`, colunas em `--cols`).
+- **Quadro** (entregas): uma coluna por etapa (`.board`, `.boardCol`) e o painel de apoio à direita.
+- **Ficha** (produto, cliente): `.split`, com campos à esquerda e resumo e ações à direita (`.splitSide`, fixo ao rolar). A ação principal fica na coluna da direita, e o rodapé fixo some.
+- **Formulário e tarefa** (fornecedor, compra, ajuste, configurações): coluna `.narrow` de 880 px. O rodapé fixo fica alinhado a ela e tem fundo, para não ficar sobre o texto.
+
 ## Movimento
 
 `--dur-1` 120 ms (cor, borda, escala do botão) · `--dur-2` 200 ms (entrada de tela, folha, cartão) · `--ease-saida` exponencial. Entrada de tela: opacidade e 6 px, uma vez por rota. Esqueleto: faixa de brilho só com `transform`. Hover só onde existe ponteiro (`@media (hover: hover)`).

@@ -41,7 +41,7 @@ export function Contas() {
   return (
     <div className={o.screen}>
       <Bar title="Contas" back="/gestao/financeiro" />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <FilterChips
           label="Tipo de conta"
           value={tab}

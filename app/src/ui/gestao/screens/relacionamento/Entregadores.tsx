@@ -83,7 +83,7 @@ export function Entregadores() {
         back="/gestao/entregas"
         action={<Button onClick={() => open()}>Novo entregador</Button>}
       />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         {list.length === 0 ? (
           <EmptyState icon="entregas" title="Nenhum entregador cadastrado" text="Cadastre o primeiro com o botão abaixo. Ele entra no app de entregas com o celular informado aqui." />
         ) : (

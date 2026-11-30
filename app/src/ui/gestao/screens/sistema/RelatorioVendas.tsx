@@ -29,7 +29,7 @@ export function RelatorioVendas() {
   return (
     <div className={o.screen}>
       <Bar title="Vendas" back="/gestao/relatorios" />
-      <main className={`${o.main} ${o.mainTop} ${o.narrow}`}>
+      <main className={`${o.main} ${o.mainTop}`}>
         <FilterChips
           label="Período"
           value={period}

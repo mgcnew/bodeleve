@@ -49,9 +49,9 @@ export function Casa() {
         {!hasWhatsapp(form.whatsapp) && <Banner tone="warning">Sem este número a loja não consegue receber pedidos por WhatsApp.</Banner>}
         {saved && <Banner tone="success">Dados da casa salvos.</Banner>}
         {problem && <Banner tone="error">{problem}</Banner>}
-        <p className="sr-only">
+        <div className="sr-only">
           <ProductPhoto label="[FOTO DA CASA]" />
-        </p>
+        </div>
       </main>
       <div className={o.footer}>
         <Button
