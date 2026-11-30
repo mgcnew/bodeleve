@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
-import { EmptyState } from '@/components/Feedback'
+import { Banner, EmptyState } from '@/components/Feedback'
+import { Button } from '@/components/Button'
+import { Icon } from '@/components/Icon'
 import { FilterChips } from '@/components/Field'
 import { daysUntil, shortDate } from '@/domain/dates'
 import type { FinancialEntry } from '@/domain/backoffice'
@@ -10,6 +12,7 @@ import { entriesStore } from '@/services/gestao/backoffice'
 import { openEntries, overdueDays, remaining } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { Bar, ListRow } from '../../../shared/OpsBits'
+import { NovoLancamento } from './NovoLancamento'
 
 type Tab = 'payable' | 'receivable'
 
@@ -32,6 +35,8 @@ function sub(e: FinancialEntry) {
 export function Contas() {
   const entries = entriesStore.useStore()
   const [tab, setTab] = useState<Tab>('payable')
+  const [adding, setAdding] = useState(false)
+  const [saved, setSaved] = useState<string>()
   const pay = openEntries(entries, 'payable')
   const rec = openEntries(entries, 'receivable')
   const sum = (l: FinancialEntry[]) => l.reduce((n, e) => n + remaining(e), 0)
@@ -40,8 +45,19 @@ export function Contas() {
 
   return (
     <div className={o.screen}>
-      <Bar title="Contas" back="/gestao/financeiro" />
+      <Bar
+        title="Contas"
+        back="/gestao/financeiro"
+        action={
+          <Button onClick={() => setAdding(true)}>
+            <Icon name="adicionar" size={20} />
+            Nova entrada ou saída
+          </Button>
+        }
+      />
       <main className={`${o.main} ${o.mainTop}`}>
+        {saved && <Banner tone="success">{saved}</Banner>}
+        <NovoLancamento open={adding} onClose={() => setAdding(false)} onSaved={setSaved} />
         <FilterChips
           label="Tipo de conta"
           value={tab}

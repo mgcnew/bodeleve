@@ -4,6 +4,7 @@
 // multa e juros e lança a próxima despesa fixa) e `undo_payment`.
 import { markLoaded } from '@/services/firstLoad'
 import type { Account, FinancialEntry, LedgerTx } from '@/domain/backoffice'
+import type { ManualEntryInput } from './finance'
 import { supabase } from '@/lib/supabase'
 import { accountsStore, entriesStore, ledgerStore } from './backoffice'
 import { getEstablishmentId } from './backofficeRemote'
@@ -164,6 +165,24 @@ export async function remoteUndoPayment(transactionId: string) {
 /** Saldo inicial de uma conta: o banco só aceita uma vez por conta (depois disso, só lançamentos) */
 export async function remoteSetOpeningBalance(accountId: string, cents: number) {
   const { error } = await supabase!.rpc('set_opening_balance', { p_establishment: await getEstablishmentId(), p_account: accountKind(accountId), p_cents: cents })
+  if (error) throw error
+  await refreshFinance()
+}
+
+/** Entrada ou saída lançada à mão: cria a conta e, se já foi paga ou recebida, dá a baixa na mesma transação */
+export async function remoteRecordManual(input: ManualEntryInput) {
+  const { error } = await supabase!.rpc('record_manual_entry', {
+    p_establishment: await getEstablishmentId(),
+    p_direction: input.direction,
+    p_description: input.description,
+    p_category: input.category,
+    p_amount_cents: input.amountCents,
+    p_due_at: input.at,
+    p_paid: input.paid,
+    p_account: input.paid ? accountKind(input.accountId) : null,
+    p_method: input.paid ? input.method : null,
+    p_note: input.note || null,
+  })
   if (error) throw error
   await refreshFinance()
 }

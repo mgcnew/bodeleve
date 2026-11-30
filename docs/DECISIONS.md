@@ -32,6 +32,7 @@ Registro único de decisões. Outros documentos referenciam os IDs daqui em vez 
 | D25 | 2026-11-28 | Computador com experiência própria, tela por tela: a Início da gestão em 1024 px ou mais passa a ser um painel de trabalho (faixa de números, pedidos com Aceitar na linha, pendências, vencimentos e vendas dos 7 dias). Celular e tablet mantêm a tela de antes | Usuário |
 | D26 | 2026-11-28 | Pedidos no computador viram lista e pedido aberto lado a lado, com ações no topo do pedido e atalhos de teclado (↑ ↓ trocam, A aceita). Celular e tablet mantêm lista e página separadas | Usuário |
 | D27 | 2026-11-30 | Computador com largura de trabalho na gestão: listas ocupam a tela (até 1440 px); Clientes vira tabela; Entregas vira quadro com Para sair, Em rota e Entregues lado a lado e entregadores à direita; ficha do produto, do cliente, do fornecedor, da compra, da ficha técnica e da ordem de produção em duas colunas (campos à esquerda, resumo e ações à direita); formulários seguem em coluna de 880 px com a ação alinhada a ela. Excluir produto: apaga se não há histórico, arquiva se há, e é recusado se o produto está numa ficha técnica ou ordem de produção. Celular e tablet não mudam | Usuário |
+| D28 | 2026-11-30 | Financeiro ganha "Nova entrada ou saída" (no Financeiro, em Contas e em Lançamentos): descrição, valor, categoria (H-G30) e situação. "Já foi pago/recebido" mexe no saldo da conta escolhida na hora (saída sem saldo é recusada); "A pagar/receber" vira conta com vencimento. No banco é a função `record_manual_entry`, que cria a conta e dá a baixa na mesma transação. No computador, Contas, Lançamentos e Saldo inicial saem do rodapé e vão para o topo do Financeiro | Usuário |
 | D14 | 2026-11-15 | Seguir até concluir todas as etapas sem parar; o que depender do usuário é documentado como pendência | Usuário |
 
 ## Propostas da Etapa 1 — aprovadas (D10)
@@ -110,6 +111,7 @@ Registro único de decisões. Outros documentos referenciam os IDs daqui em vez 
 | H-G27 | Cinco papéis fixos (dono, gestor, atendente, produção, entregador) com acesso por módulo; sem permissão por pessoa nesta versão | H8 |
 | H-G28 | Relatórios: vendas por período (hoje, 7 dias, mês), canal, pagamento e mais vendidos; um único gráfico de barras por dia | Princípio do briefing |
 | H-G29 | Configurações de loja online, pagamentos e nota fiscal ficam visíveis mas dependem de respostas pendentes | Q6–Q8, Q12 |
+| H-G30 | Entrada ou saída lançada à mão tem categoria de uma lista curta (saídas: fornecedor e insumos, aluguel, energia/água/gás, salários e diárias, impostos e taxas, manutenção, embalagens, transporte, outras; entradas: venda fora do sistema, dinheiro do dono, reembolso, outras) | D28 |
 | H-G6 | "A receber" inclui cartões a liquidar e fiado | Q13 |
 
 ## Hipóteses usadas nas telas da Etapa 5 (PDV) — a confirmar

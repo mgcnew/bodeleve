@@ -2,7 +2,7 @@ import type { Account, FinancialEntry, LedgerTx } from '@/domain/backoffice'
 import { daysUntil } from '@/domain/dates'
 import { supabase } from '@/lib/supabase'
 import { accountsStore, entriesStore, ledgerStore, newId } from './backoffice'
-import { remotePay, remoteReceive, remoteUndoPayment } from './financeRemote'
+import { remotePay, remoteReceive, remoteRecordManual, remoteUndoPayment } from './financeRemote'
 
 export function accountBalance(account: Account, ledger: LedgerTx[]) {
   return ledger.reduce((n, t) => (t.accountId === account.id ? n + t.amountCents : n), account.openingCents)
@@ -74,6 +74,45 @@ export async function undoSettlement(s: Settlement) {
   if (s.remoteTxId) return remoteUndoPayment(s.remoteTxId)
   ledgerStore.set((l) => l.filter((t) => t.id !== s.ledgerId))
   entriesStore.set((all) => all.filter((x) => x.id !== s.nextId).map((x) => (x.id === s.entryId ? s.previous! : x)))
+}
+
+export type ManualEntryInput = {
+  direction: FinancialEntry['direction']
+  description: string
+  category: string
+  amountCents: number
+  /** já pago/recebido: data da baixa; a pagar/receber: vencimento */
+  at: string
+  paid: boolean
+  accountId: string
+  method: string
+  note: string
+}
+
+/** Entrada ou saída lançada à mão (D28): vira conta de origem manual; se já foi paga ou recebida, sai ou entra no saldo agora */
+export async function recordManualEntry(input: ManualEntryInput) {
+  if (supabase) return remoteRecordManual(input)
+  const entry: FinancialEntry = {
+    id: newId('fe'),
+    direction: input.direction,
+    description: input.description.trim(),
+    counterpart: input.category,
+    categoryId: 'manual',
+    amountCents: input.amountCents,
+    dueDate: input.at,
+    paidAt: null,
+    paidAmountCents: 0,
+    accountId: null,
+    origin: 'manual',
+    ref: null,
+    recurring: false,
+  }
+  if (input.paid && input.direction === 'payable') {
+    const account = accountsStore.get().find((a) => a.id === input.accountId)
+    if (account && accountBalance(account, ledgerStore.get()) < input.amountCents) throw new Error('insufficient_balance')
+  }
+  entriesStore.set((all) => [...all, entry])
+  if (input.paid) await settleEntry({ entryId: entry.id, amountCents: input.amountCents, extraCents: 0, at: input.at, accountId: input.accountId, method: input.method })
 }
 
 export type ForecastDay = { day: string; label: string; netCents: number; balanceCents: number; text: string }

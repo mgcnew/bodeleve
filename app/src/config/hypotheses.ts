@@ -41,6 +41,11 @@ export const hypotheses = {
   /** H-P2 — atalhos de peso no PDV, em gramas; ajuste fino (Q2) */
   weightShortcutsG: [250, 500, 1000],
   weightStepG: 50,
+  /** H-G30 — categorias da entrada ou saída lançada à mão no financeiro (P6) */
+  manualOutCategories: ['Fornecedor e insumos', 'Aluguel', 'Energia, água e gás', 'Salários e diárias', 'Impostos e taxas', 'Manutenção', 'Embalagens', 'Transporte', 'Outras saídas'],
+  manualInCategories: ['Venda fora do sistema', 'Dinheiro do dono', 'Reembolso', 'Outras entradas'],
+  /** formas de pagamento oferecidas no lançamento manual e na baixa de contas */
+  manualMethods: ['Pix', 'Dinheiro', 'Cartão', 'Transferência', 'Boleto'],
 } as const
 
 /** Identificador da casa no banco (estabelecimento) usado pelas funções públicas da loja */

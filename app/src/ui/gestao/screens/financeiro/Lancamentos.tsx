@@ -1,7 +1,8 @@
 import { Pagination, usePagination } from '@/components/Pagination'
 import { useState } from 'react'
 import { Box } from '@/components/Card'
-import { EmptyState } from '@/components/Feedback'
+import { Banner, EmptyState } from '@/components/Feedback'
+import { Button } from '@/components/Button'
 import { FilterChips } from '@/components/Field'
 import { Icon } from '@/components/Icon'
 import { hourMinute, isTodayIso, shortDate } from '@/domain/dates'
@@ -10,12 +11,15 @@ import { ledgerStore } from '@/services/gestao/backoffice'
 import o from '@/styles/ops.module.css'
 import { Bar, SumRow } from '../../../shared/OpsBits'
 import s from '../estoque/Estoque.module.css'
+import { NovoLancamento } from './NovoLancamento'
 
 type Filter = 'all' | 'in' | 'out'
 
 export function Lancamentos() {
   const ledger = ledgerStore.useStore()
   const [filter, setFilter] = useState<Filter>('all')
+  const [adding, setAdding] = useState(false)
+  const [saved, setSaved] = useState<string>()
   // a transferência tem duas pontas; mostra só a que sai
   const shown = ledger.filter((t) => !(t.kind === 'transfer' && t.amountCents > 0)).sort((a, b) => b.at.localeCompare(a.at))
   const visible = shown.filter((t) => filter === 'all' || (filter === 'in' ? t.kind === 'in' : t.kind === 'out'))
@@ -25,8 +29,21 @@ export function Lancamentos() {
   const pg = usePagination(visible, filter)
   return (
     <div className={o.screen}>
-      <Bar title="Lançamentos" back="/gestao/financeiro" />
+      <Bar
+        title="Lançamentos"
+        back="/gestao/financeiro"
+        action={
+          <Button onClick={() => setAdding(true)}>
+            <Icon name="adicionar" size={20} />
+            Nova entrada ou saída
+          </Button>
+        }
+      />
       <main className={`${o.main} ${o.mainTop}`}>
+        {saved && <Banner tone="success">{saved}</Banner>}
+        <Button block className={o.hideDesk} onClick={() => setAdding(true)}>
+          Nova entrada ou saída
+        </Button>
         <FilterChips
           label="Filtrar lançamentos"
           value={filter}
@@ -74,7 +91,8 @@ export function Lancamentos() {
           <SumRow label="Saídas no período" value={`− ${formatCents(Math.abs(outs))}`} />
         </div>
         {/* H-G20 — transferência entre as contas não é entrada nem saída */}
-        <p className={o.muted}>Vendas, compras e baixas de contas entram sozinhas. Transferência entre caixa e banco não conta como entrada nem saída.</p>
+        <NovoLancamento open={adding} onClose={() => setAdding(false)} onSaved={setSaved} />
+        <p className={o.muted}>Vendas, compras e baixas de contas entram sozinhas; o resto você lança em “Nova entrada ou saída”. Transferência entre caixa e banco não conta como entrada nem saída.</p>
       </main>
     </div>
   )

@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Tag } from '@/components/Badges'
 import { Box } from '@/components/Card'
-import { ButtonLink } from '@/components/Button'
+import { Button, ButtonLink } from '@/components/Button'
+import { Banner } from '@/components/Feedback'
 import { Icon } from '@/components/Icon'
 import { daysUntil, longNow, shortDate, daysFromToday } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
@@ -10,12 +12,15 @@ import { accountBalance, forecast, openEntries, overdueDays, remaining, totalBal
 import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../../shared/OpsBits'
 import s from './Financeiro.module.css'
+import { NovoLancamento } from './NovoLancamento'
 
 export function Financeiro() {
   const accounts = accountsStore.useStore()
   const ledger = ledgerStore.useStore()
   const entries = entriesStore.useStore()
   const total = totalBalance(accounts, ledger)
+  const [adding, setAdding] = useState(false)
+  const [saved, setSaved] = useState<string>()
 
   const payables = openEntries(entries, 'payable')
   const overdue = payables.filter((e) => overdueDays(e) > 0)
@@ -25,8 +30,29 @@ export function Financeiro() {
 
   return (
     <div className={o.screen}>
-      <PageHeader title="Financeiro" sub={longNow().split(' · ')[0]} />
+      <PageHeader
+        title="Financeiro"
+        sub={longNow().split(' · ')[0]}
+        action={
+          <>
+            <ButtonLink to="/gestao/financeiro/saldo-inicial" variant="quiet">
+              Saldo inicial
+            </ButtonLink>
+            <ButtonLink to="/gestao/financeiro/contas" variant="secondary">
+              Contas
+            </ButtonLink>
+            <ButtonLink to="/gestao/financeiro/lancamentos" variant="secondary">
+              Lançamentos
+            </ButtonLink>
+            <Button onClick={() => setAdding(true)}>
+              <Icon name="adicionar" size={20} />
+              Nova entrada ou saída
+            </Button>
+          </>
+        }
+      />
       <main className={o.main}>
+        {saved && <Banner tone="success">{saved}</Banner>}
         <div className={o.cols}>
           <div className={s.balance}>
             <span className={s.balanceHead}>Saldo agora</span>
@@ -112,7 +138,10 @@ export function Financeiro() {
             )}
           </section>
         </div>
-        <div className={s.actions}>
+        <Button size="l" block className={o.hideDesk} onClick={() => setAdding(true)}>
+          Nova entrada ou saída
+        </Button>
+        <div className={`${s.actions} ${o.hideDesk}`}>
           <ButtonLink to="/gestao/financeiro/contas" variant="secondary" block>
             Contas
           </ButtonLink>
@@ -120,9 +149,10 @@ export function Financeiro() {
             Lançamentos
           </ButtonLink>
         </div>
-        <ButtonLink to="/gestao/financeiro/saldo-inicial" variant="quiet" style={{ alignSelf: 'flex-start', padding: 0 }}>
+        <ButtonLink to="/gestao/financeiro/saldo-inicial" variant="quiet" className={o.hideDesk} style={{ alignSelf: 'flex-start', padding: 0 }}>
           Informar saldo inicial das contas
         </ButtonLink>
+        <NovoLancamento open={adding} onClose={() => setAdding(false)} onSaved={setSaved} />
       </main>
     </div>
   )
