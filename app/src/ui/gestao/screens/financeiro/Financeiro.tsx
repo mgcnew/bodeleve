@@ -14,8 +14,10 @@ import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../../shared/OpsBits'
 import s from './Financeiro.module.css'
 import { NovoLancamento } from './NovoLancamento'
+import { FinanceiroDesktop } from './FinanceiroDesktop'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 
-export function Financeiro() {
+function FinanceiroMobile() {
   const accounts = accountsStore.useStore()
   const ledger = ledgerStore.useStore()
   const entries = entriesStore.useStore()
@@ -178,4 +180,9 @@ export function Financeiro() {
       </main>
     </div>
   )
+}
+
+/** Celular e tablet: a tela de sempre. Computador (1024 px ou mais): faixa de números e contas em tabela (D32). */
+export function Financeiro() {
+  return useMediaQuery('(min-width: 1024px)') ? <FinanceiroDesktop /> : <FinanceiroMobile />
 }

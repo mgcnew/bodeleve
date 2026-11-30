@@ -56,7 +56,7 @@ function DeliveryCard({ x }: { x: StaffOrder }) {
 }
 
 /** D30 — dinheiro de entrega que está com cada entregador; ao receber, entra no caixa */
-function Acertos() {
+export function Acertos() {
   const groups = courierSettlements(entriesStore.useStore())
   const [busy, setBusy] = useState<string | null>(null)
   const [msg, setMsg] = useState<{ tone: 'success' | 'error'; text: string }>()

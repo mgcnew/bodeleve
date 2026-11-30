@@ -1,0 +1,107 @@
+/* Financeiro do computador (D32): faixa de números e, abaixo, contas da semana ao lado de quem deve */
+.stats5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  gap: var(--esp-4);
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  min-width: 0;
+}
+
+/* contas em aberto como tabela: vencimento, conta, tipo e valor */
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 96px 120px 16px;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.head {
+  padding: 4px 0 8px;
+  font: 600 12px/16px var(--fonte-texto);
+  color: var(--texto-secundario);
+}
+
+.row {
+  padding: 9px 0;
+  text-decoration: none;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.row:hover .what b {
+  text-decoration: underline;
+}
+
+.row > svg {
+  color: var(--texto-secundario);
+}
+
+.when {
+  font: 600 13px/18px var(--fonte-texto);
+  color: var(--texto-secundario);
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.what b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.what span {
+  font: var(--apoio);
+  color: var(--texto-secundario);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value {
+  text-align: right;
+  font-weight: 600;
+}
+
+.end {
+  text-align: right;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--linha);
+  font: var(--apoio);
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot b {
+  color: var(--texto);
+}
+
+@media (max-width: 1279px) {
+  .stats5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
