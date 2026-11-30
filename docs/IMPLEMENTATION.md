@@ -236,6 +236,15 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Pix, cartão e fiado | **Feito**: Pix entra no banco; cartão fica registrado; fiado vai para a conta da cliente com o prazo dela. "Não pagou" deixa o pedido entregue com o saldo para a gestão cobrar com "Receber". |
 | Banco | `supabase/patches/2026-11-30_courier_payment.sql`: `private.apply_order_payments` (regra comum de `order_receive` e do entregador), `private.order_due`, `courier_card` com `due_cents` e `can_fiado`, `courier_confirm(p_order, p_code, p_payments)`. Antes, a confirmação dava o pedido como pago sempre. Testado com o entregador e o gestor de teste, com reversão. |
 
+## Fiado na Início, comprovante e dados da casa (2026-11-30, D31)
+
+| Item | Situação |
+|---|---|
+| Início | **Feito**: painel "Fiado" no computador e card no celular, com total a receber, quanto está no prazo e quanto está atrasado, e cada cliente com o valor e a situação. |
+| Comprovante | **Feito**: depois de receber no pedido, "Enviar comprovante no WhatsApp"; no pagamento do pedido, "Enviar comprovante" a qualquer momento; e ao receber um fiado em Financeiro > Contas. O WhatsApp abre com o texto pronto para o celular do cliente; o envio automático depende do provedor (P8). |
+| Dados da casa | **Feito**: razão social, CNPJ (máscara e conferência dos dígitos), endereço, cidade, WhatsApp, Instagram, e-mail, chave Pix e mensagem de agradecimento, com prévia do comprovante. Os campos novos ficam em `establishments.settings.house`. |
+| Quem vê | "Dados da casa" segue só para o **dono** (D20). No banco, o dono é a conta bodeleve@gmail.com; a conta de teste do gestor não vê a seção "A casa". |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
@@ -263,6 +272,8 @@ Itens que o código não resolve sozinho, por tipo.
 - **Fila só neste aparelho**: se os dados do navegador forem apagados antes de enviar, as vendas guardadas se perdem. Decidir se há aviso ou cópia de segurança.
 
 ### Cadastros reais da casa
+
+- **Dados do comprovante**: preencha em Configurações > Dados da casa (entrando como dono) a razão social, o CNPJ, o endereço, a cidade, o Instagram, o e-mail e a chave Pix. Sem eles o comprovante sai só com o nome da casa.
 
 - **Saldo inicial das contas**: banco e caixa estão com R$ 0,00 (o caixa mostra R$ 32,90 da venda de teste V-0002) e pagar recusa sem saldo. Informe os valores reais em Financeiro → "Informar saldo inicial das contas". Só dá para informar uma vez por conta, então confira os números antes.
 - **Insumos e fichas**: o banco só tem a ficha de teste do doce de leite (nata e rapadura como insumos fictícios). Faltam cadastrar leite, coalho, sal, embalagens etc. como itens e preencher as fichas reais (rendimento, validade, consumo, gás e energia).

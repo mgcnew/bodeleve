@@ -1,7 +1,8 @@
 import { Tag } from '@/components/Badges'
-import { Button } from '@/components/Button'
+import { Button, ButtonAnchor } from '@/components/Button'
 import { formatCents } from '@/domain/money'
 import { dueCents, hasFiado, paymentsLine, type StaffOrder } from '@/domain/staffOrder'
+import { orderReceiptText, receiptLink } from '@/services/gestao/receipt'
 import o from '@/styles/ops.module.css'
 
 /** D29 — situação do pagamento do pedido: o que entrou, o que falta e as ações Receber e Desfazer */
@@ -26,6 +27,11 @@ export function PaymentStatus({ order, busy, onReceive, onUndo }: { order: Staff
             <Button size="s" variant="secondary" disabled={busy} onClick={onReceive}>
               Receber
             </Button>
+          )}
+          {paidSome && receiptLink(order.customer.phone, '') && (
+            <ButtonAnchor size="s" variant="secondary" href={receiptLink(order.customer.phone, orderReceiptText(order, order.payments ?? []))!}>
+              Enviar comprovante
+            </ButtonAnchor>
           )}
           {paidSome && (
             <Button size="s" variant="quiet" disabled={busy} onClick={onUndo}>

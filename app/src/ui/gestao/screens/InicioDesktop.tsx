@@ -8,7 +8,7 @@ import { daysUntil, greeting, hourMinute, longNow, minutesAgo, shortDate } from 
 import { formatCents } from '@/domain/money'
 import { staffStatusLabels, staffTotal, type StaffOrder } from '@/domain/staffOrder'
 import { entriesStore } from '@/services/gestao/backoffice'
-import { openEntries, overdueDays, remaining } from '@/services/gestao/finance'
+import { debtors, openEntries, overdueDays, remaining } from '@/services/gestao/finance'
 import { staffOrdersStore } from '@/services/gestao/orders'
 import { acceptOrder, actionErrorMessage, completePickup, creditDaysOf } from '@/services/gestao/orderActions'
 import { customersStore } from '@/services/gestao/people'
@@ -51,6 +51,9 @@ export function InicioDesktop() {
   const dueToday = payables.filter((e) => daysUntil(e.dueDate) === 0)
   const sum = (l: typeof payables) => l.reduce((n, e) => n + remaining(e), 0)
   const receivableWeek = openEntries(entries, 'receivable').filter((e) => daysUntil(e.dueDate) <= 7)
+  const owing = debtors(entries, customers)
+  const owingTotal = owing.reduce((n, d) => n + d.cents, 0)
+  const owingLate = owing.reduce((n, d) => n + d.lateCents, 0)
   const low = rows.filter((r) => r.low)
   const expiring = rows.filter((r) => r.expiring.length > 0)
 
@@ -274,6 +277,44 @@ export function InicioDesktop() {
                 )
               })}
             </ul>
+          )}
+        </section>
+
+        {/* D31 — fiado: quem deve, quanto e se está no prazo */}
+        <section className={`${s.panel} ${s.fiado}`} aria-labelledby="h-fiado">
+          <header className={s.panelHead}>
+            <h2 id="h-fiado">Fiado</h2>
+            <Link to="/gestao/financeiro">Quem deve</Link>
+          </header>
+          {owing.length === 0 ? (
+            <p className={s.empty}>Ninguém deve no fiado agora.</p>
+          ) : (
+            <>
+              <p className={s.fiadoSum}>
+                <b>{formatCents(owingTotal)}</b> a receber · <span className={s.up}>{formatCents(owingTotal - owingLate)} no prazo</span>
+                {owingLate > 0 && (
+                  <>
+                    {' · '}
+                    <span className={s.down}>{formatCents(owingLate)} atrasado</span>
+                  </>
+                )}
+              </p>
+              <ul className={s.rows}>
+                {owing.slice(0, 6).map((d) => (
+                  <li key={d.key}>
+                    <Link to={d.customerId ? `/gestao/clientes/${d.customerId}` : '/gestao/financeiro/contas'} className={s.dueRow}>
+                      <span className={`${s.dueDate} ${d.late > 0 ? s.down : ''}`}>{d.late > 0 ? `${d.late} ${d.late === 1 ? 'dia' : 'dias'}` : shortDate(d.nextDue)}</span>
+                      <span className={s.dueText}>
+                        <b>{d.name}</b>
+                        <span>{d.late > 0 ? 'atrasado' : 'no prazo'} · {d.count} {d.count === 1 ? 'conta' : 'contas'}</span>
+                      </span>
+                      <span className={d.late > 0 ? s.down : undefined}>{formatCents(d.cents)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {owing.length > 6 && <Link to="/gestao/financeiro" className={s.more}>e mais {owing.length - 6}</Link>}
+            </>
           )}
         </section>
 

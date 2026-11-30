@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Tag } from '@/components/Badges'
-import { Button, ButtonLink } from '@/components/Button'
+import { Button, ButtonAnchor, ButtonLink } from '@/components/Button'
 import { Banner, EmptyState } from '@/components/Feedback'
 import { SelectField, TextField } from '@/components/Field'
 import { Icon } from '@/components/Icon'
@@ -9,6 +9,8 @@ import { daysFromToday, fullDate } from '@/domain/dates'
 import { formatCents, parseCents } from '@/domain/money'
 import { accountsStore, entriesStore, ledgerStore } from '@/services/gestao/backoffice'
 import { financeErrorMessage } from '@/services/gestao/financeRemote'
+import { customersStore } from '@/services/gestao/people'
+import { creditReceiptText, receiptLink } from '@/services/gestao/receipt'
 import { accountBalance, overdueDays, remaining, settleEntry, undoSettlement, type Settlement } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { Bar } from '../../../shared/OpsBits'
@@ -29,7 +31,8 @@ export function Baixa() {
   const [date, setDate] = useState(daysFromToday(0).slice(0, 10))
   const [accountId, setAccountId] = useState('banco')
   const [method, setMethod] = useState('Pix')
-  const [done, setDone] = useState<{ settlement: Settlement; text: string } | null>(null)
+  const [done, setDone] = useState<{ settlement: Settlement; text: string; receipt: string | null } | null>(null)
+  const customers = customersStore.useStore()
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string>()
 
@@ -60,9 +63,13 @@ export function Baixa() {
     try {
       const settlement = await settleEntry({ entryId: entry.id, amountCents: value, extraCents, at: new Date(`${date}T12:00:00`).toISOString(), accountId, method })
       const next = settlement.nextId || settlement.nextRemoteId ? ` O próximo ${entry.description.toLowerCase()} já está lançado.` : ''
+      // D31 — fiado ou venda a prazo recebido: comprovante para o WhatsApp do cliente
+      const customer = !pay ? customers.find((c) => (entry.customerId ? c.id === entry.customerId : c.name === entry.counterpart)) : undefined
+      const receipt = customer ? receiptLink(customer.phone, creditReceiptText({ customer: customer.name, description: entry.description, cents: total, method, leftCents: Math.max(0, remaining(entry) - value) })) : null
       setDone({
         settlement,
         text: `${money(total)} ${pay ? `saiu da ${account.name.toLowerCase()}` : `entrou na ${account.name.toLowerCase()}`}. Saldo agora: ${money(after)}.${next}`,
+        receipt,
       })
     } catch (e) {
       setProblem(financeErrorMessage(e))
@@ -86,7 +93,12 @@ export function Baixa() {
           <p className={`${o.secondary} ${o.num}`}>{done.text}</p>
         </main>
         <div className={o.footer}>
-          <ButtonLink to="/gestao/financeiro/contas" size="l" block>
+          {done.receipt && (
+            <ButtonAnchor href={done.receipt} size="l" block>
+              Enviar comprovante no WhatsApp
+            </ButtonAnchor>
+          )}
+          <ButtonLink to="/gestao/financeiro/contas" size="l" block variant={done.receipt ? 'secondary' : undefined}>
             Voltar às contas
           </ButtonLink>
           <Button

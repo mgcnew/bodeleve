@@ -94,7 +94,7 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
   grid-template-areas:
     'fila acao vendas'
-    'venc venc vendas';
+    'venc fiado vendas';
   gap: var(--esp-4);
   align-items: start;
 }
@@ -109,6 +109,27 @@
 
 .due {
   grid-area: venc;
+}
+
+.fiado {
+  grid-area: fiado;
+}
+
+.fiadoSum {
+  margin: 0;
+  font: 400 13px/18px var(--fonte-texto);
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.fiadoSum b {
+  color: var(--texto);
+}
+
+.more {
+  font: 600 13px/18px var(--fonte-texto);
+  color: var(--cor-primaria-texto);
+  text-decoration: none;
 }
 
 .panel {
@@ -409,6 +430,7 @@
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-areas:
       'fila acao'
-      'venc vendas';
+      'venc fiado'
+      'vendas vendas';
   }
 }

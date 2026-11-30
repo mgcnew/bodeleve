@@ -393,28 +393,50 @@ export function customerErrorMessage(e: unknown) {
 }
 
 // ---------- a casa ----------
-type EstablishmentRow = { name: string; cnpj: string | null; address: string | null; whatsapp: string | null; hours: { weekdays?: string; saturday?: string; sunday?: string } | null }
+type HouseExtra = { legal_name?: string; city?: string; instagram?: string; email?: string; pix_key?: string; receipt_thanks?: string }
+type EstablishmentRow = { name: string; cnpj: string | null; address: string | null; whatsapp: string | null; hours: { weekdays?: string; saturday?: string; sunday?: string } | null; settings: { house?: HouseExtra } | null }
 
 export async function refreshEstablishment() {
   if (!supabase) return
-  const { data, error } = await supabase.from('establishments').select('name, cnpj, address, whatsapp, hours').limit(1).maybeSingle()
+  const { data, error } = await supabase.from('establishments').select('name, cnpj, address, whatsapp, hours, settings').limit(1).maybeSingle()
   if (error || !data) return
   const r = data as EstablishmentRow
+  const h = r.settings?.house ?? {}
   establishmentStore.set({
     name: r.name,
     cnpj: r.cnpj ?? '',
     address: r.address ?? '',
     whatsapp: r.whatsapp ?? '',
     hours: { weekdays: r.hours?.weekdays ?? '', saturday: r.hours?.saturday ?? '', sunday: r.hours?.sunday ?? '' },
+    legalName: h.legal_name ?? '',
+    city: h.city ?? '',
+    instagram: h.instagram ?? '',
+    email: h.email ?? '',
+    pixKey: h.pix_key ?? '',
+    receiptThanks: h.receipt_thanks ?? 'Obrigado pela preferência! Volte sempre.',
   })
 }
 
-/** O banco não dá erro quando a regra de acesso barra a gravação: atualiza zero linhas. Aqui isso vira "forbidden". */
+/**
+ * O banco não dá erro quando a regra de acesso barra a gravação: atualiza zero linhas. Aqui isso vira "forbidden".
+ * Os dados do comprovante (D31) ficam em `settings.house`, sem apagar as outras chaves de `settings`.
+ */
 export async function remoteSaveEstablishment(form: ReturnType<typeof establishmentStore.get>) {
+  const id = await getEstablishmentId()
+  const { data: current, error: readError } = await supabase!.from('establishments').select('settings').eq('id', id).single()
+  if (readError) throw readError
+  const house: HouseExtra = {
+    legal_name: (form.legalName ?? '').trim(),
+    city: (form.city ?? '').trim(),
+    instagram: (form.instagram ?? '').trim(),
+    email: (form.email ?? '').trim(),
+    pix_key: (form.pixKey ?? '').trim(),
+    receipt_thanks: (form.receiptThanks ?? '').trim(),
+  }
   const { data, error } = await supabase!
     .from('establishments')
-    .update({ name: form.name.trim(), cnpj: form.cnpj.trim() || null, address: form.address.trim() || null, whatsapp: form.whatsapp.trim() || null, hours: form.hours })
-    .eq('id', await getEstablishmentId())
+    .update({ name: form.name.trim(), cnpj: form.cnpj.trim() || null, address: form.address.trim() || null, whatsapp: form.whatsapp.trim() || null, hours: form.hours, settings: { ...((current?.settings as Record<string, unknown> | null) ?? {}), house } })
+    .eq('id', id)
     .select('id')
   if (error) throw error
   if (!data?.length) throw new Error('forbidden')

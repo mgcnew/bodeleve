@@ -52,6 +52,13 @@ export const seedEstablishment = () => ({
   address: '',
   whatsapp: '',
   hours: { weekdays: '', saturday: '', sunday: '' },
+  /** D31 — dados do comprovante: razão social, cidade, contatos, chave Pix e agradecimento */
+  legalName: '',
+  city: '',
+  instagram: '',
+  email: '',
+  pixKey: '',
+  receiptThanks: 'Obrigado pela preferência! Volte sempre.',
 })
 
 // Relatórios: o histórico de vendas só existe com o PDV e a loja ligados ao banco; até lá, números de exemplo

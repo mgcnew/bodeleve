@@ -9,7 +9,7 @@ import { daysUntil, longNow, shortDate, daysFromToday } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
 import { accountsStore, entriesStore, ledgerStore } from '@/services/gestao/backoffice'
 import { customersStore } from '@/services/gestao/people'
-import { accountBalance, forecast, isCourierSettlement, openEntries, overdueDays, remaining, totalBalance } from '@/services/gestao/finance'
+import { accountBalance, debtors, forecast, openEntries, overdueDays, remaining, totalBalance } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../../shared/OpsBits'
 import s from './Financeiro.module.css'
@@ -28,17 +28,7 @@ export function Financeiro() {
   const today = payables.filter((e) => daysUntil(e.dueDate) === 0)
   const days = forecast(entries, total)
   const customers = customersStore.useStore()
-  // D29 — quem deve: fiado e vendas a prazo em aberto, somados por cliente
-  const debtors = [...openEntries(entries, 'receivable')
-    .filter((e) => (e.origin === 'venda' || e.origin === 'sale') && e.counterpart !== 'Maquininha' && !isCourierSettlement(e))
-    .reduce((m, e) => {
-      const key = e.customerId ?? e.counterpart
-      const d = m.get(key) ?? { name: e.counterpart, cents: 0, late: 0, customerId: e.customerId ?? customers.find((c) => c.name === e.counterpart)?.id }
-      d.cents += remaining(e)
-      d.late = Math.max(d.late, overdueDays(e))
-      return m.set(key, d)
-    }, new Map<string, { name: string; cents: number; late: number; customerId?: string | null }>())
-    .values()].sort((a, b) => b.late - a.late || b.cents - a.cents)
+  const owing = debtors(entries, customers)
   const last = days.at(-1)
 
   return (
@@ -151,15 +141,15 @@ export function Financeiro() {
             )}
           </section>
         </div>
-        {debtors.length > 0 && (
+        {owing.length > 0 && (
           <section className={o.section}>
             <div className={o.cardHead}>
               <h2 className={o.h2}>Quem deve (fiado)</h2>
-              <span className={`${o.muted} ${o.num}`}>{formatCents(debtors.reduce((n, d) => n + d.cents, 0))} no total</span>
+              <span className={`${o.muted} ${o.num}`}>{formatCents(owing.reduce((n, d) => n + d.cents, 0))} no total</span>
             </div>
             <div className={o.list}>
-              {debtors.map((d) => (
-                <Link key={d.name} to={d.customerId ? `/gestao/clientes/${d.customerId}` : '/gestao/financeiro/contas'} className={o.card} style={{ gap: 4 }}>
+              {owing.map((d) => (
+                <Link key={d.key} to={d.customerId ? `/gestao/clientes/${d.customerId}` : '/gestao/financeiro/contas'} className={o.card} style={{ gap: 4 }}>
                   <span className={o.cardHead}>
                     <b>{d.name}</b>
                     <b className={o.num} style={{ color: d.late > 0 ? 'var(--erro)' : undefined }}>{formatCents(d.cents)}</b>

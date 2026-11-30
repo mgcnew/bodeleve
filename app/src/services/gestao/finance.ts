@@ -47,6 +47,25 @@ export function courierSettlements(entries: FinancialEntry[]) {
   return [...by.values()]
 }
 
+export type Debtor = { key: string; name: string; customerId: string | null; cents: number; lateCents: number; late: number; nextDue: string; count: number }
+
+/** D31 — quem deve: fiado e vendas a prazo em aberto, somados por cliente; atrasados primeiro */
+export function debtors(entries: FinancialEntry[], customers: { id: string; name: string }[]): Debtor[] {
+  const by = new Map<string, Debtor>()
+  for (const e of openEntries(entries, 'receivable')) {
+    if ((e.origin !== 'venda' && e.origin !== 'sale') || e.counterpart === 'Maquininha' || isCourierSettlement(e)) continue
+    const key = e.customerId ?? e.counterpart
+    const d = by.get(key) ?? { key, name: e.counterpart, customerId: e.customerId ?? customers.find((c) => c.name === e.counterpart)?.id ?? null, cents: 0, lateCents: 0, late: 0, nextDue: e.dueDate, count: 0 }
+    d.cents += remaining(e)
+    d.count += 1
+    if (overdueDays(e) > 0) d.lateCents += remaining(e)
+    d.late = Math.max(d.late, overdueDays(e))
+    if (e.dueDate < d.nextDue) d.nextDue = e.dueDate
+    by.set(key, d)
+  }
+  return [...by.values()].sort((a, b) => b.late - a.late || b.cents - a.cents)
+}
+
 export function customerReceivables(entries: FinancialEntry[], customer: { id: string; name: string }) {
   return openEntries(entries, 'receivable').filter((e) => !isCourierSettlement(e) && (e.customerId ? e.customerId === customer.id : e.counterpart === customer.name))
 }

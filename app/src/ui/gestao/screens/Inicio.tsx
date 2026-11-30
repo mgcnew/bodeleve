@@ -6,7 +6,10 @@ import { formatCents } from '@/domain/money'
 import { useSalesReport } from '@/services/gestao/reports'
 import { daysUntil } from '@/domain/dates'
 import { entriesStore, productionStore } from '@/services/gestao/backoffice'
-import { openEntries, overdueDays, remaining } from '@/services/gestao/finance'
+import { debtors, openEntries, overdueDays, remaining } from '@/services/gestao/finance'
+import { customersStore } from '@/services/gestao/people'
+import { Tag } from '@/components/Badges'
+import { shortDate } from '@/domain/dates'
 import { useStockRows } from './estoque/Estoque'
 import { staffOrdersStore } from '@/services/gestao/orders'
 import { sessionStore } from '@/services/gestao/session'
@@ -31,6 +34,10 @@ function InicioMobile() {
   const dueToday = payables.filter((e) => daysUntil(e.dueDate) === 0)
   const sum = (l: typeof payables) => l.reduce((n, e) => n + remaining(e), 0)
   const receivableWeek = openEntries(entries, 'receivable').filter((e) => daysUntil(e.dueDate) <= 7)
+  // D31 — fiado: quem deve, quanto e se está no prazo
+  const owing = debtors(entries, customersStore.useStore())
+  const owingTotal = owing.reduce((n, d) => n + d.cents, 0)
+  const owingLate = owing.reduce((n, d) => n + d.lateCents, 0)
   const low = rows.filter((r) => r.low)
   const expiringRows = rows.filter((r) => r.expiring.length > 0)
   const names = (l: string[], n: number) => (l.length > n ? `${l.slice(0, n).join(', ')} e mais ${l.length - n}` : l.join(', '))
@@ -127,6 +134,40 @@ function InicioMobile() {
                   <p className={o.muted} style={{ padding: '12px 0' }}>Nada pede ação agora.</p>
                 )}
               </Box>
+            </section>
+
+            <section className={o.section}>
+              <div className={o.cardHead}>
+                <h2 className={o.h2}>Fiado</h2>
+                <Link to="/gestao/financeiro" className={o.linkInline}>
+                  Quem deve
+                </Link>
+              </div>
+              {owing.length === 0 ? (
+                <p className={o.muted}>Ninguém deve no fiado agora.</p>
+              ) : (
+                <>
+                  <p className={`${o.muted} ${o.num}`}>
+                    {formatCents(owingTotal)} a receber · {formatCents(owingTotal - owingLate)} no prazo{owingLate > 0 ? ` · ${formatCents(owingLate)} atrasado` : ''}
+                  </p>
+                  <Box>
+                    {owing.slice(0, 5).map((d) => (
+                      <ListRow
+                        key={d.key}
+                        title={d.name}
+                        sub={d.late > 0 ? `${d.late} ${d.late === 1 ? 'dia' : 'dias'} de atraso` : `no prazo · vence ${shortDate(d.nextDue)}`}
+                        to={d.customerId ? `/gestao/clientes/${d.customerId}` : '/gestao/financeiro/contas'}
+                        end={
+                          <>
+                            <b>{formatCents(d.cents)}</b>
+                            {d.late > 0 ? <Tag tone="error">Atrasado</Tag> : <Tag tone="success">No prazo</Tag>}
+                          </>
+                        }
+                      />
+                    ))}
+                  </Box>
+                </>
+              )}
             </section>
           </div>
           <section className={o.section}>

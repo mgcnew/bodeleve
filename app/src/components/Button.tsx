@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 import { Icon, type IconName } from './Icon'
 import styles from './Button.module.css'
@@ -38,6 +38,11 @@ export function Button({ variant, size, block, spread, loading, children, classN
 
 export function ButtonLink({ variant, size, block, spread, className, ...rest }: Look & LinkProps) {
   return <Link className={cls({ variant, size, block, spread }, className)} {...rest} />
+}
+
+/** Link para fora do app (WhatsApp, por exemplo), com a aparência de botão; abre em outra aba */
+export function ButtonAnchor({ variant, size, block, spread, className, ...rest }: Look & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return <a target="_blank" rel="noopener noreferrer" className={cls({ variant, size, block, spread }, className)} {...rest} />
 }
 
 type IconLook = { icon: IconName; label: string; tone?: 'plain' | 'primary' | 'muted' | 'outlined'; iconSize?: number }
