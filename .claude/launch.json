@@ -33,6 +33,21 @@
         "--strictPort"
       ],
       "port": 5174
+    },
+    {
+      "name": "app-producao",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "5176",
+        "--strictPort"
+      ],
+      "port": 5176
     }
   ]
 }

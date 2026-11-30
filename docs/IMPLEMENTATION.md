@@ -245,6 +245,16 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Dados da casa | **Feito**: razão social, CNPJ (máscara e conferência dos dígitos), endereço, cidade, WhatsApp, Instagram, e-mail, chave Pix e mensagem de agradecimento, com prévia do comprovante. Os campos novos ficam em `establishments.settings.house`. |
 | Quem vê | "Dados da casa" segue só para o **dono** (D20). No banco, o dono é a conta bodeleve@gmail.com; a conta de teste do gestor não vê a seção "A casa". |
 
+## App instalável e ícone (2026-11-30, D33)
+
+| Item | Situação |
+|---|---|
+| Ícone | **Feito, provisório**: letra B branca sobre o acento da casa, na aba do navegador (`favicon.svg`), no app instalado e no iPhone (`apple-touch-icon`). Gerado por `gen/icones.py`; com o logotipo aprovado (P3), troque a forma do B no script, rode `cd gen && python3 icones.py` e publique. |
+| Instalar | **Feito**: `manifest.webmanifest` com nome, ícones (inclusive o de ícone adaptável do Android), tema claro e escuro, abertura na Gestão e atalhos para PDV, Entregas e Loja. Chrome e Edge oferecem "Instalar"; no iPhone, Compartilhar > Adicionar à Tela de Início. |
+| Sem internet | **Feito**: `sw.js` guarda o código do app. Páginas pedem a rede primeiro e, sem rede, abrem a última cópia; os arquivos com hash em `/assets` ficam guardados. Dados (Supabase) e qualquer pedido que não seja leitura passam direto: nada de venda, pedido ou cliente é guardado pelo service worker. A fila de vendas do PDV sem internet continua como era. |
+| Só em produção | O service worker só liga no build publicado (`import.meta.env.PROD`), para o desenvolvimento nunca servir uma cópia antiga. Para testar: `cd app && npm run build && npm run preview`. |
+| Atenção | O app instalado abre na Gestão (`start_url: /gestao`); quem instala a partir da loja também cai nela. Se um dia a loja precisar do próprio app, vira um segundo manifesto. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
