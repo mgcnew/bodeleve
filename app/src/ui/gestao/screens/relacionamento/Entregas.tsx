@@ -2,9 +2,13 @@ import { Pagination, usePagination } from '@/components/Pagination'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Tag } from '@/components/Badges'
-import { ButtonLink } from '@/components/Button'
+import { Button, ButtonLink } from '@/components/Button'
 import { Box } from '@/components/Card'
-import { EmptyState } from '@/components/Feedback'
+import { Banner, EmptyState } from '@/components/Feedback'
+import { formatCents } from '@/domain/money'
+import { entriesStore } from '@/services/gestao/backoffice'
+import { courierSettlements, settleEntry } from '@/services/gestao/finance'
+import { financeErrorMessage } from '@/services/gestao/financeRemote'
 import { FilterChips } from '@/components/Field'
 import { hourMinute, minutesAgo } from '@/domain/dates'
 import type { StaffOrder } from '@/domain/staffOrder'
@@ -51,6 +55,46 @@ function DeliveryCard({ x }: { x: StaffOrder }) {
   )
 }
 
+/** D30 — dinheiro de entrega que está com cada entregador; ao receber, entra no caixa */
+function Acertos() {
+  const groups = courierSettlements(entriesStore.useStore())
+  const [busy, setBusy] = useState<string | null>(null)
+  const [msg, setMsg] = useState<{ tone: 'success' | 'error'; text: string }>()
+  if (groups.length === 0 && !msg) return null
+  const receive = async (g: (typeof groups)[number]) => {
+    setBusy(g.courier)
+    setMsg(undefined)
+    try {
+      for (const e of g.entries) await settleEntry({ entryId: e.id, amountCents: e.amountCents - e.paidAmountCents, extraCents: 0, at: new Date().toISOString(), accountId: 'caixa', method: 'Dinheiro' })
+      setMsg({ tone: 'success', text: `Acerto de ${g.courier} recebido: ${formatCents(g.cents)} entraram no caixa.` })
+    } catch (e) {
+      setMsg({ tone: 'error', text: financeErrorMessage(e) })
+    } finally {
+      setBusy(null)
+    }
+  }
+  return (
+    <section className={o.section}>
+      <h2 className={o.h2}>Acerto dos entregadores</h2>
+      {msg && <Banner tone={msg.tone}>{msg.text}</Banner>}
+      {groups.map((g) => (
+        <div key={g.courier} className={o.card} style={{ gap: 8 }}>
+          <div className={o.cardHead}>
+            <b>{g.courier}</b>
+            <b className={o.num}>{formatCents(g.cents)}</b>
+          </div>
+          <span className={`${o.small} ${o.num}`}>
+            Dinheiro de {g.entries.length} {g.entries.length === 1 ? 'entrega' : 'entregas'}: {g.entries.map((e) => `#${e.ref}`).join(', ')}
+          </span>
+          <Button variant="secondary" disabled={busy !== null} onClick={() => void receive(g)}>
+            Receber {formatCents(g.cents)} no caixa
+          </Button>
+        </div>
+      ))}
+    </section>
+  )
+}
+
 export function Entregas() {
   const orders = deliveries(staffOrdersStore.useStore())
   const couriers = couriersStore.useStore()
@@ -65,39 +109,42 @@ export function Entregas() {
   const pg = usePagination(visible, tab)
   const desk = useMediaQuery('(min-width: 1024px)')
   const couriersSection = (
-    <section className={o.section}>
-      <h2 className={o.h2}>Entregadores</h2>
-      <Box>
-        {couriers.map((c) => (
-          <ListRow
-            key={c.id}
-            title={c.name}
-            sub={`${c.kind === 'own' ? 'Próprio' : 'Avulsos'} · ${c.note}`}
-            end={
-              c.status === 'en_route' ? (
-                <Tag tone="info">Em rota</Tag>
-              ) : c.status === 'available' ? (
-                <Tag tone="success">Disponível</Tag>
-              ) : c.status === 'offline' ? (
-                <Tag tone="warning">Indisponível</Tag>
-              ) : (
-                <span
-                  style={{
-                    padding: '4px 10px',
-                    borderRadius: 8,
-                    background: 'var(--fundo-suave)',
-                    border: '1px solid var(--linha)',
-                    font: '600 13px/18px var(--fonte-texto)',
-                  }}
-                >
-                  {c.note.split(' com')[0]} online
-                </span>
-              )
-            }
-          />
-        ))}
-      </Box>
-    </section>
+    <>
+      <Acertos />
+      <section className={o.section}>
+        <h2 className={o.h2}>Entregadores</h2>
+        <Box>
+          {couriers.map((c) => (
+            <ListRow
+              key={c.id}
+              title={c.name}
+              sub={`${c.kind === 'own' ? 'Próprio' : 'Avulsos'} · ${c.note}`}
+              end={
+                c.status === 'en_route' ? (
+                  <Tag tone="info">Em rota</Tag>
+                ) : c.status === 'available' ? (
+                  <Tag tone="success">Disponível</Tag>
+                ) : c.status === 'offline' ? (
+                  <Tag tone="warning">Indisponível</Tag>
+                ) : (
+                  <span
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 8,
+                      background: 'var(--fundo-suave)',
+                      border: '1px solid var(--linha)',
+                      font: '600 13px/18px var(--fonte-texto)',
+                    }}
+                  >
+                    {c.note.split(' com')[0]} online
+                  </span>
+                )
+              }
+            />
+          ))}
+        </Box>
+      </section>
+    </>
   )
   const columns: { key: Tab; title: string }[] = [
     { key: 'out', title: 'Para sair' },

@@ -42,6 +42,9 @@ export type StaffOrder = {
   deliveryNote?: string
   /** D29 — pagamentos registrados no pedido (pode ser dividido e em partes) */
   payments?: OrderPayment[]
+  /** app do entregador: o que falta cobrar e se a cliente pode ficar no fiado (vem pronto do banco) */
+  dueOverride?: Cents
+  canFiado?: boolean
 }
 
 export type OrderPayMethod = 'cash' | 'pix' | 'debit' | 'credit' | 'on_account'
@@ -55,6 +58,7 @@ export function receivedCents(o: StaffOrder): Cents {
 
 /** O que falta receber. Pedido marcado como pago antes do D29, sem pagamento registrado, conta como quitado */
 export function dueCents(o: StaffOrder): Cents {
+  if (o.dueOverride !== undefined) return o.dueOverride
   if (!o.payments?.length && o.paid) return 0
   return Math.max(0, staffTotal(o) - receivedCents(o))
 }

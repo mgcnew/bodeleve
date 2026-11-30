@@ -1,12 +1,14 @@
 // App do entregador. Hoje usa os mesmos stores da gestão; com o Supabase cada entregador entra
 // por celular e código (Auth) e vê só as entregas que a regra de acesso (RLS) libera para ele.
 import type { CourierAccount, CourierSession, DeliveryLogEntry } from '@/domain/courier'
-import type { StaffOrder } from '@/domain/staffOrder'
+import { staffTotal, type OrderPayMethod, type StaffOrder } from '@/domain/staffOrder'
 import { createStore } from '@/lib/store'
 import { supabase } from '@/lib/supabase'
 import { courierAccounts, seedDeliveryLog } from '@/mocks/entregas'
 import { remoteAccept, remoteConfirm, remoteDepart, remoteProblem, remoteSetAvailable, remoteSignInCourier, remoteSignOutCourier, remoteTake, remoteUndoProblem } from './entregasRemote'
-import { newId } from './gestao/backoffice'
+import { entriesStore, newId } from './gestao/backoffice'
+import { COURIER_SETTLEMENT } from './gestao/finance'
+import { receiveOrder } from './gestao/orderActions'
 import { staffOrdersStore } from './gestao/orders'
 
 // com o Supabase a sessão, a conta e o histórico vêm do banco (entregasRemote); sem ele, dados de exemplo
@@ -75,11 +77,27 @@ export async function leaveStore(id: string) {
   patch(id, { status: 'en_route', courierStage: 'collected', deliveryNote: undefined })
 }
 
-/** H-E5 — entrega confirmada com o código de 4 números da cliente */
-export async function confirmDelivery(id: string, code: string, c: CourierAccount): Promise<boolean> {
-  if (supabase) return remoteConfirm(id, code.trim())
+export type DeliveryPayment = { method: OrderPayMethod; cents: number } | null
+
+/**
+ * H-E5 — entrega confirmada com o código de 4 números da cliente. D30 — `payment` diz como a cliente pagou o que
+ * faltava: dinheiro fica com o entregador (vira acerto com a loja), Pix vai ao banco, cartão fica registrado e
+ * fiado vai para a conta da cliente. Sem `payment`, o pedido fica entregue com o saldo para a loja cobrar.
+ */
+export async function confirmDelivery(id: string, code: string, c: CourierAccount, payment: DeliveryPayment = null): Promise<boolean> {
+  if (supabase) return remoteConfirm(id, code.trim(), payment)
   const o = staffOrdersStore.get().find((x) => x.id === id)
   if (!o || o.deliveryCode !== code.trim()) return false
+  if (payment?.method === 'cash') {
+    entriesStore.set((all) => [
+      { id: newId('fe'), direction: 'receivable', description: `Pedido ${o.number} · dinheiro com ${c.name}`, counterpart: c.name, categoryId: 'vendas', amountCents: payment.cents, dueDate: new Date().toISOString(), paidAt: null, paidAmountCents: 0, accountId: null, origin: 'venda', ref: o.number, recurring: false, kindLabel: COURIER_SETTLEMENT },
+      ...all,
+    ])
+    const payments = [...(o.payments ?? []), payment]
+    patch(id, { payments, paid: payments.reduce((n, p) => n + p.cents, 0) >= staffTotal(o) })
+  } else if (payment) {
+    await receiveOrder(id, [payment])
+  }
   patch(id, { status: 'delivered', courierStage: undefined })
   deliveryLogStore.set((l) => [{ id: newId('dl'), courierId: c.id, orderNumber: o.number, place: o.address?.line2 ?? '', at: new Date().toISOString(), km: o.distanceKm ?? null, result: 'delivered' }, ...l])
   return true

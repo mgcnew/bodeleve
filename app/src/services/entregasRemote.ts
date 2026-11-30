@@ -5,7 +5,7 @@
 // `courier_problem` e `courier_undo_problem`. O entregador só enxerga o que essas funções liberam.
 import { markLoaded } from '@/services/firstLoad'
 import type { CourierAccount, DeliveryLogEntry } from '@/domain/courier'
-import type { StaffOrder } from '@/domain/staffOrder'
+import type { OrderPayMethod, StaffOrder } from '@/domain/staffOrder'
 import { supabase } from '@/lib/supabase'
 import { staffOrdersStore } from './gestao/orders'
 import { courierAccountStore, courierSessionStore, deliveryLogStore } from './entregas'
@@ -20,6 +20,8 @@ type Card = {
   total_cents: number
   payment_method: string
   payment_paid: boolean
+  due_cents?: number
+  can_fiado?: boolean
   ready_at: string | null
   fee_cents: number | null
   at: string | null
@@ -59,6 +61,8 @@ function toOrder(c: Card, account: CourierAccount, mine: boolean): StaffOrder {
     feeCents: c.total_cents - unit * count,
     paymentLabel: paymentLabels[c.payment_method] ?? c.payment_method,
     paid: c.payment_paid,
+    dueOverride: c.due_cents ?? (c.payment_paid ? 0 : c.total_cents),
+    canFiado: !!c.can_fiado,
     courierName: mine ? account.name : null,
     deliveryCode: '',
     courierStage: c.state === 'accepted' ? 'accepted' : c.state === 'en_route' ? 'collected' : undefined,
@@ -148,8 +152,8 @@ export const remoteProblem = (orderId: string, reason: string, note: string) => 
 export const remoteUndoProblem = (orderId: string) => rpc('courier_undo_problem', { p_order: orderId })
 
 /** `false` quando o código não confere; outros erros sobem */
-export async function remoteConfirm(orderId: string, code: string) {
-  const { error } = await supabase!.rpc('courier_confirm', { p_order: orderId, p_code: code })
+export async function remoteConfirm(orderId: string, code: string, payment: { method: OrderPayMethod; cents: number } | null) {
+  const { error } = await supabase!.rpc('courier_confirm', { p_order: orderId, p_code: code, p_payments: payment ? [payment] : null })
   if (error) {
     if (String(error.message).includes('wrong_code')) return false
     throw error
@@ -164,6 +168,8 @@ export function courierErrorMessage(e: unknown) {
   if (msg.includes('unavailable')) return 'Você está indisponível. Ligue “Disponível” no perfil para pegar entregas.'
   if (msg.includes('wrong_state')) return 'A entrega já mudou de etapa. A lista foi atualizada.'
   if (msg.includes('invalid_reason')) return 'Escolha o motivo do problema.'
+  if (msg.includes('no_credit')) return 'Esta cliente não tem prazo para fiado. Escolha outra forma ou “Não pagou”.'
+  if (msg.includes('over_total') || msg.includes('invalid_payment')) return 'O pagamento não confere com o pedido. A lista foi atualizada; confira o valor.'
   if (msg.includes('forbidden')) return 'Seu cadastro de entregador não permite esta ação.'
   return 'Não foi possível concluir. Nada foi alterado. Tente de novo.'
 }

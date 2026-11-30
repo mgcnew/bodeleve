@@ -224,7 +224,17 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Fiado | **Feito**: cliente sem prazo ganha o prazo na própria folha (fica salvo no cadastro). A ficha do cliente mostra quanto ele deve e cada conta em aberto, com link para receber; o Financeiro mostra "Quem deve (fiado)", com total e atraso. |
 | Desfazer | **Feito**: "Desfazer recebimento" estorna caixa e banco e apaga o fiado ainda não recebido. Se parte do fiado já foi recebida, é preciso desfazer essa baixa em Financeiro primeiro. |
 | Banco | `supabase/patches/2026-11-30_order_receive.sql`: `order_receive`, `order_undo_receive` e `order_complete_pickup` ajustada. Testado como o gestor com reversão: sinal e resto, troco, recusa acima do total, desfazer, fiado sem prazo recusado e com prazo criando a conta. |
-| Falta | O app do entregador ainda não pergunta como o cliente pagou nem registra o dinheiro que fica com ele (acerto do entregador). Cartão ainda não vira "a receber da maquininha", nem no pedido nem no balcão. |
+| Falta | Cartão ainda não vira "a receber da maquininha", nem no pedido nem no balcão. |
+
+## Pagamento na entrega e acerto do entregador (2026-11-30, D30)
+
+| Item | Situação |
+|---|---|
+| App do entregador | **Feito**: na confirmação da entrega, se falta pagar, o entregador escolhe como a cliente pagou o valor que aparece (dinheiro, Pix para a loja, débito, crédito, fiado se a cliente tem prazo, ou "não pagou"). Sem escolher, não confirma. |
+| Dinheiro | **Feito**: fica com o entregador e vira "Acerto do entregador", uma conta a receber dele. A tela final mostra quanto ele está levando para a loja. |
+| Acerto | **Feito**: em Gestão > Entregas, "Acerto dos entregadores" mostra quanto cada um tem e de quais pedidos; "Receber no caixa" baixa tudo e o dinheiro entra no caixa. Também aparece em Financeiro > Contas > A receber. |
+| Pix, cartão e fiado | **Feito**: Pix entra no banco; cartão fica registrado; fiado vai para a conta da cliente com o prazo dela. "Não pagou" deixa o pedido entregue com o saldo para a gestão cobrar com "Receber". |
+| Banco | `supabase/patches/2026-11-30_courier_payment.sql`: `private.apply_order_payments` (regra comum de `order_receive` e do entregador), `private.order_due`, `courier_card` com `due_cents` e `can_fiado`, `courier_confirm(p_order, p_code, p_payments)`. Antes, a confirmação dava o pedido como pago sempre. Testado com o entregador e o gestor de teste, com reversão. |
 
 ## Próximos passos
 

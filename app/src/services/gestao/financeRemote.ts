@@ -30,6 +30,7 @@ type EntryRow = {
   ref: string | null
   recurring: boolean | null
   customer_id: string | null
+  kind_label: string | null
   suppliers: { name?: string } | { name?: string }[] | null
 }
 
@@ -61,7 +62,7 @@ export async function refreshFinance(): Promise<void> {
     const [accs, bal, entries, txs] = await Promise.all([
       supabase!.from('financial_accounts').select('id, kind, name'),
       supabase!.from('account_balances').select('account_id, balance_cents'),
-      supabase!.from('financial_entries').select('id, direction, description, title, amount_cents, due_at, paid_at, paid_cents, origin, ref, recurring, customer_id, suppliers(name)').order('due_at'),
+      supabase!.from('financial_entries').select('id, direction, description, title, amount_cents, due_at, paid_at, paid_cents, origin, ref, recurring, customer_id, kind_label, suppliers(name)').order('due_at'),
       supabase!.from('financial_transactions').select('id, at, account_id, amount_cents, kind, title, note, reversal_of').order('at', { ascending: false }).limit(500),
     ])
     if (accs.error || !accs.data) return
@@ -112,6 +113,7 @@ export async function refreshFinance(): Promise<void> {
       ref: e.ref,
       recurring: !!e.recurring,
       customerId: e.customer_id,
+      kindLabel: e.kind_label,
     }))
 
     accountsStore.set(accounts)

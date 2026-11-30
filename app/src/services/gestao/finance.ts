@@ -32,8 +32,23 @@ function nextMonth(iso: string) {
 }
 
 /** D29 — fiado e vendas a prazo em aberto de um cliente (pelo cliente ligado à conta ou, nos dados de exemplo, pelo nome) */
+/** D30 — dinheiro de entrega que ficou com o entregador, até a gestão receber o acerto */
+export const COURIER_SETTLEMENT = 'Acerto do entregador'
+export const isCourierSettlement = (e: FinancialEntry) => e.kindLabel === COURIER_SETTLEMENT
+
+export function courierSettlements(entries: FinancialEntry[]) {
+  const by = new Map<string, { courier: string; cents: number; entries: FinancialEntry[] }>()
+  for (const e of openEntries(entries, 'receivable').filter(isCourierSettlement)) {
+    const g = by.get(e.counterpart) ?? { courier: e.counterpart, cents: 0, entries: [] }
+    g.cents += remaining(e)
+    g.entries.push(e)
+    by.set(e.counterpart, g)
+  }
+  return [...by.values()]
+}
+
 export function customerReceivables(entries: FinancialEntry[], customer: { id: string; name: string }) {
-  return openEntries(entries, 'receivable').filter((e) => (e.customerId ? e.customerId === customer.id : e.counterpart === customer.name))
+  return openEntries(entries, 'receivable').filter((e) => !isCourierSettlement(e) && (e.customerId ? e.customerId === customer.id : e.counterpart === customer.name))
 }
 
 export type Settlement = { entryId: string; previous?: FinancialEntry; ledgerId?: string; nextId?: string | null; remoteTxId?: string; nextRemoteId?: string | null }

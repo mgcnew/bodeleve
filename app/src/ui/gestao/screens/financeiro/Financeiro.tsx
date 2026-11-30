@@ -9,7 +9,7 @@ import { daysUntil, longNow, shortDate, daysFromToday } from '@/domain/dates'
 import { formatCents } from '@/domain/money'
 import { accountsStore, entriesStore, ledgerStore } from '@/services/gestao/backoffice'
 import { customersStore } from '@/services/gestao/people'
-import { accountBalance, forecast, openEntries, overdueDays, remaining, totalBalance } from '@/services/gestao/finance'
+import { accountBalance, forecast, isCourierSettlement, openEntries, overdueDays, remaining, totalBalance } from '@/services/gestao/finance'
 import o from '@/styles/ops.module.css'
 import { PageHeader } from '../../../shared/OpsBits'
 import s from './Financeiro.module.css'
@@ -30,7 +30,7 @@ export function Financeiro() {
   const customers = customersStore.useStore()
   // D29 — quem deve: fiado e vendas a prazo em aberto, somados por cliente
   const debtors = [...openEntries(entries, 'receivable')
-    .filter((e) => (e.origin === 'venda' || e.origin === 'sale') && e.counterpart !== 'Maquininha')
+    .filter((e) => (e.origin === 'venda' || e.origin === 'sale') && e.counterpart !== 'Maquininha' && !isCourierSettlement(e))
     .reduce((m, e) => {
       const key = e.customerId ?? e.counterpart
       const d = m.get(key) ?? { name: e.counterpart, cents: 0, late: 0, customerId: e.customerId ?? customers.find((c) => c.name === e.counterpart)?.id }
