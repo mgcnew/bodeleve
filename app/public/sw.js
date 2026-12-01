@@ -1,10 +1,22 @@
 // Service worker da Bodeleve: deixa o app instalável e abrindo mesmo com internet ruim.
 // - Páginas: rede primeiro; sem rede, usa a última cópia do app (é uma página só, as rotas rodam no navegador).
-// - Arquivos de /assets (nome com hash, nunca mudam): cópia guardada primeiro, rede se não tiver.
+// - Arquivos de /assets (nome com hash, nunca mudam): cópia guardada primeiro, rede se não tiver. A busca ignora
+//   o cabeçalho Vary (o servidor manda Vary: Origin e a cópia da instalação foi pedida sem Origin).
 // - Dados (Supabase, outros domínios) e tudo que não é GET passam direto: nada de dado de venda ou pedido fica guardado aqui.
-const CACHE = 'bodeleve-v1'
+// - Na instalação guarda o app inteiro (os 4 ambientes), para abrir sem internet até o que nunca foi aberto no aparelho.
+// O build (vite.config.ts) troca VERSAO e ARQUIVOS pela lista real de /assets; em desenvolvimento o service worker não liga.
+const VERSAO = 'dev'
+const ARQUIVOS = []
+const CACHE = `bodeleve-${VERSAO}`
 
-self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(['/', ...ARQUIVOS]))
+      .then(() => self.skipWaiting()),
+  )
+})
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -31,14 +43,14 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => caches.match('/').then((r) => r ?? Response.error())),
+        .catch(() => caches.match('/', { ignoreVary: true }).then((r) => r ?? Response.error())),
     )
     return
   }
 
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
-      caches.match(req).then(
+      caches.match(req, { ignoreVary: true }).then(
         (hit) =>
           hit ??
           fetch(req).then((res) => {
