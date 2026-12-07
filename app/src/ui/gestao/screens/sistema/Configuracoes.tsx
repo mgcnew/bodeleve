@@ -17,7 +17,7 @@ export const sections: Section[] = [
   { group: 'Minha conta', id: 'aparencia', title: 'Aparência e teclado', sub: 'Tema claro, escuro ou automático', icon: 'mais' },
   { group: 'A casa', id: 'casa', title: 'Dados da casa', sub: 'Nome, CNPJ, endereço e WhatsApp', icon: 'local', owner: true },
   { group: 'A casa', id: 'horarios', title: 'Horário de funcionamento', sub: 'Dias e horas em que a loja atende', icon: 'historico', owner: true },
-  { group: 'A casa', id: 'loja', title: 'Loja online', sub: 'Pedido por WhatsApp e retirada na loja', icon: 'sacola', owner: true },
+  { group: 'A casa', id: 'loja', title: 'Loja online', sub: 'Pedido por WhatsApp, entrega e taxa', icon: 'sacola', owner: true },
   { group: 'A casa', id: 'equipe', title: 'Equipe e permissões', sub: 'Quem acessa e com qual papel', icon: 'perfil', owner: true },
 ]
 

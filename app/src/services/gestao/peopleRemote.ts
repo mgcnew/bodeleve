@@ -394,7 +394,7 @@ export function customerErrorMessage(e: unknown) {
 
 // ---------- a casa ----------
 type HouseExtra = { legal_name?: string; city?: string; instagram?: string; email?: string; pix_key?: string; receipt_thanks?: string }
-type EstablishmentRow = { name: string; cnpj: string | null; address: string | null; whatsapp: string | null; hours: { weekdays?: string; saturday?: string; sunday?: string } | null; settings: { house?: HouseExtra } | null }
+type EstablishmentRow = { name: string; cnpj: string | null; address: string | null; whatsapp: string | null; hours: { weekdays?: string; saturday?: string; sunday?: string } | null; settings: { house?: HouseExtra; delivery_fee_cents?: number } | null }
 
 export async function refreshEstablishment() {
   if (!supabase) return
@@ -414,12 +414,14 @@ export async function refreshEstablishment() {
     email: h.email ?? '',
     pixKey: h.pix_key ?? '',
     receiptThanks: h.receipt_thanks ?? 'Obrigado pela preferência! Volte sempre.',
+    deliveryFeeCents: typeof r.settings?.delivery_fee_cents === 'number' ? r.settings.delivery_fee_cents : 0,
   })
 }
 
 /**
  * O banco não dá erro quando a regra de acesso barra a gravação: atualiza zero linhas. Aqui isso vira "forbidden".
- * Os dados do comprovante (D31) ficam em `settings.house`, sem apagar as outras chaves de `settings`.
+ * Os dados do comprovante (D31) ficam em `settings.house` e a taxa de entrega (D36) em `settings.delivery_fee_cents`,
+ * que é o que `place_order` cobra; as outras chaves de `settings` ficam como estão.
  */
 export async function remoteSaveEstablishment(form: ReturnType<typeof establishmentStore.get>) {
   const id = await getEstablishmentId()
@@ -435,7 +437,7 @@ export async function remoteSaveEstablishment(form: ReturnType<typeof establishm
   }
   const { data, error } = await supabase!
     .from('establishments')
-    .update({ name: form.name.trim(), cnpj: form.cnpj.trim() || null, address: form.address.trim() || null, whatsapp: form.whatsapp.trim() || null, hours: form.hours, settings: { ...((current?.settings as Record<string, unknown> | null) ?? {}), house } })
+    .update({ name: form.name.trim(), cnpj: form.cnpj.trim() || null, address: form.address.trim() || null, whatsapp: form.whatsapp.trim() || null, hours: form.hours, settings: { ...((current?.settings as Record<string, unknown> | null) ?? {}), house, delivery_fee_cents: Math.max(0, Math.round(form.deliveryFeeCents ?? 0)) } })
     .eq('id', id)
     .select('id')
   if (error) throw error

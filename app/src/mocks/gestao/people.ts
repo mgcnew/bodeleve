@@ -1,4 +1,5 @@
 // Clientes, entregadores, equipe e relatórios de exemplo (design/Gestao-*.dc.html)
+import { hypotheses } from '@/config/hypotheses'
 import type { Courier, Customer, TeamMember } from '@/domain/backoffice'
 import type { Category } from '@/domain/catalog'
 import { daysFromToday } from '@/domain/dates'
@@ -59,6 +60,8 @@ export const seedEstablishment = () => ({
   email: '',
   pixKey: '',
   receiptThanks: 'Obrigado pela preferência! Volte sempre.',
+  /** D36 — taxa de entrega da loja, em centavos (H-L1) */
+  deliveryFeeCents: hypotheses.deliveryFee as number,
 })
 
 // Relatórios: o histórico de vendas só existe com o PDV e a loja ligados ao banco; até lá, números de exemplo

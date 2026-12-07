@@ -271,6 +271,14 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Mensagem | **Feito**: diz se é entrega ou retirada, traz o endereço completo com referência e, na entrega, produtos + taxa + total. |
 | Banco | `place_order` já aceitava entrega: exige rua, número e bairro e soma `settings.delivery_fee_cents`. O pedido chega na gestão como entrega, com o endereço. |
 
+## Taxa de entrega nas Configurações (2026-12-07, D36)
+
+| Item | Situação |
+|---|---|
+| Tela | **Feito**: Configurações > Loja online tem "Taxa de entrega (R$)" e "Salvar taxa de entrega"; 0 vira "Sem taxa" na loja. Os textos de recebimento e pagamento foram atualizados para entrega ou retirada. Só o dono vê e grava (D20). |
+| Banco | Grava em `establishments.settings.delivery_fee_cents` sem mexer nas outras chaves; `place_order` já soma esse valor nas entregas. Testado como dono: gravou R$ 8,00 e manteve janelas, distâncias e dados da casa. |
+| Versão local de produção | `localhost:5176` (`npm run preview`) serve a pasta `app/dist` do último `npm run build`; ela não se atualiza sozinha. Foi por isso que o dono ainda aparecia como gestor lá: era a montagem de 01/12. Depois de mudar o código, rode `cd app && npm run build`. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
@@ -299,7 +307,7 @@ Itens que o código não resolve sozinho, por tipo.
 
 ### Cadastros reais da casa
 
-- **Taxa de entrega**: o banco cobra R$ 8,00 (`establishments.settings.delivery_fee_cents`, valor que veio dos dados de exemplo) em todo pedido com entrega e a gestão ainda não tem campo para mudar. Diga o valor certo (ou se varia por bairro) que eu ajusto.
+- **Taxa de entrega**: está em R$ 8,00 (valor dos dados de exemplo). Ajuste em Gestão > Configurações > Loja online, entrando como dono (D36).
 
 - **Dados do comprovante**: preencha em Configurações > Dados da casa (entrando como dono) a razão social, o CNPJ, o endereço, a cidade, o Instagram, o e-mail e a chave Pix. Sem eles o comprovante sai só com o nome da casa.
 
