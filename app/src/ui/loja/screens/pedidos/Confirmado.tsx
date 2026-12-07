@@ -11,7 +11,7 @@ import { EmptyState, Skeleton } from '@/components/Feedback'
 import { Icon } from '@/components/Icon'
 import { plural } from '@/domain/catalog'
 import { formatCents } from '@/domain/money'
-import { formatTime, itemCount, orderTotal, subtotal } from '@/domain/order'
+import { formatAddress, formatTime, itemCount, orderTotal, subtotal } from '@/domain/order'
 import { useAsync } from '@/lib/useAsync'
 import { getOrder } from '@/services/orders'
 import { DeliveryCode, OrderTimeline } from '../../components/Checkout'
@@ -74,13 +74,14 @@ export function Confirmado() {
             {o.items.map((i) => (
               <SummaryRow key={i.productId} label={`${i.quantity} × ${i.name}`} value={formatCents(i.quantity * i.unitPriceCents)} />
             ))}
+            {delivery && <SummaryRow label="Entrega" value={o.feeCents ? formatCents(o.feeCents) : 'Sem taxa'} />}
             <SummaryTotal value={formatCents(orderTotal(o))} />
           </Panel>
           <Panel>
             <div className={l.secondary}>
-              Retirada na loja · {o.windowLabel}
+              {delivery && o.address ? `Entrega em ${formatAddress(o.address).line1}, ${o.address.district}` : 'Retirada na loja'}
               <br />
-              {o.payment === 'on_account' ? 'Pagamento a prazo, confirmado pela casa.' : 'Pagamento na retirada.'} Entrega? Combine pela conversa do WhatsApp.
+              {o.payment === 'on_account' ? 'Pagamento a prazo, confirmado pela casa.' : delivery ? 'Pagamento na entrega.' : 'Pagamento na retirada.'} O horário a casa combina pelo WhatsApp.
             </div>
           </Panel>
         </main>

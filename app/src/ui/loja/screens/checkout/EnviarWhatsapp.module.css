@@ -1,0 +1,123 @@
+/* D35 — entrega ou retirada: a primeira decisão da tela, em dois cartões grandes lado a lado */
+.choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choiceLegend {
+  padding: 0;
+  margin-bottom: var(--esp-3);
+  font: 650 19px/26px var(--fonte-titulo);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 132px;
+  padding: var(--esp-4);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  border: 2px solid var(--linha);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1) var(--ease-saida),
+    background-color var(--dur-1) var(--ease-saida);
+}
+
+.tile:has(input:checked) {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+}
+
+.tile:has(input:focus-visible) {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* o rádio fica por cima do cartão inteiro: o toque em qualquer ponto marca, e o leitor de tela anuncia a opção */
+.tileRadio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--esp-2);
+  border-radius: 50%;
+  background: var(--fundo-suave);
+  color: var(--texto);
+}
+
+.tile:has(input:checked) .tileIcon {
+  background: var(--cor-primaria);
+  color: var(--branco);
+}
+
+.tileTitle {
+  font: 650 19px/24px var(--fonte-titulo);
+}
+
+.tileSub {
+  font: 400 13px/18px var(--fonte-texto);
+  color: var(--texto-secundario);
+}
+
+.tileAside {
+  margin-top: auto;
+  padding-top: var(--esp-2);
+  font: 600 13px/18px var(--fonte-texto);
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+
+.tile:has(input:checked) .tileAside {
+  color: var(--cor-primaria-sobre-suave);
+}
+
+/* marca de "escolhido": forma além da cor (AUDIT) */
+.tileCheck {
+  position: absolute;
+  top: var(--esp-3);
+  right: var(--esp-3);
+  display: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--branco);
+}
+
+.tile:has(input:checked) .tileCheck {
+  display: grid;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+  align-items: start;
+}

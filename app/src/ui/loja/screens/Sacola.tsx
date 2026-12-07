@@ -76,8 +76,8 @@ export function Sacola() {
 
         {whatsapp ? (
           <div className={l.card}>
-            <div style={{ fontWeight: 600 }}>Retirada na loja</div>
-            <div className={l.muted}>Você envia o pedido por escrito pelo WhatsApp e paga na retirada. Precisa de entrega? Combine na mesma conversa.</div>
+            <div style={{ fontWeight: 600 }}>Entrega ou retirada na loja</div>
+            <div className={l.muted}>Você escolhe na próxima tela e envia o pedido por escrito pelo WhatsApp. Paga quando receber.</div>
           </div>
         ) : (
           <div className={l.stack}>

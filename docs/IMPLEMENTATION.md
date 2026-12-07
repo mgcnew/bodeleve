@@ -262,6 +262,15 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Loja | **Feito**: os produtos publicados de revenda e sem categoria não apareciam (o Início só tinha Mais pedidos, Feitos na casa e Linha Bodeleve). Agora o Início tem "Todos os produtos" e a tela Buscar lista todos. Testado com o banco: os 14 publicados aparecem. |
 | Dono entrava como gestor | **Corrigido**: ao entrar, o app lia o primeiro vínculo de `memberships` sem filtrar pela pessoa; o dono enxerga os vínculos da equipe e recebia o do gestor de teste, então "A casa" (Dados da casa, Horário, Loja online, Equipe) sumia. Agora filtra por `user_id` e relê o papel toda vez que o app abre, então quem já estava logado é corrigido sem sair. |
 
+## Entrega ou retirada no pedido pelo WhatsApp (2026-12-07, D35)
+
+| Item | Situação |
+|---|---|
+| Tela | **Feito**: "Como você quer receber?" vem primeiro, com Entrega e Retirada em dois cartões. Na entrega aparecem CEP, rua, número, complemento, bairro e referência; na retirada, o endereço e o horário da loja. Depois: seus dados, como vai pagar, observação, resumo e prévia. |
+| CEP | **Feito**: com os 8 números o ViaCEP preenche rua e bairro e o cursor vai para o número; CEP que não existe mostra aviso e a pessoa preenche à mão. Testado com 04419-160. |
+| Mensagem | **Feito**: diz se é entrega ou retirada, traz o endereço completo com referência e, na entrega, produtos + taxa + total. |
+| Banco | `place_order` já aceitava entrega: exige rua, número e bairro e soma `settings.delivery_fee_cents`. O pedido chega na gestão como entrega, com o endereço. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
@@ -289,6 +298,8 @@ Itens que o código não resolve sozinho, por tipo.
 - **Fila só neste aparelho**: se os dados do navegador forem apagados antes de enviar, as vendas guardadas se perdem. Decidir se há aviso ou cópia de segurança.
 
 ### Cadastros reais da casa
+
+- **Taxa de entrega**: o banco cobra R$ 8,00 (`establishments.settings.delivery_fee_cents`, valor que veio dos dados de exemplo) em todo pedido com entrega e a gestão ainda não tem campo para mudar. Diga o valor certo (ou se varia por bairro) que eu ajusto.
 
 - **Dados do comprovante**: preencha em Configurações > Dados da casa (entrando como dono) a razão social, o CNPJ, o endereço, a cidade, o Instagram, o e-mail e a chave Pix. Sem eles o comprovante sai só com o nome da casa.
 

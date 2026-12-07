@@ -43,8 +43,8 @@ const CheckoutContext = createContext<Checkout | null>(null)
 export function CheckoutProvider({ children }: { children: ReactNode }) {
   const info = useStoreInfo()
   const [saved, setDraft] = useState<CheckoutDraft>(() => ({ ...initial, ...readJSON<Partial<CheckoutDraft>>(KEY, {}) }))
-  // D19 — no modo WhatsApp só há retirada na loja e o pagamento é feito lá
-  const draft: CheckoutDraft = hypotheses.checkoutMode === 'whatsapp' ? { ...saved, fulfillment: 'pickup', payment: 'on_pickup' } : saved
+  // D19/D35 — no modo WhatsApp a pessoa escolhe entrega ou retirada e paga ao receber (ou a prazo)
+  const draft: CheckoutDraft = hypotheses.checkoutMode === 'whatsapp' ? { ...saved, payment: 'on_pickup' } : saved
 
   useEffect(() => writeJSON(KEY, saved), [saved])
 

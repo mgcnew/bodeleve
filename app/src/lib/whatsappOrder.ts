@@ -8,11 +8,12 @@ const KEY = 'bodeleve.whatsapp'
 
 /**
  * Texto do pedido para o WhatsApp. Usa o que o WhatsApp entende: *negrito*, linhas em branco entre
- * os blocos e um item por linha, com o produto em destaque.
+ * os blocos e um item por linha, com o produto em destaque. D35: entrega (com o endereço) ou retirada.
  */
-export type MessageOrder = Pick<Order, 'number' | 'windowLabel' | 'contact' | 'items' | 'feeCents'>
+export type MessageOrder = Pick<Order, 'number' | 'contact' | 'items' | 'feeCents' | 'fulfillment' | 'address'>
 
 export function orderMessage(order: MessageOrder, note: string, storeName: string, payment: 'on_pickup' | 'on_account' = 'on_pickup') {
+  const delivery = order.fulfillment === 'delivery'
   const items = order.items.flatMap((i) => {
     const line = formatCents(i.quantity * i.unitPriceCents)
     return [
@@ -21,15 +22,30 @@ export function orderMessage(order: MessageOrder, note: string, storeName: strin
     ]
   })
   const count = order.items.reduce((n, i) => n + i.quantity, 0)
+  const subtotal = order.items.reduce((n, i) => n + i.quantity * i.unitPriceCents, 0)
+  const paid = payment === 'on_account' ? 'pagamento a prazo (prazo combinado com a casa)' : delivery ? 'pagamento na entrega' : 'pagamento na retirada'
+  const a = order.address
+  const where = delivery
+    ? [
+        '*Entregar no endereço*',
+        a ? `${a.street}, ${a.number}${a.complement ? ` · ${a.complement}` : ''}` : '[endereço]',
+        a ? `${a.district}${a.cep ? ` · CEP ${a.cep}` : ''}` : '',
+        ...(a?.reference ? [`Referência: ${a.reference}`] : []),
+      ].filter(Boolean)
+    : ['*Retirada na loja*', 'Me avisem quando estiver pronto.']
   const blocks = [
-    [`Olá, *${storeName}*! Gostaria de fazer um pedido para retirar na loja.`],
+    [`Olá, *${storeName}*! Gostaria de fazer um pedido para ${delivery ? '*entrega*' : '*retirar na loja*'}.`],
     [`*PEDIDO ${/^\d/.test(order.number) ? `#${order.number}` : order.number}*`],
     ['*Itens*', ...items],
-    [`*Total: ${formatCents(order.items.reduce((n, i) => n + i.quantity * i.unitPriceCents, 0) + order.feeCents)}*`, `${plural(count, 'item', 'itens')} · ${payment === 'on_account' ? 'pagamento a prazo (prazo combinado com a casa)' : 'pagamento na retirada'}`],
-    ['*Retirada na loja*', order.windowLabel],
+    [
+      ...(delivery && order.feeCents > 0 ? [`Produtos: ${formatCents(subtotal)}`, `Entrega: ${formatCents(order.feeCents)}`] : []),
+      `*Total: ${formatCents(subtotal + order.feeCents)}*`,
+      `${plural(count, 'item', 'itens')} · ${paid}`,
+    ],
+    where,
     ['*Meus dados*', `Nome: ${order.contact.name}`, `Celular: ${order.contact.phone}`],
     ...(note.trim() ? [['*Observação*', note.trim()]] : []),
-    ['Precisa de entrega? Combinamos por aqui. Obrigado!'],
+    ['Obrigado!'],
   ]
   return blocks.map((b) => b.join('\n')).join('\n\n')
 }
