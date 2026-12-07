@@ -4,7 +4,7 @@ import { EmptyState, Skeleton } from '@/components/Feedback'
 import { Icon } from '@/components/Icon'
 import { plural } from '@/domain/catalog'
 import { useAsync } from '@/lib/useAsync'
-import { countByCategory, listCategories, searchProducts } from '@/services/catalog'
+import { countByCategory, listCategories, listProducts, searchProducts } from '@/services/catalog'
 import { PageHeader } from '../components/LojaShell'
 import { ProductRow } from '../components/ProductCard'
 import l from '../loja.module.css'
@@ -37,7 +37,7 @@ export function Buscar() {
 }
 
 function Categories() {
-  const data = useAsync(() => Promise.all([listCategories(), countByCategory()]), [], 'loja:buscar-categorias')
+  const data = useAsync(() => Promise.all([listCategories(), countByCategory(), listProducts()]), [], 'loja:buscar-categorias')
   return (
     <div className={l.stack}>
       <h2 className={l.h2}>Categorias</h2>
@@ -64,6 +64,20 @@ function Categories() {
         )}
       </Box>
       <p className={l.muted}>Experimente digitar “queijo” ou “farinha”.</p>
+      {/* D34 — todos os publicados, inclusive os que ainda não têm categoria */}
+      {data.status === 'ready' && data.data[2].length > 0 && (
+        <>
+          <div>
+            <h2 className={l.h2}>Todos os produtos</h2>
+            <div className={l.muted}>{plural(data.data[2].length, 'produto', 'produtos')}</div>
+          </div>
+          <Box>
+            {data.data[2].map((p) => (
+              <ProductRow key={p.id} product={p} />
+            ))}
+          </Box>
+        </>
+      )}
     </div>
   )
 }

@@ -13,13 +13,16 @@ import { ProductGrid, ProductGridSkeleton } from '../components/ProductCard'
 import l from '../loja.module.css'
 import s from './Inicio.module.css'
 
-// H-L3 — Início organizado em: Mais pedidos, Feitos na casa, Linha Bodeleve, Sobre a Bodeleve
+// H-L3 — Início organizado em: Mais pedidos, Feitos na casa, Linha Bodeleve, Sobre a Bodeleve.
+// D34 — mais "Todos os produtos", para nenhum produto publicado ficar de fora (revenda e sem categoria),
+// e as seções sem produto não aparecem.
 async function loadHome() {
   const [popular, all] = await Promise.all([listPopular(), listProducts()])
   return {
     popular: popular.slice(0, 4),
     house: all.filter((p) => p.origin === 'house_made').slice(0, 4),
     brand: all.filter((p) => p.origin === 'bodeleve_brand').slice(0, 4),
+    all,
   }
 }
 
@@ -28,6 +31,8 @@ export function Inicio() {
   const home = useAsync(loadHome, [], 'loja:inicio')
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  // enquanto carrega mostra todas as seções (com esqueleto); depois, só as que têm produto
+  const show = (key: 'popular' | 'house' | 'brand') => home.status !== 'ready' || home.data[key].length > 0
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -70,18 +75,27 @@ export function Inicio() {
         </div>
 
         <nav aria-label="Atalhos" className={s.rail}>
-          <a href="#pedidos" className={`${chipClass} ${s.tintOrange}`}>
-            Mais pedidos
-          </a>
-          <a href="#casa" className={`${chipClass} ${s.tintGreen}`}>
-            Feitos na casa
-          </a>
-          <a href="#marca" className={`${chipClass} ${s.tintYellow}`}>
-            Linha Bodeleve
+          {show('popular') && (
+            <a href="#pedidos" className={`${chipClass} ${s.tintOrange}`}>
+              Mais pedidos
+            </a>
+          )}
+          {show('house') && (
+            <a href="#casa" className={`${chipClass} ${s.tintGreen}`}>
+              Feitos na casa
+            </a>
+          )}
+          {show('brand') && (
+            <a href="#marca" className={`${chipClass} ${s.tintYellow}`}>
+              Linha Bodeleve
+            </a>
+          )}
+          <a href="#todos" className={chipClass}>
+            Todos os produtos
           </a>
         </nav>
 
-        {home.status === 'ready' && home.data.popular.length + home.data.house.length + home.data.brand.length === 0 ? (
+        {home.status === 'ready' && home.data.all.length === 0 ? (
           <EmptyState icon="sacola" title="O catálogo está sendo preparado" text="Volte em breve: os produtos da casa aparecem aqui assim que forem publicados." />
         ) : home.status === 'error' ? (
           <ErrorState
@@ -91,13 +105,18 @@ export function Inicio() {
           />
         ) : (
           <>
-            <Section id="pedidos" title="Mais pedidos" sub="O que mais sai no balcão." products={home.status === 'ready' ? home.data.popular : null} />
-            <Section id="casa" title="Feitos na casa" sub="Produzidos aqui, em pequenos lotes." products={home.status === 'ready' ? home.data.house : null} />
-            <Section id="marca" title="Linha Bodeleve" sub="Produtos com a marca da casa." products={home.status === 'ready' ? home.data.brand : null} />
-            <Link to="/linha" className={l.linkArrow} style={{ marginTop: -12 }}>
-              Conhecer a Linha Bodeleve
-              <Icon name="avancar" size={18} />
-            </Link>
+            {show('popular') && <Section id="pedidos" title="Mais pedidos" sub="O que mais sai no balcão." products={home.status === 'ready' ? home.data.popular : null} />}
+            {show('house') && <Section id="casa" title="Feitos na casa" sub="Produzidos aqui, em pequenos lotes." products={home.status === 'ready' ? home.data.house : null} />}
+            {show('brand') && (
+              <>
+                <Section id="marca" title="Linha Bodeleve" sub="Produtos com a marca da casa." products={home.status === 'ready' ? home.data.brand : null} />
+                <Link to="/linha" className={l.linkArrow} style={{ marginTop: -12 }}>
+                  Conhecer a Linha Bodeleve
+                  <Icon name="avancar" size={18} />
+                </Link>
+              </>
+            )}
+            <Section id="todos" title="Todos os produtos" sub="Tudo o que a casa tem para pedir." products={home.status === 'ready' ? home.data.all : null} />
           </>
         )}
 

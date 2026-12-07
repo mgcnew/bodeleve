@@ -255,6 +255,13 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Só em produção | O service worker só liga no build publicado (`import.meta.env.PROD`), para o desenvolvimento nunca servir uma cópia antiga. Para testar: `cd app && npm run build && npm run preview`. |
 | Atenção | O app instalado abre na Gestão (`start_url: /gestao`); quem instala a partir da loja também cai nela. Se um dia a loja precisar do próprio app, vira um segundo manifesto. |
 
+## Loja com todos os produtos e papel do dono (2026-12-07, D34)
+
+| Item | Situação |
+|---|---|
+| Loja | **Feito**: os produtos publicados de revenda e sem categoria não apareciam (o Início só tinha Mais pedidos, Feitos na casa e Linha Bodeleve). Agora o Início tem "Todos os produtos" e a tela Buscar lista todos. Testado com o banco: os 14 publicados aparecem. |
+| Dono entrava como gestor | **Corrigido**: ao entrar, o app lia o primeiro vínculo de `memberships` sem filtrar pela pessoa; o dono enxerga os vínculos da equipe e recebia o do gestor de teste, então "A casa" (Dados da casa, Horário, Loja online, Equipe) sumia. Agora filtra por `user_id` e relê o papel toda vez que o app abre, então quem já estava logado é corrigido sem sair. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
