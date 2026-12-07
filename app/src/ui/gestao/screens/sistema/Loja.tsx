@@ -11,6 +11,7 @@ import { establishmentStore } from '@/services/gestao/people'
 import { remoteSaveEstablishment, teamErrorMessage } from '@/services/gestao/peopleRemote'
 import o from '@/styles/ops.module.css'
 import { Bar, ListRow } from '../../../shared/OpsBits'
+import { CompartilharCardapio } from '../../components/CompartilharCardapio'
 
 /** Como a loja online recebe pedidos (D19, D35) e a taxa de entrega, que o dono ajusta aqui (D36). */
 export function Loja() {
@@ -58,6 +59,8 @@ export function Loja() {
               </ButtonLink>
             </>
           ))}
+
+        <CompartilharCardapio />
 
         <section className={o.section}>
           <h2 className={o.caps}>Entrega</h2>

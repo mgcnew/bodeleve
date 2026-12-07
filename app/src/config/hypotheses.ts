@@ -50,3 +50,9 @@ export const hypotheses = {
 
 /** Identificador da casa no banco (estabelecimento) usado pelas funções públicas da loja */
 export const STORE_SLUG = 'bodeleve'
+
+/**
+ * D37 — endereço público da loja, usado no "Compartilhar cardápio" da gestão. Fora do computador de
+ * desenvolvimento vale o próprio endereço aberto; troque aqui quando houver domínio próprio.
+ */
+export const PUBLIC_STORE_URL = 'https://bodeleve.vercel.app'

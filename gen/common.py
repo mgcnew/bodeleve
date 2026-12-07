@@ -36,6 +36,8 @@ ICONS = {
  'validade': '<path d="M4 6h16v14H4z"></path><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path>',
  'local': '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>',
  'sem-conexao': '<path d="M3 9a14 14 0 0 1 18 0"></path><path d="M6.5 12.5a9 9 0 0 1 11 0"></path><path d="M10 16a4 4 0 0 1 4 0"></path><path d="M4 4l16 16"></path>',
+ 'compartilhar': '<circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4"></path><path d="M8.2 13.2l7.6 4.4"></path>',
+ 'copiar': '<path d="M9 9h11v11H9z"></path><path d="M5 15H4V4h11v1"></path>',
 }
 
 def icon(name, size=24, color='currentColor'):

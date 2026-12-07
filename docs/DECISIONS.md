@@ -41,6 +41,7 @@ Registro único de decisões. Outros documentos referenciam os IDs daqui em vez 
 | D34 | 2026-12-07 | A loja mostra todo produto publicado: o Início ganha a seção "Todos os produtos" (além de Mais pedidos, Feitos na casa e Linha Bodeleve, que somem quando não têm produto) e a tela Buscar lista todos abaixo das categorias. Antes, produto de revenda sem categoria só aparecia na busca por nome. Ajusta H-L3 | Usuário |
 | D35 | 2026-12-07 | No pedido pelo WhatsApp há só dois modos, escolhidos primeiro em dois cartões grandes: **Entrega** (pede o endereço, que vai na mensagem; CEP preenche rua e bairro pelo ViaCEP; cobra a taxa de entrega da casa) ou **Retirada** na loja. Sai a escolha de horário (a casa combina pela conversa). Pagamento: na entrega/na retirada ou a prazo. Ajusta D19, que era só retirada | Usuário |
 | D36 | 2026-12-07 | A taxa de entrega é configurável pelo dono em Gestão > Configurações > Loja online (fica em `settings.delivery_fee_cents`, que é o que o banco cobra). Zero = entrega sem taxa | Usuário |
+| D37 | 2026-12-07 | "Link do cardápio" para mandar aos clientes: cartão no Mais da gestão (celular) e em Configurações > Loja online (computador), com Enviar no WhatsApp (a pessoa escolhe o contato), Compartilhar (celular) e Copiar link. No computador local o link é o endereço público (`PUBLIC_STORE_URL` em `config/hypotheses.ts`), nunca o localhost | Usuário |
 | D14 | 2026-11-15 | Seguir até concluir todas as etapas sem parar; o que depender do usuário é documentado como pendência | Usuário |
 
 ## Propostas da Etapa 1 — aprovadas (D10)

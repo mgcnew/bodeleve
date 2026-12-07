@@ -1,0 +1,61 @@
+/* D37 — cartão "Link do cardápio" no Mais da gestão */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra-1);
+  max-width: 480px;
+}
+
+.head {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-sobre-suave);
+}
+
+.title {
+  font: 650 17px/24px var(--fonte-titulo);
+}
+
+.sub {
+  font: 400 13px/18px var(--fonte-texto);
+  color: var(--texto-secundario);
+}
+
+/* o endereço fica à vista, para conferir e copiar à mão se preciso */
+.url {
+  padding: 10px 12px;
+  border-radius: var(--raio-campo);
+  background: var(--fundo-suave);
+  font: 600 15px/22px var(--fonte-texto);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+}

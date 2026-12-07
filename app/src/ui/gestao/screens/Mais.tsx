@@ -7,6 +7,7 @@ import { roleLabels } from '@/permissions/roles'
 import { sessionStore, signOut } from '@/services/gestao/session'
 import o from '@/styles/ops.module.css'
 import { ListRow, PageHeader } from '../../shared/OpsBits'
+import { CompartilharCardapio } from '../components/CompartilharCardapio'
 
 type Entry = { module?: Module; icon: IconName; title: string; sub: string; to: string }
 
@@ -46,6 +47,10 @@ export function Mais() {
           <Box>
             <ListRow icon="perfil" title={session?.name ?? 'Meu perfil'} sub={`${roleLabels[role]} · nome, senha e PIN`} to="/gestao/configuracoes/perfil" />
           </Box>
+        </section>
+        <section className={o.section}>
+          <h2 className={o.caps}>Loja online</h2>
+          <CompartilharCardapio />
         </section>
         {groups.map((g) => {
           const entries = g.entries.filter((e) => !e.module || canAccess(role, e.module))

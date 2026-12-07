@@ -279,6 +279,14 @@ Limites: ao trocar ou remover uma foto o arquivo antigo fica guardado (não é a
 | Banco | Grava em `establishments.settings.delivery_fee_cents` sem mexer nas outras chaves; `place_order` já soma esse valor nas entregas. Testado como dono: gravou R$ 8,00 e manteve janelas, distâncias e dados da casa. |
 | Versão local de produção | `localhost:5176` (`npm run preview`) serve a pasta `app/dist` do último `npm run build`; ela não se atualiza sozinha. Foi por isso que o dono ainda aparecia como gestor lá: era a montagem de 01/12. Depois de mudar o código, rode `cd app && npm run build`. |
 
+## Compartilhar o cardápio (2026-12-07, D37)
+
+| Item | Situação |
+|---|---|
+| Onde | **Feito**: Gestão > Mais > "Loja online" (celular) e Configurações > Loja online (computador). Toda a equipe vê no Mais. |
+| Ações | "Enviar no WhatsApp" abre o WhatsApp com a mensagem e o link, para escolher o contato ou grupo; "Compartilhar" (só no celular) abre a lista de apps do aparelho; "Copiar link" copia e mostra "Link copiado" (se o navegador bloquear, pede para copiar segurando no endereço). Testado no celular. |
+| Domínio | O link é o endereço aberto (no site publicado, `bodeleve.vercel.app`). Com domínio próprio, troque `PUBLIC_STORE_URL` em `app/src/config/hypotheses.ts`. |
+
 ## Próximos passos
 
 1. As linhas de Configurações (loja online, pagamentos, nota fiscal) que ainda não abrem nada: esperam as respostas Q6 a Q8 e Q12.
